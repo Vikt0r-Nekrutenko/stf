@@ -1,5 +1,6 @@
 #include "renderer.hpp"
 #include "utils.hpp"
+#include <cstdarg>
 
 stf::Renderer::Renderer(const uint8_t w, const uint8_t h)
     :
@@ -63,4 +64,45 @@ void stf::Renderer::drawNumber(const uint8_t x, const uint8_t y, const double n)
 {
     char buff[32];
     drawText(x, y, ftostr(n, buff));
+}
+
+void stf::Renderer::draw(const uint8_t x, const uint8_t y, const char *format, ...)
+{
+  va_list vl;
+  va_start(vl, format);
+  
+  uint16_t it = 0;
+  for (const char *ptr = format; *ptr != '\0'; ptr++)
+  {
+    if (*ptr == '%')
+    {
+      ptr++;
+      if (*ptr == 's') 
+      {
+        const char *str = va_arg(vl, const char *);
+        drawText(x + it, y, str);
+        it += strlen(str);
+      }
+      else if(*ptr == 'd')
+      {
+        int n = va_arg(vl, int);
+        char buff[32];
+        drawText(x+it, y, itostr(n, buff));
+        it += strlen(buff);
+      }
+      else if(*ptr == 'f')
+      {
+        double n = va_arg(vl, double);
+        char buff[32];
+        drawText(x+it, y, ftostr(n, buff));
+        it += strlen(buff);
+      }
+    }
+    else
+    {
+      drawPixel(x+it, y, *ptr);
+      it++;
+    }
+  }
+  va_end(vl);
 }

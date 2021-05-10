@@ -18,6 +18,7 @@ class Renderer
    void drawText(const uint8_t x, const uint8_t y, const char *txt);
    void drawNumber(const uint8_t x, const uint8_t y, const int n);
    void drawNumber(const uint8_t x, const uint8_t y, const double n);
+   void draw(const uint8_t x, const uint8_t y, const char *format, ...);
    private:
    
    std::vector<uint8_t> m_pixs;

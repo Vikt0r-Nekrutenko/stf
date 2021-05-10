@@ -34,7 +34,8 @@ int stf::Window::run()
     }
 
     renderer.clear();
-    renderer.drawNumber(11, 0, fps);
+    //renderer.drawNumber(11, 0, fps);
+    renderer.draw(12, 0, "fps: %f", fps);
     update(dt);
     renderer.display();
     
