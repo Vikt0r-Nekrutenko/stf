@@ -62,7 +62,7 @@ char *stf::ftostr(const double n, char* buff, const uint8_t max_sym)
 	
 	int pointpos = symcount;
 	
-	while(inum)
+	while(inum || symcount)
 	{
 	  buff[--symcount] = (inum % 10) + '0';
 	  inum /= 10;
