@@ -13,25 +13,28 @@ stf::Renderer::Renderer(const uint8_t w, const uint8_t h)
 void stf::Renderer::display()
 {
   printf("\033[0;0H");
-  for(size_t i = 0; i < m_pixs.size(); ++i)
+  for(uint8_t pix : m_pixs)
   {
-    printf("%c", m_pixs.at(i));
+    printf("%c", pix);
   }
 }
     
 void stf::Renderer::clear(const char sym)
 {
-    for(int y = 0; y < Height; y++)
+  for(int y = 0; y < Height; y++)
+  {
+    for(int x = 0; x < Width; x++)
     {
-        for(int x = 0; x < Width; x++)
-        {
-          if(x==0 || y==0 || x==Width-1 || y==Height-1)
-          {
-            drawPixel(x, y, '*');
-          }
-          else drawPixel(x, y, sym);
-        }
+      if(x==0 || y==0 || x==Width-1 || y==Height-1)
+      {
+        drawPixel(x, y, '*');
+      }
+      else 
+      {
+        drawPixel(x, y, sym);
+      }
     }
+  }
 }
 
 void stf::Renderer::drawPixel(const uint8_t x, const uint8_t y, const char sym)
