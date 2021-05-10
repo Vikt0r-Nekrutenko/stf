@@ -13,14 +13,9 @@ stf::Renderer::Renderer(const uint8_t w, const uint8_t h)
 void stf::Renderer::display()
 {
   printf("\033[0;0H");
-  for(int y = 0; y < Height; y++)
+  for(size_t i = 0; i < m_pixs.size(); ++i)
   {
-    for(int x = 0; x < Width; x++)
-    {
-      int i = Width * y + x;
-      printf("%c", m_pixs.at(i));
-    }
-    if(y != Height-1) printf("\n");
+    printf("%c", m_pixs.at(i));
   }
 }
     
@@ -56,13 +51,13 @@ void stf::Renderer::drawText(const uint8_t x, const uint8_t y, const char *txt)
 
 void stf::Renderer::drawNumber(const uint8_t x, const uint8_t y, const int n)
 {
-    char buff[32];
+    char buff[str_buff_size];
     drawText(x, y, itostr(n, buff));
 }
 
 void stf::Renderer::drawNumber(const uint8_t x, const uint8_t y, const double n)
 {
-    char buff[32];
+    char buff[str_buff_size];
     drawText(x, y, ftostr(n, buff));
 }
 
@@ -86,15 +81,15 @@ void stf::Renderer::draw(const uint8_t x, const uint8_t y, const char *format, .
       else if(*ptr == 'd')
       {
         int n = va_arg(vl, int);
-        char buff[32];
+        char buff[str_buff_size];
         drawText(x+it, y, itostr(n, buff));
         it += strlen(buff);
       }
       else if(*ptr == 'f')
       {
         double n = va_arg(vl, double);
-        char buff[32];
-        drawText(x+it, y, ftostr(n, buff));
+        char buff[str_buff_size];
+        drawText(x+it, y, ftostr(n, buff, 5));
         it += strlen(buff);
       }
     }
