@@ -39,6 +39,11 @@ struct Vec2d
     return { x / vec.x, y / vec.y };
   }
   
+  Vec2d<t> operator-()
+  {
+    return { -x, -y };
+  }
+  
   Vec2d<t>& operator+=(const Vec2d<t>& vec)
   {
     x += vec.x;
