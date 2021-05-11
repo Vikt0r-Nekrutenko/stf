@@ -4,6 +4,7 @@
 #include <limits>
 #include <numeric>
 #include <random>
+#include "vec2d.hpp"
 
 namespace stf {
 
