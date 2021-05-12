@@ -104,3 +104,33 @@ void stf::Renderer::draw(const Vec2d<uint8_t>& pos, const char *format, ...)
   va_end(vl);
 }
 }
+
+void stf::Renderer::drawLine(Vec2d<uint8_t> p1, Vec2d<uint8_t> p2, uint8_t sym)
+{
+  int steep = std::abs(p2.y - p1.y) > std::abs(p2.x - p1.x);
+  if (steep)
+  {
+    std::swap(p1.x, p1.y);
+    std::swap(p2.x, p2.y);
+  }
+  if (p1.x > p2.x)
+  {
+    std::swap(p1.x, p2.x);
+    std::swap(p1.y, p2.y);
+  }
+  int dx = p2.x - p1.x;
+  int dy = std::abs(p2.y - p1.y);
+  int error = dx >> 1;
+  int ystep = (p1.y < p2.y) ? 1 : -1;
+  int y = p1.y;
+  for (int x = p1.x; x <= p2.x; x++)
+  {
+    drawPixel({steep ? y : x, steep ? x : y}, sym);
+    error -= dy;
+    if (error < 0)
+    {
+      y += ystep;
+      error += dx;
+    }
+  }
+}

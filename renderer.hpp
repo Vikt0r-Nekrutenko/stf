@@ -21,6 +21,7 @@ class Renderer
   void drawNumber(const Vec2d<uint8_t>& pos, const int n);
   void drawNumber(const Vec2d<uint8_t>& pos, const double n);
   void draw(const Vec2d<uint8_t>& pos, const char *format, ...);
+  void drawLine(Vec2d<uint8_t> p1, Vec2d<uint8_t> p2, uint8_t sym);
   
   private:
   
