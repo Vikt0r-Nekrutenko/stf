@@ -8,18 +8,13 @@ namespace stf {
 class Renderer
 {
   public:
-  const uint8_t Width;
-  const uint8_t Height;
+
+  const Vec2d<uint8_t> Size;
   
-  Renderer(const uint8_t w, const uint8_t h);
+  Renderer(const Vec2d<uint8_t>& size);
+  
   void display();
   void clear(const char sym = ' ');
-  
-  void drawPixel(const uint8_t x, const uint8_t y, const char sym);
-  void drawText(const uint8_t x, const uint8_t y, const char *txt);
-  void drawNumber(const uint8_t x, const uint8_t y, const int n);
-  void drawNumber(const uint8_t x, const uint8_t y, const double n);
-  void draw(const uint8_t x, const uint8_t y, const char *format, ...);
   
   void drawPixel(const Vec2d<uint8_t>& pos, const char sym);
   void drawText(const Vec2d<uint8_t>& pos, const char *txt);

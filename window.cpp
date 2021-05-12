@@ -6,7 +6,7 @@ using namespace std;
 using namespace chrono;
 
 stf::Window::Window(const uint8_t w, const uint8_t h) 
-: renderer(w, h) { }
+: renderer({w, h}) { }
     
 int stf::Window::run()
 {
@@ -34,7 +34,7 @@ int stf::Window::run()
     }
 
     renderer.clear();
-    renderer.draw(12, 0, "FPS: %f", fps);
+    renderer.draw({12u, 0u}, "FPS: %d", (int)fps);
     update(dt);
     renderer.display();
     
