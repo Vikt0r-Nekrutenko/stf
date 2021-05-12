@@ -7,7 +7,7 @@
 #include <unistd.h>
 #include <err.h>
 
-winsize stf::getws()
+stf::Vec2d<uint8_t> stf::getws()
 {
     winsize ws;
     int fd;
@@ -18,7 +18,7 @@ winsize stf::getws()
     if (ioctl(fd, TIOCGWINSZ, &ws) < 0) err(1, "/dev/tty");
 
     close(fd);
-    return ws;
+    return {ws.ws_col, ws.ws_row};
 }
 
 char *stf::tostr(int n, char* b)

@@ -11,7 +11,7 @@ class Window
 {
     public:
     
-    Window(const uint8_t w, const uint8_t h);
+    Window(const Vec2d<uint8_t>& size);
     
     virtual void update(const float dt) = 0;
     

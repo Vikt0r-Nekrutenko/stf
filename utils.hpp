@@ -10,7 +10,7 @@ namespace stf {
 
 constexpr long long str_buff_size = 32;
 
-winsize getws();
+Vec2d<uint8_t> getws();
 char *tostr(int n, char* b);
 char *tostr(double n, char *b);
 void set_mode(int want_key);

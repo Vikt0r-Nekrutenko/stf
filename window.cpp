@@ -5,8 +5,8 @@
 using namespace std;
 using namespace chrono;
 
-stf::Window::Window(const uint8_t w, const uint8_t h) 
-: renderer({w, h}) { }
+stf::Window::Window(const Vec2d<uint8_t>& size) 
+: renderer(size) { }
     
 int stf::Window::run()
 {
