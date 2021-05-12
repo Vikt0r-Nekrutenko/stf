@@ -21,7 +21,7 @@ winsize stf::getws()
     return ws;
 }
 
-char *stf::itostr(int n, char* b)
+char *stf::tostr(int n, char* b)
 {
     int i = 10, t = n, g = 0;
     if (n == 0)
@@ -50,9 +50,9 @@ char *stf::itostr(int n, char* b)
     return b;
 }
 
-char *stf::ftostr(double n, char* buff, const uint8_t max_sym)
+char *stf::tostr(double n, char* b)
 {
-  memset(buff, 0, str_buff_size);
+  memset(b, 0, str_buff_size);
   long long inum;
   long long symcount = 1;
   
@@ -72,20 +72,20 @@ char *stf::ftostr(double n, char* buff, const uint8_t max_sym)
 	
 	while(inum || symcount)
 	{
-	  buff[--symcount] = (inum % 10) + '0';
+	  b[--symcount] = (inum % 10) + '0';
 	  inum /= 10;
 	}
 	
-	if(buff[0]=='0'&&buff[1]!='.') buff[0]='-';
+	if(b[0]=='0'&&b[1]!='.') b[0]='-';
 	
-	buff[pointpos] = '.';
+	b[pointpos] = '.';
 	int i = 0;
-  while(i++ < max_sym) 
+  while(i++ < 5) 
   {
-    buff[++pointpos] = (int)(rpart * 10.f) % 10 + '0';
+    b[++pointpos] = (int)(rpart * 10.f) % 10 + '0';
     rpart *= 10.f;
   }
-  return buff;
+  return b;
 }
 
 void stf::set_mode(int want_key)
