@@ -2,7 +2,7 @@
 #include "utils.hpp"
 #include <cstdarg>
 
-stf::Renderer::Renderer(const Vec2d<uint8_t>& size)
+stf::Renderer::Renderer(const Vec2f& size)
   : Size(size)
 {
   m_pixs = std::vector<uint8_t>(size.x * size.y);
@@ -35,13 +35,13 @@ void stf::Renderer::clear(const char sym)
   }
 }
 
-void stf::Renderer::drawPixel(const Vec2d<uint8_t>& pos, const char sym)
+void stf::Renderer::drawPixel(const Vec2f& pos, const char sym)
 {
-  if(pos.x >= Size.x || pos.y >= Size.y) return;
+  if(pos.x < 0.f || pos.y < 0.f || pos.x >= Size.x || pos.y >= Size.y) return;
   m_pixs.at(Size.x * pos.y + pos.x) = sym;
 }
 
-void stf::Renderer::drawText(const Vec2d<uint8_t>& pos, const char *txt)
+void stf::Renderer::drawText(const Vec2f& pos, const char *txt)
 {
   int len = strlen(txt);
   for(int i = 0; i < len; i++)
@@ -50,19 +50,19 @@ void stf::Renderer::drawText(const Vec2d<uint8_t>& pos, const char *txt)
   }
 }
 
-void stf::Renderer::drawNumber(const Vec2d<uint8_t>& pos, const int n)
+void stf::Renderer::drawNumber(const Vec2f& pos, const int n)
 {
   char buff[str_buff_size];
   drawText(pos, tostr(n, buff));
 }
 
-void stf::Renderer::drawNumber(const Vec2d<uint8_t>& pos, const double n)
+void stf::Renderer::drawNumber(const Vec2f& pos, const double n)
 {
   char buff[str_buff_size];
   drawText(pos, tostr(n, buff));
 }
 
-void stf::Renderer::draw(const Vec2d<uint8_t>& pos, const char *format, ...)
+void stf::Renderer::draw(const Vec2f& pos, const char *format, ...)
 {
   {
   va_list vl;
@@ -105,7 +105,7 @@ void stf::Renderer::draw(const Vec2d<uint8_t>& pos, const char *format, ...)
 }
 }
 
-void stf::Renderer::drawLine(Vec2d<uint8_t> p1, Vec2d<uint8_t> p2, uint8_t sym)
+void stf::Renderer::drawLine(Vec2f p1, Vec2f p2, uint8_t sym)
 {
   int steep = std::abs(p2.y - p1.y) > std::abs(p2.x - p1.x);
   if (steep)

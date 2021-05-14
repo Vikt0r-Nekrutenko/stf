@@ -1,0 +1,86 @@
+#pragma once
+
+#include <cmath>
+
+namespace stf
+{
+
+struct Vec2f
+{
+  float x;
+  float y;
+  
+  Vec2f(const float& x, const float& y)
+  :
+  x(x),
+  y(y)
+  {
+    
+  }
+  
+  Vec2f operator+(const Vec2f& vec)
+  {
+    return { x + vec.x, y + vec.y };
+  }
+  
+  Vec2f operator-(const Vec2f& vec) const
+  {
+    return { x - vec.x, y - vec.y };
+  }
+  
+  Vec2f operator*(const Vec2f& vec)
+  {
+    return { x * vec.x, y * vec.y };
+  }
+  
+  Vec2f operator/(const Vec2f& vec) const
+  {
+    return { x / vec.x, y / vec.y };
+  }
+  
+  Vec2f operator/(const float& n) const
+  {
+    return { x / n, y / n };
+  }
+  
+  Vec2f operator+(const float& n) const
+  {
+    return { x + n, y + n };
+  }
+  
+  Vec2f operator-()
+  {
+    return { -x, -y };
+  }
+  
+  Vec2f& operator+=(const Vec2f& vec)
+  {
+    x += vec.x;
+    y += vec.y;
+    return *this;
+  }
+  
+  Vec2f& operator-=(const Vec2f& vec)
+  {
+    x -= vec.x;
+    y -= vec.y;
+    return *this;
+  }
+  
+  float diff(const Vec2f& vec)
+  {
+    return std::sqrt(std::pow(x-vec.x, 2) + std::pow(y-vec.y, 2));
+  }
+  
+  bool operator==(const Vec2f& vec)
+  {
+    return this->diff(vec) <= 0.0001f;
+  }
+  
+  bool operator!=(const Vec2f& vec)
+  {
+    return this->diff(vec) > 0.0001f;
+  }
+};
+
+}

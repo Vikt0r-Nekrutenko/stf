@@ -7,7 +7,7 @@
 #include <unistd.h>
 #include <err.h>
 
-stf::Vec2d<uint8_t> stf::getws()
+stf::Vec2f stf::getws()
 {
     winsize ws;
     int fd;
@@ -76,9 +76,9 @@ char *stf::tostr(double n, char* b)
 	  inum /= 10;
 	}
 	
+	b[pointpos] = '.';
 	if(b[0]=='0'&&b[1]!='.') b[0]='-';
 	
-	b[pointpos] = '.';
 	int i = 0;
   while(i++ < 5) 
   {
