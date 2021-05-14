@@ -17,10 +17,13 @@ class Window
     
     virtual void keyEvents(const int key) = 0;
     
+    void camUpdate(const Vec2f& obj_pos);
+    
     int run();
     
     protected:
     
     stf::Renderer renderer;
+    stf::Vec2f camera { 0, 0 };
 };
 }

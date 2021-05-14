@@ -6,8 +6,14 @@ using namespace std;
 using namespace chrono;
 
 stf::Window::Window(const Vec2f& size) 
-: renderer(size) { }
-    
+: renderer(size)
+{ }
+
+void stf::Window::camUpdate(const Vec2f& obj_pos)
+{
+  camera = obj_pos - renderer.Size / 2;
+}
+
 int stf::Window::run()
 {
   double dt = 0.0, elpsdTime = 0.0, fps = 0.0;
