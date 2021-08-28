@@ -23,7 +23,7 @@ void stf::Renderer::clear(const char sym)
   {
     for(uint8_t x = 0; x < Size.x; x++)
     {
-      if(x==0 || y==0 || x==Size.x-1 || y==Size.y-1)
+      if(x==0 || y==0 || x==(uint8_t)Size.x-1 || y==(uint8_t)Size.y-1)
       {
         drawPixel({x, y}, '*');
       }
@@ -38,7 +38,7 @@ void stf::Renderer::clear(const char sym)
 void stf::Renderer::drawPixel(const Vec2f& pos, const char sym)
 {
   if(pos.x < 0.f || pos.y < 0.f || pos.x >= Size.x || pos.y >= Size.y) return;
-  m_pixs.at(Size.x * pos.y + pos.x) = sym;
+  m_pixs.at(Size.x * (int)pos.y + (int)pos.x) = sym;
 }
 
 void stf::Renderer::drawText(const Vec2f& pos, const char *txt)

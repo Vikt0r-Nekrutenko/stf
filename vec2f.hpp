@@ -18,7 +18,7 @@ struct Vec2f
     
   }
   
-  Vec2f operator+(const Vec2f& vec)
+  Vec2f operator+(const Vec2f& vec) const
   {
     return { x + vec.x, y + vec.y };
   }
@@ -28,7 +28,7 @@ struct Vec2f
     return { x - vec.x, y - vec.y };
   }
   
-  Vec2f operator*(const Vec2f& vec)
+  Vec2f operator*(const Vec2f& vec) const
   {
     return { x * vec.x, y * vec.y };
   }
@@ -36,6 +36,11 @@ struct Vec2f
   Vec2f operator/(const Vec2f& vec) const
   {
     return { x / vec.x, y / vec.y };
+  }
+  
+  Vec2f operator*(const float& n) const
+  {
+    return { x * n, y * n };
   }
   
   Vec2f operator/(const float& n) const
@@ -48,7 +53,7 @@ struct Vec2f
     return { x + n, y + n };
   }
   
-  Vec2f operator-()
+  Vec2f operator-() const
   {
     return { -x, -y };
   }
@@ -67,17 +72,17 @@ struct Vec2f
     return *this;
   }
   
-  float diff(const Vec2f& vec)
+  float diff(const Vec2f& vec) const
   {
     return std::sqrt(std::pow(x-vec.x, 2) + std::pow(y-vec.y, 2));
   }
   
-  bool operator==(const Vec2f& vec)
+  bool operator==(const Vec2f& vec) const
   {
     return this->diff(vec) <= 0.0001f;
   }
   
-  bool operator!=(const Vec2f& vec)
+  bool operator!=(const Vec2f& vec) const
   {
     return this->diff(vec) > 0.0001f;
   }

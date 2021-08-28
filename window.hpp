@@ -17,7 +17,7 @@ class Window
     
     virtual void keyEvents(const int key) = 0;
     
-    void camUpdate(const Vec2f& obj_pos);
+    void camUpdate(const Vec2f& obj_pos, const Vec2f& lim);
     
     int run();
     
