@@ -52,6 +52,11 @@ struct Vec2f
   {
     return { x + n, y + n };
   }
+
+  Vec2f operator-(const float& n) const
+  {
+    return { x - n, y - n };
+  }
   
   Vec2f operator-() const
   {

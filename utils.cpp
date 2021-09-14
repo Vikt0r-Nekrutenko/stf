@@ -140,8 +140,8 @@ stf::Input stf::get_input()
             new_inp.type = InputType::mouse;
             new_inp.mouseRecord.unused  = getchar();
             new_inp.mouseRecord.type    = (MouseInputType)getchar();
-            new_inp.mouseRecord.x       = getchar();
-            new_inp.mouseRecord.y       = getchar();
+            new_inp.mouseRecord.x       = getchar() - 33;
+            new_inp.mouseRecord.y       = getchar() - 33;
         }
         else {
             new_inp.type      = InputType::keyboard;
