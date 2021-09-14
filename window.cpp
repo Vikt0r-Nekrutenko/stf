@@ -31,7 +31,7 @@ int stf::Window::run()
   double dt = 0.0, elpsdTime = 0.0, fps = 0.0;
   size_t cntdFrms = 0ull;
         
-  fputs("\e[?25l", stdout);
+  system("echo \"\\e[?25l\"\"\\e[?1000h\"");
   while(true)
   {
     if (elpsdTime >= 1.0)
@@ -39,21 +39,24 @@ int stf::Window::run()
       fps = cntdFrms / elpsdTime;
       elpsdTime = cntdFrms = 0;
     }
-    int sym = 0;
+
     auto t1 = high_resolution_clock::now();
+
     stf::set_mode(1);
-    if((sym = stf::get_key()))
+    Input inp = get_input();
+
+    if(inp.type == InputType::keyboard && inp.keyRecord == 'q') break;
+
+    switch (inp.type)
     {
-      if(sym == 'q') 
-      {
-        break;
-      }
-      keyEvents(sym);
+    case InputType::none:                                       break;
+    case InputType::keyboard:   keyEvents(inp.keyRecord);       break;
+    case InputType::mouse:      mouseEvents(inp.mouseRecord);   break;
     }
 
     renderer.clear();
-    renderer.draw({12u, 0u}, "FPS: %d", (int)fps);
-    update(dt);
+    renderer.draw({12u, 0u}, "FPS: %d", int(fps));
+    update(float(dt));
     renderer.display();
     
     auto t2 = high_resolution_clock::now();
@@ -61,5 +64,6 @@ int stf::Window::run()
     elpsdTime += dt;
     cntdFrms++;
   }
+  system("stty echo && echo \"\\e[?1000l\"");
   return 0;
 }

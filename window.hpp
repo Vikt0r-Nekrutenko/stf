@@ -16,6 +16,8 @@ class Window
     virtual void update(const float dt) = 0;
     
     virtual void keyEvents(const int key) = 0;
+
+    virtual void mouseEvents(const MouseRecord &mr) = 0;
     
     void camUpdate(const Vec2f& obj_pos, const Vec2f& lim);
     
