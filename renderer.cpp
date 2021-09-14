@@ -1,6 +1,7 @@
 #include "renderer.hpp"
 #include "utils.hpp"
 #include <cstdarg>
+#include <cstring>
 
 stf::Renderer::Renderer(const Vec2f& size)
   : Size(size)

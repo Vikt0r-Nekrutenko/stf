@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <err.h>
+#include <cstring>
 
 stf::Vec2f stf::getws()
 {
@@ -117,4 +118,36 @@ int stf::get_key()
 		set_mode(0);
 	}
 	return c;
+}
+
+stf::Input stf::get_input()
+{
+    struct timeval tv;
+    fd_set fs;
+    tv.tv_usec = tv.tv_sec = 0;
+    FD_ZERO(&fs);
+    FD_SET(STDIN_FILENO, &fs);
+    select(STDIN_FILENO + 1, &fs, 0, 0, &tv);
+
+    int key = 0;
+    Input new_inp;
+    memset(&new_inp, 0, sizeof(new_inp));
+    
+    if (FD_ISSET(STDIN_FILENO, &fs)) {
+        key = getchar();
+        if (key == 27 && getchar() == 91)
+        {
+            new_inp.type = InputType::mouse;
+            new_inp.mouseRecord.unused  = getchar();
+            new_inp.mouseRecord.type    = (MouseInputType)getchar();
+            new_inp.mouseRecord.x       = getchar();
+            new_inp.mouseRecord.y       = getchar();
+        }
+        else {
+            new_inp.type      = InputType::keyboard;
+            new_inp.keyRecord = key;
+        }
+        set_mode(0);
+    }
+    return new_inp;
 }
