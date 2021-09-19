@@ -6,16 +6,21 @@ using namespace std;
 using namespace chrono;
 
 stf::Window::Window()
-  : renderer()
   { }
 
 stf::Window::Window(const Vec2d& size) 
   : renderer(size)
   { }
 
-void stf::Window::camUpdate(const Vec2f& obj_pos, const Vec2f& lim)
+void stf::Window::camUpdate(const Vec2f& obj_pos, const Vec2d& lim)
 {
-  if(lim == Vec2f(0,0)) { camera = obj_pos - renderer.Size/2; return; }
+  if(lim == Vec2d(0,0)) 
+  { 
+    camera.x = obj_pos.x - renderer.Size.x / 2; 
+    camera.y = obj_pos.y - renderer.Size.y / 2; 
+    return; 
+  }
+  
   const float rw = renderer.Size.x / 2;
   const float rh = renderer.Size.y / 2;
     
