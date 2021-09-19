@@ -2,10 +2,12 @@
 
 #include <cmath>
 
+#include "global.hpp"
+
 namespace stf
 {
 
-struct Vec2f
+struct STF_EXPORT Vec2f
 {
   float x;
   float y;

@@ -1,11 +1,12 @@
 #pragma once
 
 #include <cmath>
+#include "global.hpp"
 
 namespace stf
 {
 
-struct Vec2d
+struct STF_EXPORT Vec2d
 {
   int x;
   int y;
