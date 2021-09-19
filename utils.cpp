@@ -31,7 +31,7 @@ stf::Vec2d stf::getws()
     #else
     
     CONSOLE_SCREEN_BUFFER_INFO csbi;
-    GetConsoleScreenBufferInfo(hConsole, &csbi);
+    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
 
     csbi.srWindow.Bottom+=1;
     csbi.srWindow.Right +=1;
@@ -176,6 +176,7 @@ stf::InputRecord stf::get_input()
     #else
 
     HANDLE in = GetStdHandle(STD_INPUT_HANDLE);
+    INPUT_RECORD ir[32];
     DWORD n;
 
     GetNumberOfConsoleInputEvents(in, &n);
