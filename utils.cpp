@@ -1,15 +1,22 @@
 #include "utils.hpp"
 
-#include <termios.h>
-#include <fcntl.h>
 #include <cstdlib>
 #include <stdio.h>
+#include <cstring>
+
+#ifndef WIN_SYS
+#include <termios.h>
+#include <fcntl.h>
 #include <unistd.h>
 #include <err.h>
-#include <cstring>
+#else
+#include <windows.h>
+#endif
 
 stf::Vec2d stf::getws()
 {
+    #ifndef WIN_SYS
+
     winsize ws;
     int fd;
 
@@ -20,6 +27,17 @@ stf::Vec2d stf::getws()
 
     close(fd);
     return {ws.ws_col, ws.ws_row};
+
+    #else
+    
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    GetConsoleScreenBufferInfo(hConsole, &csbi);
+
+    csbi.srWindow.Bottom+=1;
+    csbi.srWindow.Right +=1;
+    return { csbi.srWindow.Right, csbi.srWindow.Bottom };
+    
+    #endif
 }
 
 char *stf::tostr(int n, char* b)
@@ -89,6 +107,7 @@ char *stf::tostr(double n, char* b)
   return b;
 }
 
+#ifndef WIN_SYS
 void stf::set_mode(int want_key)
 {
 	static struct termios old, newt;
@@ -119,9 +138,15 @@ int stf::get_key()
 	}
 	return c;
 }
+#endif
 
 stf::InputRecord stf::get_input()
 {
+  InputRecord new_inp;
+  memset(&new_inp, 0, sizeof(new_inp));
+    
+    #ifndef WIN_SYS
+    
     struct timeval tv;
     fd_set fs;
     tv.tv_usec = tv.tv_sec = 0;
@@ -130,8 +155,6 @@ stf::InputRecord stf::get_input()
     select(STDIN_FILENO + 1, &fs, 0, 0, &tv);
 
     int key = 0;
-    InputRecord new_inp;
-    memset(&new_inp, 0, sizeof(new_inp));
     
     if (FD_ISSET(STDIN_FILENO, &fs)) {
         key = getchar();
@@ -149,5 +172,39 @@ stf::InputRecord stf::get_input()
         }
         set_mode(0);
     }
+    
+    #else
+
+    HANDLE in = GetStdHandle(STD_INPUT_HANDLE);
+    DWORD n;
+
+    GetNumberOfConsoleInputEvents(in, &n);
+    if (n > 0)
+    {
+      ReadConsoleInputA(in, ir, n, &n);
+
+      for (DWORD i = 0; i < n; i++)
+      {
+        switch (ir[i].EventType)
+        {
+        case MOUSE_EVENT:
+        new_inp.type = InputType::mouse;
+        new_inp.mouseRecord.unused = 0;
+        new_inp.mouseRecord.x = ir[i].Event.MouseEvent.dwMousePosition.X;
+        new_inp.mouseRecord.y = ir[i].Event.MouseEvent.dwMousePosition.Y;
+        if (ir[i].Event.MouseEvent.dwButtonState == FROM_LEFT_1ST_BUTTON_PRESSED) new_inp.mouseRecord.type = MouseInputType::leftPressed;
+        else if(ir[i].Event.MouseEvent.dwButtonState == RIGHTMOST_BUTTON_PRESSED) new_inp.mouseRecord.type = MouseInputType::rightPressed;
+        break;
+
+        case KEY_EVENT:
+        new_inp.type = InputType::keyboard;
+        new_inp.keyRecord = ir[i].Event.KeyEvent.uChar.AsciiChar;
+        break;
+        }
+      }
+    }
+
+    #endif
+    
     return new_inp;
 }
