@@ -120,7 +120,7 @@ int stf::get_key()
 	return c;
 }
 
-stf::Input stf::get_input()
+stf::InputRecord stf::get_input()
 {
     struct timeval tv;
     fd_set fs;
@@ -130,7 +130,7 @@ stf::Input stf::get_input()
     select(STDIN_FILENO + 1, &fs, 0, 0, &tv);
 
     int key = 0;
-    Input new_inp;
+    InputRecord new_inp;
     memset(&new_inp, 0, sizeof(new_inp));
     
     if (FD_ISSET(STDIN_FILENO, &fs)) {

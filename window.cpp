@@ -47,7 +47,7 @@ int stf::Window::run()
     auto t1 = high_resolution_clock::now();
 
     stf::set_mode(1);
-    Input inp = get_input();
+    InputRecord inp = get_input();
 
     if(inp.type == InputType::keyboard && inp.keyRecord == 'q') break;
 
