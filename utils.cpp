@@ -8,7 +8,7 @@
 #include <err.h>
 #include <cstring>
 
-stf::Vec2f stf::getws()
+stf::Vec2d stf::getws()
 {
     winsize ws;
     int fd;

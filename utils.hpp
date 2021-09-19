@@ -4,14 +4,14 @@
 #include <limits>
 #include <numeric>
 #include <random>
-#include "vec2f.hpp"
+#include "vec2d.hpp"
 #include "input.hpp"
 
 namespace stf {
 
 constexpr long long str_buff_size = 32;
 
-Vec2f getws();
+Vec2d getws();
 char *tostr(int n, char* b);
 char *tostr(double n, char *b);
 void set_mode(int want_key);
