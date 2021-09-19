@@ -7,7 +7,7 @@
  
 namespace stf
 {
-class Window
+class STF_EXPORT Window
 {
     public:
     

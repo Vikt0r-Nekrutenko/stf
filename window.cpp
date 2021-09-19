@@ -6,16 +6,21 @@ using namespace std;
 using namespace chrono;
 
 stf::Window::Window()
-  : renderer()
   { }
 
 stf::Window::Window(const Vec2d& size) 
   : renderer(size)
   { }
 
-void stf::Window::camUpdate(const Vec2f& obj_pos, const Vec2f& lim)
+void stf::Window::camUpdate(const Vec2f& obj_pos, const Vec2d& lim)
 {
-  if(lim == Vec2f(0,0)) { camera = obj_pos - renderer.Size/2; return; }
+  if(lim == Vec2d(0,0)) 
+  { 
+    camera.x = obj_pos.x - renderer.Size.x / 2; 
+    camera.y = obj_pos.y - renderer.Size.y / 2; 
+    return; 
+  }
+  
   const float rw = renderer.Size.x / 2;
   const float rh = renderer.Size.y / 2;
     
@@ -34,8 +39,24 @@ int stf::Window::run()
 {
   double dt = 0.0, elpsdTime = 0.0, fps = 0.0;
   size_t cntdFrms = 0ull;
-        
+  
+  #ifndef WIN_SYS
+  
   system("echo \"\\e[?25l\"\"\\e[?1000h\"");
+  
+  #else
+
+  auto setCursorVisibility = [](bool visibility){
+    CONSOLE_CURSOR_INFO cursorInfo;
+    GetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
+    cursorInfo.bVisible = visibility;
+    SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
+  };
+
+  setCursorVisibility(false);
+
+  #endif
+
   while(true)
   {
     if (elpsdTime >= 1.0)
@@ -46,7 +67,12 @@ int stf::Window::run()
 
     auto t1 = high_resolution_clock::now();
 
+    #ifndef WIN_SYS
+
     stf::set_mode(1);
+    
+    #endif
+
     InputRecord inp = get_input();
 
     if(inp.type == InputType::keyboard && inp.keyRecord == 'q') break;
@@ -68,6 +94,16 @@ int stf::Window::run()
     elpsdTime += dt;
     cntdFrms++;
   }
+
+  #ifndef WIN_SYS
+  
   system("stty echo && echo \"\\e[?1000l\"");
+  
+  #else
+  
+  setCursorVisibility(true);
+
+  #endif
+  
   return 0;
 }

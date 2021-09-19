@@ -1,22 +1,31 @@
 #pragma once
 #include <cstdint>
-#include <sys/ioctl.h>
 #include <limits>
 #include <numeric>
 #include <random>
+
 #include "vec2d.hpp"
 #include "input.hpp"
+#include "global.hpp"
+
+#ifndef WIN_SYS
+#include <sys/ioctl.h>
+#endif
 
 namespace stf {
 
 constexpr long long str_buff_size = 32;
 
-Vec2d getws();
-char *tostr(int n, char* b);
-char *tostr(double n, char *b);
-void set_mode(int want_key);
-int get_key();
-Input get_input();
+Vec2d STF_EXPORT getws();
+char * STF_EXPORT tostr(int n, char* b);
+char * STF_EXPORT tostr(double n, char *b);
+
+#ifndef WIN_SYS
+void STF_EXPORT set_mode(int want_key);
+int STF_EXPORT get_key();
+#endif
+
+InputRecord STF_EXPORT get_input();
 
 template<typename t = double> t trand(const t min, const t max)
 {
