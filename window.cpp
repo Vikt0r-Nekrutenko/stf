@@ -9,7 +9,7 @@ stf::Window::Window()
   : renderer()
   { }
 
-stf::Window::Window(const Vec2f& size) 
+stf::Window::Window(const Vec2d& size) 
   : renderer(size)
   { }
 
