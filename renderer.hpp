@@ -11,6 +11,7 @@ class Renderer
 
   const Vec2f Size;
   
+  Renderer();
   Renderer(const Vec2f& size);
   
   void display();

@@ -3,6 +3,12 @@
 #include <cstdarg>
 #include <cstring>
 
+stf::Renderer::Renderer()
+  : Size(getws())
+{
+
+}
+
 stf::Renderer::Renderer(const Vec2f& size)
   : Size(size)
 {

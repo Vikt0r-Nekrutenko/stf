@@ -5,9 +5,13 @@
 using namespace std;
 using namespace chrono;
 
+stf::Window::Window()
+  : renderer()
+  { }
+
 stf::Window::Window(const Vec2f& size) 
-: renderer(size)
-{ }
+  : renderer(size)
+  { }
 
 void stf::Window::camUpdate(const Vec2f& obj_pos, const Vec2f& lim)
 {
