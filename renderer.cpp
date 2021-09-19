@@ -9,7 +9,7 @@ stf::Renderer::Renderer()
 
 }
 
-stf::Renderer::Renderer(const Vec2f& size)
+stf::Renderer::Renderer(const Vec2d& size)
   : Size(size)
 {
   m_pixs = std::vector<uint8_t>(size.x * size.y);
@@ -26,11 +26,11 @@ void stf::Renderer::display()
     
 void stf::Renderer::clear(const char sym)
 {
-  for(uint8_t y = 0; y < Size.y; y++)
+  for(int y = 0; y < Size.y; y++)
   {
-    for(uint8_t x = 0; x < Size.x; x++)
+    for(int x = 0; x < Size.x; x++)
     {
-      if(x==0 || y==0 || x==(uint8_t)Size.x-1 || y==(uint8_t)Size.y-1)
+      if(x==0 || y==0 || x==Size.x-1 || y==Size.y-1)
       {
         drawPixel({x, y}, '*');
       }
@@ -42,13 +42,13 @@ void stf::Renderer::clear(const char sym)
   }
 }
 
-void stf::Renderer::drawPixel(const Vec2f& pos, const char sym)
+void stf::Renderer::drawPixel(const Vec2d& pos, const char sym)
 {
-  if(pos.x < 0.f || pos.y < 0.f || pos.x >= Size.x || pos.y >= Size.y) return;
-  m_pixs.at(Size.x * (int)pos.y + (int)pos.x) = sym;
+  if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
+  m_pixs.at(Size.x * pos.y + pos.x) = sym;
 }
 
-void stf::Renderer::drawText(const Vec2f& pos, const char *txt)
+void stf::Renderer::drawText(const Vec2d& pos, const char *txt)
 {
   int len = strlen(txt);
   for(int i = 0; i < len; i++)
@@ -57,19 +57,19 @@ void stf::Renderer::drawText(const Vec2f& pos, const char *txt)
   }
 }
 
-void stf::Renderer::drawNumber(const Vec2f& pos, const int n)
+void stf::Renderer::drawNumber(const Vec2d& pos, const int n)
 {
   char buff[str_buff_size];
   drawText(pos, tostr(n, buff));
 }
 
-void stf::Renderer::drawNumber(const Vec2f& pos, const double n)
+void stf::Renderer::drawNumber(const Vec2d& pos, const double n)
 {
   char buff[str_buff_size];
   drawText(pos, tostr(n, buff));
 }
 
-void stf::Renderer::draw(const Vec2f& pos, const char *format, ...)
+void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
 {
   {
   va_list vl;
@@ -112,7 +112,7 @@ void stf::Renderer::draw(const Vec2f& pos, const char *format, ...)
 }
 }
 
-void stf::Renderer::drawLine(Vec2f p1, Vec2f p2, uint8_t sym)
+void stf::Renderer::drawLine(Vec2d p1, Vec2d p2, uint8_t sym)
 {
   int steep = std::abs(p2.y - p1.y) > std::abs(p2.x - p1.x);
   if (steep)
