@@ -6,22 +6,60 @@
 stf::Renderer::Renderer()
   : Size(getws())
 {
+  #ifndef WIN_SYS
 
+  m_pixs = std::vector<uint8_t>(Size.x * Size.y);
+  
+  #else
+
+  m_pixs = new CHAR_INFO[Size.x * Size.y];
+
+  for(int i = 0; i < Size.x * Size.y; ++i)
+  {
+    m_pixs[i].Attributes = 7;
+    m_pixs[i].Char.AsciiChar = ' ';
+  }
+
+  #endif
 }
 
 stf::Renderer::Renderer(const Vec2d& size)
   : Size(size)
 {
+  #ifndef WIN_SYS
+
   m_pixs = std::vector<uint8_t>(size.x * size.y);
+  
+  #else
+
+  m_pixs = new CHAR_INFO[size.x * size.y];
+  
+  for(int i = 0; i < size.x * size.y; ++i)
+  {
+    m_pixs[i].Attributes = 7;
+    m_pixs[i].Char.AsciiChar = ' ';
+  }
+
+  #endif
 }
 
 void stf::Renderer::display()
 {
+  #ifndef WIN_SYS
+
   printf("\033[0;0H");
   for(uint8_t pix : m_pixs)
   {
     printf("%c", pix);
   }
+
+  #else
+
+  SMALL_RECT frame = { 0, 0, short(Size.x), short(Size.y) };
+  SetConsoleCursorPosition( GetStdHandle(STD_OUTPUT_HANDLE), { 0,0 });
+  WriteConsoleOutputA( GetStdHandle(STD_OUTPUT_HANDLE), m_pixs, { short(Size.x), short(Size.y) }, {0,0}, &frame);
+
+  #endif
 }
     
 void stf::Renderer::clear(const char sym)
@@ -45,7 +83,16 @@ void stf::Renderer::clear(const char sym)
 void stf::Renderer::drawPixel(const Vec2d& pos, const char sym)
 {
   if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
+  
+  #ifndef WIN_SYS 
+  
   m_pixs.at(Size.x * pos.y + pos.x) = sym;
+  
+  #else 
+
+  m_pixs[Size.x * pos.y + pos.x].Char.AsciiChar = sym;
+
+  #endif
 }
 
 void stf::Renderer::drawText(const Vec2d& pos, const char *txt)
