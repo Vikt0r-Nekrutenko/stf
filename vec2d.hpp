@@ -19,6 +19,7 @@ struct STF_EXPORT Vec2d
     
   }
   
+  /*vec2d*/
   Vec2d operator+(const Vec2d& vec) const
   {
     return { x + vec.x, y + vec.y };
@@ -39,6 +40,29 @@ struct STF_EXPORT Vec2d
     return { x / vec.x, y / vec.y };
   }
   
+  /*vec2f*/
+  Vec2d operator+(const Vec2f& vec) const
+  {
+    return { x + vec.x, y + vec.y };
+  }
+  
+  Vec2d operator-(const Vec2f& vec) const
+  {
+    return { x - vec.x, y - vec.y };
+  }
+  
+  Vec2d operator*(const Vec2f& vec) const
+  {
+    return { x * vec.x, y * vec.y };
+  }
+  
+  Vec2d operator/(const Vec2f& vec) const
+  {
+    return { x / vec.x, y / vec.y };
+  }
+
+  /*int*/
+
   Vec2d operator*(const int& n) const
   {
     return { x * n, y * n };
