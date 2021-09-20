@@ -6,116 +6,54 @@
 namespace stf
 {
 
+struct Vec2f;
+
 struct STF_EXPORT Vec2d
 {
   int x;
   int y;
   
-  Vec2d(const int& x, const int& y)
-  :
-  x(x),
-  y(y)
-  {
-    
-  }
+  Vec2d(const int& x, const int& y);
   
   /*vec2d*/
-  Vec2d operator+(const Vec2d& vec) const
-  {
-    return { x + vec.x, y + vec.y };
-  }
+  Vec2d operator+(const Vec2d& vec) const;
   
-  Vec2d operator-(const Vec2d& vec) const
-  {
-    return { x - vec.x, y - vec.y };
-  }
+  Vec2d operator-(const Vec2d& vec) const;
   
-  Vec2d operator*(const Vec2d& vec) const
-  {
-    return { x * vec.x, y * vec.y };
-  }
+  Vec2d operator*(const Vec2d& vec) const;
   
-  Vec2d operator/(const Vec2d& vec) const
-  {
-    return { x / vec.x, y / vec.y };
-  }
+  Vec2d operator/(const Vec2d& vec) const;
   
   /*vec2f*/
-  Vec2d operator+(const Vec2f& vec) const
-  {
-    return { x + vec.x, y + vec.y };
-  }
+  Vec2d operator+(const Vec2f& vec) const;
   
-  Vec2d operator-(const Vec2f& vec) const
-  {
-    return { x - vec.x, y - vec.y };
-  }
+  Vec2d operator-(const Vec2f& vec) const;
   
-  Vec2d operator*(const Vec2f& vec) const
-  {
-    return { x * vec.x, y * vec.y };
-  }
+  Vec2d operator*(const Vec2f& vec) const;
   
-  Vec2d operator/(const Vec2f& vec) const
-  {
-    return { x / vec.x, y / vec.y };
-  }
+  Vec2d operator/(const Vec2f& vec) const;
 
   /*int*/
 
-  Vec2d operator*(const int& n) const
-  {
-    return { x * n, y * n };
-  }
+  Vec2d operator*(const int& n) const;
   
-  Vec2d operator/(const int& n) const
-  {
-    return { x / n, y / n };
-  }
+  Vec2d operator/(const int& n) const;
   
-  Vec2d operator+(const int& n) const
-  {
-    return { x + n, y + n };
-  }
+  Vec2d operator+(const int& n) const;
 
-  Vec2d operator-(const int& n) const
-  {
-    return { x - n, y - n };
-  }
+  Vec2d operator-(const int& n) const;
   
-  Vec2d operator-() const
-  {
-    return { -x, -y };
-  }
+  Vec2d operator-() const;
   
-  Vec2d& operator+=(const Vec2d& vec)
-  {
-    x += vec.x;
-    y += vec.y;
-    return *this;
-  }
+  Vec2d& operator+=(const Vec2d& vec);
   
-  Vec2d& operator-=(const Vec2d& vec)
-  {
-    x -= vec.x;
-    y -= vec.y;
-    return *this;
-  }
+  Vec2d& operator-=(const Vec2d& vec);
   
-  float diff(const Vec2d& vec) const
-  {
-    return std::sqrt(std::pow(x-vec.x, 2) + std::pow(y-vec.y, 2));
-  }
+  float diff(const Vec2d& vec) const;
   
-  bool operator==(const Vec2d& vec) const
-  {
-    return this->diff(vec) < 1;
-  }
+  bool operator==(const Vec2d& vec) const;
   
-  bool operator!=(const Vec2d& vec) const
-  {
-    return this->diff(vec) > 1;
-  }
+  bool operator!=(const Vec2d& vec) const;
 };
 
 }
