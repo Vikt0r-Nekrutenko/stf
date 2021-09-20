@@ -35,22 +35,22 @@ return { x / vec.x, y / vec.y };
 /*vec2f*/
 Vec2d Vec2d::operator+(const Vec2f& vec) const
 {
-return { x + vec.x, y + vec.y };
+return { int(x + vec.x), int(y + vec.y) };
 }
 
 Vec2d Vec2d::operator-(const Vec2f& vec) const
 {
-return { x - vec.x, y - vec.y };
+return { int(x - vec.x), int(y - vec.y) };
 }
 
 Vec2d Vec2d::operator*(const Vec2f& vec) const
 {
-return { x * vec.x, y * vec.y };
+return { int(x * vec.x), int(y * vec.y) };
 }
 
 Vec2d Vec2d::operator/(const Vec2f& vec) const
 {
-return { x / vec.x, y / vec.y };
+return { int(x / vec.x), int(y / vec.y) };
 }
 
 /*int*/
