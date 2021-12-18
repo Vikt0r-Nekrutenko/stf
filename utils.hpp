@@ -1,8 +1,5 @@
 #pragma once
 #include <cstdint>
-#include <limits>
-#include <numeric>
-#include <random>
 
 #include "vec2d.hpp"
 #include "input.hpp"
@@ -26,26 +23,5 @@ int STF_EXPORT get_key();
 #endif
 
 InputRecord STF_EXPORT get_input();
-
-template<typename t = double> t trand(const t min, const t max)
-{
-  assert(std::is_arithmetic<t>::value);
-  assert(min < max);
-  static std::random_device rd;
-  static std::default_random_engine eng(rd());
-  
-  t value;
-  if(std::numeric_limits<t>::is_integer)
-  {
-    std::uniform_int_distribution<t> distr(min, max);
-    value = distr(eng);
-  }
-  else
-  {
-    std::uniform_real_distribution<t> distr(min, max);
-    value = distr(eng);
-  }
-  return value;
-}
 
 }
