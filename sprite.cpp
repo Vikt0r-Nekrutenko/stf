@@ -40,5 +40,13 @@ void stf::Sprite::readRect(std::ifstream &file)
     m_rect = new char[length];
     memset(m_rect, '@', length);
 
-    file.getline(m_rect, length);
+    std::string line;
+    std::getline(file, line); // drop the param line
+
+    for(int y = 0; y < m_size.y; ++y) {
+        std::getline(file, line);
+        for(int x = 0; x < m_size.x; ++x) {
+            m_rect[m_size.x * y + x] = line[x];
+        }
+    }
 }
