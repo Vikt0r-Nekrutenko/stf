@@ -85,7 +85,7 @@ int stf::Window::run()
     }
 
     renderer.clear();
-    renderer.draw({12u, 0u}, "FPS: %d", int(fps));
+    renderer.draw({0u, 0u}, "FPS: %d", int(fps));
     update(float(dt));
     renderer.display();
     
