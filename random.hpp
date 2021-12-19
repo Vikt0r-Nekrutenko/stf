@@ -9,11 +9,12 @@ namespace stf {
 class STF_EXPORT Random
 {
 public:
+    Random(const int seed = 0);
     float getNum(const float min, const float max);
     int getNum(const int min, const int max);
 private:
     static std::random_device rd;
-    static std::default_random_engine eng;
+    std::default_random_engine eng;
 };
 }
 #endif // RANDOM_HPP
