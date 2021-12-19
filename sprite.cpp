@@ -1,6 +1,6 @@
 #include "sprite.hpp"
 
-void Sprite::show(stf::Renderer &renderer, const stf::Vec2d &pos) const
+void stf::Sprite::show(stf::Renderer &renderer, const stf::Vec2d &pos) const
 {
     for(int y = 0; y < m_size.y; ++y) {
         for(int x = 0; x < m_size.x; ++x) {
@@ -10,12 +10,12 @@ void Sprite::show(stf::Renderer &renderer, const stf::Vec2d &pos) const
     }
 }
 
-void Sprite::readParams(std::ifstream &file)
+void stf::Sprite::readParams(std::ifstream &file)
 {
     file >> m_size.x >> m_size.y;
 }
 
-void Sprite::readRect(std::ifstream &file)
+void stf::Sprite::readRect(std::ifstream &file)
 {
     int length = m_size.x * m_size.y + 1;
     m_rect = new char[length];

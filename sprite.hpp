@@ -4,6 +4,8 @@
 #include <fstream>
 #include "renderer.hpp"
 
+namespace stf {
+
 class STF_EXPORT Sprite
 {
 public:
@@ -23,5 +25,7 @@ private:
     void readParams(std::ifstream &file);
     void readRect(std::ifstream &file);
 };
+
+}
 
 #endif // SPRITE_HPP
