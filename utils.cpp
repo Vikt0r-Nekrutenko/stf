@@ -32,7 +32,7 @@ stf::Vec2d stf::getws()
     
     CONSOLE_SCREEN_BUFFER_INFO csbi;
     GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
-    return { csbi.srWindow.Bottom + 1, csbi.srWindow.Right + 1 };
+    return { csbi.srWindow.Right + 1, csbi.srWindow.Bottom + 1 };
     
     #endif
 }
