@@ -5,6 +5,7 @@ CONFIG += c++11
 
 SOURCES += \
     random.cpp \
+    sprite.cpp \
     window.cpp \
     renderer.cpp \
     vec2d.cpp \
@@ -13,6 +14,7 @@ SOURCES += \
 
 HEADERS += \
     random.hpp \
+    sprite.hpp \
     window.hpp \
     renderer.hpp \
     global.hpp \
