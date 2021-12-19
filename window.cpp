@@ -85,8 +85,10 @@ int stf::Window::run()
     }
 
     renderer.clear();
+
     renderer.draw({0u, 0u}, "FPS: %d", int(fps));
-    update(float(dt));
+    if(!onUpdate(float(dt))) break;
+
     renderer.display();
     
     auto t2 = high_resolution_clock::now();

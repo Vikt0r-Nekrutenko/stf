@@ -15,7 +15,7 @@ class STF_EXPORT Window
 
     Window(const Vec2d& size);
     
-    virtual bool update(const float dt) = 0;
+    virtual bool onUpdate(const float dt) = 0;
     
     virtual void keyEvents(const int key) = 0;
 
