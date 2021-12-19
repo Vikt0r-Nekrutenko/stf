@@ -16,14 +16,12 @@ stf::AnimSprite::AnimSprite(const char *path) : Sprite()
 
 void stf::AnimSprite::show(stf::Renderer &renderer, const stf::Vec2d &pos) const
 {
-    int realWidth = m_size.x * m_frames;
-
     for(int y = 0; y < m_size.y; ++y) {
         for(int x = 0; x < m_size.x; ++x) {
 
             int ox = x + m_size.x * m_curfrm;
-            if(m_rect[realWidth * y + ox] != ',')
-                renderer.drawPixel(stf::Vec2d(x,y) + pos, m_rect[realWidth * y + ox]);
+            if(m_rect[m_realWidth * y + ox] != ',')
+                renderer.drawPixel(stf::Vec2d(x,y) + pos, m_rect[m_realWidth * y + ox]);
         }
     }
 }
@@ -31,11 +29,12 @@ void stf::AnimSprite::show(stf::Renderer &renderer, const stf::Vec2d &pos) const
 void stf::AnimSprite::readParams(std::ifstream &file)
 {
     file >> m_size.x >> m_size.y >> m_frames;
+    m_realWidth = m_size.x * m_frames;
 }
 
 void stf::AnimSprite::readRect(std::ifstream &file)
 {
-    int length = m_size.x * m_frames * m_size.y + 1;
+    int length = m_realWidth * m_size.y + 1;
     m_rect = new char[length];
     memset(m_rect, '@', length);
 
@@ -44,8 +43,8 @@ void stf::AnimSprite::readRect(std::ifstream &file)
 
     for(int y = 0; y < m_size.y; ++y) {
         std::getline(file, line);
-        for(int x = 0; x < m_size.x * m_frames; ++x) {
-            m_rect[m_size.x * m_frames * y + x] = line[x];
+        for(unsigned int x = 0; x < m_realWidth; ++x) {
+            m_rect[m_realWidth * y + x] = line[x];
         }
     }
 }

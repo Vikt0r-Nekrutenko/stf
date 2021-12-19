@@ -15,7 +15,7 @@ public:
     inline void next() { if(m_curfrm < m_frames - 1u) ++m_curfrm; else m_curfrm = 0u; }
 
 private:
-
+    unsigned int m_realWidth = 0u;
     unsigned int m_frames = 0u;
     unsigned int m_curfrm = 0u;
 
