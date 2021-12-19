@@ -1,6 +1,6 @@
 #include "sprite.hpp"
 
-Sprite::Sprite()
+void Sprite::readParams(std::ifstream &file)
 {
-
+    file >> m_size.x >> m_size.y;
 }
