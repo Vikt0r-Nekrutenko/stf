@@ -1,5 +1,15 @@
 #include "sprite.hpp"
 
+void Sprite::show(stf::Renderer &renderer, const stf::Vec2d &pos) const
+{
+    for(int y = 0; y < m_size.y; ++y) {
+        for(int x = 0; x < m_size.x; ++x) {
+            renderer.drawPixel(stf::Vec2d(x,y) + pos,
+                               m_rect[m_size.x * y + x] == ',' ? ' ' : m_rect[m_size.x * y + x]);
+        }
+    }
+}
+
 void Sprite::readParams(std::ifstream &file)
 {
     file >> m_size.x >> m_size.y;
