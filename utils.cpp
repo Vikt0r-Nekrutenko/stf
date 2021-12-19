@@ -195,8 +195,10 @@ stf::InputRecord stf::get_input()
         break;
 
         case KEY_EVENT:
-        new_inp.type = InputType::keyboard;
-        new_inp.keyRecord = ir[i].Event.KeyEvent.uChar.AsciiChar;
+            if(ir[i].Event.KeyEvent.bKeyDown){
+                new_inp.type = InputType::keyboard;
+                new_inp.keyRecord = ir[i].Event.KeyEvent.uChar.AsciiChar;
+            }
         break;
         }
       }

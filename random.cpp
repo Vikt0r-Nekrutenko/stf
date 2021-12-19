@@ -1,11 +1,12 @@
 #include "random.hpp"
 #include "renderer.hpp"
 
-std::random_device STF_EXPORT stf::Random::rd;
+std::random_device stf::Random::rd;
+std::default_random_engine stf::Random::eng(rd());
 
-stf::Random::Random(const int seed) : eng(rd())
+stf::Random::Random(const int seed)
 {
-    eng.seed(seed);
+//    eng.seed(seed);
 }
 
 float stf::Random::getNum(const float min, const float max)

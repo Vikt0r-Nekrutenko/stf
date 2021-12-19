@@ -14,7 +14,7 @@ public:
     int getNum(const int min, const int max);
 private:
     static std::random_device rd;
-    std::default_random_engine eng;
+    static std::default_random_engine eng;
 };
 }
 #endif // RANDOM_HPP
