@@ -4,6 +4,7 @@ DEFINES += STF_LIB
 CONFIG += c++11
 
 SOURCES += \
+    animsprite.cpp \
     random.cpp \
     sprite.cpp \
     window.cpp \
@@ -13,6 +14,7 @@ SOURCES += \
     utils.cpp \
 
 HEADERS += \
+    animsprite.hpp \
     random.hpp \
     sprite.hpp \
     window.hpp \

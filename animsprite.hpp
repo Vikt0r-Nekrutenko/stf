@@ -1,11 +1,27 @@
 #ifndef ANIMSPRITE_HPP
 #define ANIMSPRITE_HPP
 
+#include "sprite.hpp"
 
-class AnimSprite
+namespace stf {
+
+class STF_EXPORT AnimSprite : public Sprite
 {
 public:
-    AnimSprite();
+    AnimSprite(const char *path);
+    ~AnimSprite() override = default;
+
+    void show(stf::Renderer &renderer, const stf::Vec2d &pos) const final;
+    inline void next() { if(m_curfrm < m_frames - 1u) ++m_curfrm; else m_curfrm = 0u; }
+
+private:
+
+    unsigned int m_frames = 0u;
+    unsigned int m_curfrm = 0u;
+
+    void readParams(std::ifstream &file) final;
+    void readRect(std::ifstream &file) final;
 };
 
+}
 #endif // ANIMSPRITE_HPP
