@@ -1,5 +1,19 @@
 #include "sprite.hpp"
 
+stf::Sprite::Sprite(const char *path)
+{
+    std::ifstream file(path);
+
+    if(file.is_open()) {
+        readParams(file);
+
+        if(m_size != stf::Vec2d(0,0)) {
+            readRect(file);
+        }
+    }
+    file.close();
+}
+
 void stf::Sprite::show(stf::Renderer &renderer, const stf::Vec2d &pos) const
 {
     for(int y = 0; y < m_size.y; ++y) {
