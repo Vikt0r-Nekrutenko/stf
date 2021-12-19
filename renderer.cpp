@@ -68,14 +68,7 @@ void stf::Renderer::clear(const char sym)
   {
     for(int x = 0; x < Size.x; x++)
     {
-      if(x==0 || y==0 || x==Size.x-1 || y==Size.y-1)
-      {
-        drawPixel({x, y}, '*');
-      }
-      else 
-      {
         drawPixel({x, y}, sym);
-      }
     }
   }
 }
