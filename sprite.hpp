@@ -4,7 +4,7 @@
 #include <fstream>
 #include "renderer.hpp"
 
-class Sprite
+class STF_EXPORT Sprite
 {
 public:
     Sprite() = default;
@@ -20,8 +20,8 @@ private:
     stf::Vec2d m_size = { 0, 0 };
     char *m_rect = nullptr;
 
-    virtual void readParams(std::ifstream &file);
-    virtual void readRect(std::ifstream &file);
+    void readParams(std::ifstream &file);
+    void readRect(std::ifstream &file);
 };
 
 #endif // SPRITE_HPP
