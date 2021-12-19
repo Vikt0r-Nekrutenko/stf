@@ -11,19 +11,19 @@ class STF_EXPORT Sprite
 public:
     Sprite() = default;
     Sprite(const char *path);
-    ~Sprite();
+    virtual ~Sprite();
 
-    void show(stf::Renderer &renderer, const stf::Vec2d &pos) const;
+    virtual void show(stf::Renderer &renderer, const stf::Vec2d &pos) const;
 
     inline const stf::Vec2d& Size() const { return m_size; }
 
-private:
+protected:
 
     stf::Vec2d m_size = { 0, 0 };
     char *m_rect = nullptr;
 
-    void readParams(std::ifstream &file);
-    void readRect(std::ifstream &file);
+    virtual void readParams(std::ifstream &file);
+    virtual void readRect(std::ifstream &file);
 };
 
 }
