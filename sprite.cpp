@@ -14,6 +14,11 @@ stf::Sprite::Sprite(const char *path)
     file.close();
 }
 
+stf::Sprite::~Sprite()
+{
+    delete [] m_rect;
+}
+
 void stf::Sprite::show(stf::Renderer &renderer, const stf::Vec2d &pos) const
 {
     for(int y = 0; y < m_size.y; ++y) {
