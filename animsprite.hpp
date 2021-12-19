@@ -13,6 +13,7 @@ public:
 
     void show(stf::Renderer &renderer, const stf::Vec2d &pos) const final;
     inline void next() { if(m_curfrm < m_frames - 1u) ++m_curfrm; else m_curfrm = 0u; }
+    inline void prev() { if(m_curfrm == 0) m_curfrm = m_frames - 1u; else --m_curfrm; }
 
 private:
     unsigned int m_realWidth = 0u;
