@@ -9,8 +9,7 @@ namespace stf {
 class STF_EXPORT Random
 {
 public:
-    Random() = default;
-    Random(const int seed);
+    Random(const int seed = 0xffff);
     float getNum(const float min, const float max);
     int getNum(const int min, const int max);
 private:

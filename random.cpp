@@ -3,7 +3,7 @@
 
 std::random_device STF_EXPORT stf::Random::rd;
 
-stf::Random::Random(const int seed)
+stf::Random::Random(const int seed) : eng(rd())
 {
     eng.seed(seed);
 }
