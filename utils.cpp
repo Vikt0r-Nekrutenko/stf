@@ -208,3 +208,44 @@ stf::InputRecord stf::get_input()
     
     return new_inp;
 }
+
+stf::Time::Time(time_t *t)
+{
+    auto raw = time(t);
+    auto now = std::localtime(&raw);
+
+    m_year = now->tm_year;
+    m_month = now->tm_mon;
+    m_day = now->tm_mday;
+    m_hours = now->tm_hour;
+    m_minutes = now->tm_min;
+    m_seconds = now->tm_sec;
+
+    m_year += 1900;
+    m_month += 1;
+}
+
+stf::Time::Time(uint32_t year, uint32_t month, uint32_t day, uint32_t hours, uint32_t minutes, uint32_t seconds)
+    : m_year(year), m_month(month), m_day(day), m_hours(hours), m_minutes(minutes), m_seconds(seconds)
+{
+}
+
+std::string stf::Time::dateAsString() const {
+    return std::string(std::to_string(m_year) + "-" +
+                       twoDigitsConvert(m_month) + "-" +
+                       twoDigitsConvert(m_day));
+}
+
+std::string stf::Time::timeAsString() const {
+    return std::string(twoDigitsConvert(m_hours) + ":" +
+                       twoDigitsConvert(m_minutes) + ":" +
+                       twoDigitsConvert(m_seconds));
+}
+
+std::string stf::Time::asString() const {
+    return dateAsString() + " " + timeAsString();
+}
+
+std::string stf::Time::twoDigitsConvert(int value) const {
+    return (value < 10 ? "0" + std::to_string(value) : std::to_string(value));
+}

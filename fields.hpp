@@ -2,6 +2,7 @@
 #define FIELDS_HPP
 
 #include "model.hpp"
+#include "utils.hpp"
 
 namespace stf {
 
@@ -43,6 +44,13 @@ public:
     CharField(Model *model) : Field<char, MAX_CHAR_FIELD_SIZE>(model) { }
     char* operator = (const char *val);
     char* operator () () const;
+};
+
+class STF_EXPORT DateTimeField : public Field<Time>
+{
+public:
+    DateTimeField(Model *model) : Field<Time>(model) { }
+    using Field<Time>::operator=;
 };
 
 }
