@@ -46,6 +46,13 @@ public:
     char* operator () () const;
 };
 
+class STF_EXPORT FloatField : public Field<float>
+{
+public:
+    FloatField(Model *model) : Field<float>(model) { }
+    using Field<float>::operator=;
+};
+
 class STF_EXPORT DateTimeField : public Field<Time>
 {
 public:
