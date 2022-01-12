@@ -15,7 +15,7 @@ public:
     void *allocate(uint32_t size);
     void info() const;
 
-    inline const uint8_t* mem() const { return m_mem; }
+    inline uint8_t* mem() { return m_mem; }
     inline const uint32_t& offset() const { return  m_offset; }
 
 private:
