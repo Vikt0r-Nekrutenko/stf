@@ -43,11 +43,18 @@ public:
     T *m_ptr = nullptr;
 };
 
-class IntField : public Field<int>
+class STF_EXPORT IntField : public Field<int>
 {
 public:
     IntField(Model *model)
         : Field<int>(model)
+    {}
+};
+
+class STF_EXPORT UIntField : public Field<unsigned> {
+public:
+    UIntField(Model *model)
+        : Field<unsigned>(model)
     {}
 };
 
