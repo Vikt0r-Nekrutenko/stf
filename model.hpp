@@ -21,42 +21,5 @@ protected:
     FILE *m_db_file = nullptr;
 };
 
-template<typename T> class Field
-{
-public:
-    Field(Model *model)
-    {
-        m_ptr = (T *)model->alloc().allocate(sizeof (T));
-    }
-
-    virtual T operator = (const T val)
-    {
-        return (*m_ptr = val);
-    }
-
-    virtual T operator () ()
-    {
-        return *m_ptr;
-    }
-
-public:
-    T *m_ptr = nullptr;
-};
-
-class STF_EXPORT IntField : public Field<int>
-{
-public:
-    IntField(Model *model)
-        : Field<int>(model)
-    {}
-};
-
-class STF_EXPORT UIntField : public Field<unsigned> {
-public:
-    UIntField(Model *model)
-        : Field<unsigned>(model)
-    {}
-};
-
 }
 #endif // MODEL_HPP
