@@ -15,6 +15,9 @@ public:
     void *allocate(uint32_t size);
     void info() const;
 
+    inline const uint8_t* mem() const { return m_mem; }
+    inline const uint32_t& offset() const { return  m_offset; }
+
 private:
 
     uint8_t m_mem[MAX_FIELDS_SIZE];
