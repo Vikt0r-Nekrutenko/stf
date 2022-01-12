@@ -6,6 +6,7 @@ CONFIG += c++11
 SOURCES += \
     animsprite.cpp \
     fieldsallocator.cpp \
+    model.cpp \
     random.cpp \
     sprite.cpp \
     window.cpp \
@@ -17,6 +18,7 @@ SOURCES += \
 HEADERS += \
     animsprite.hpp \
     fieldsallocator.hpp \
+    model.hpp \
     random.hpp \
     sprite.hpp \
     window.hpp \

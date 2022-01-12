@@ -6,7 +6,7 @@
 
 namespace stf {
 
-constexpr uint32_t MAX_FIELDS_SIZE = 1028;
+constexpr uint32_t MAX_FIELDS_SIZE = 1024;
 
 class STF_EXPORT FieldsAllocator
 {
