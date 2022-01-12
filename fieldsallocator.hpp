@@ -2,18 +2,21 @@
 #define FIELDSALLOCATOR_HPP
 
 #include "global.hpp"
+#include <cstdint>
 
 namespace stf {
 
-constexpr unsigned long MAX_FIELDS_SIZE = 1028;
+constexpr uint32_t MAX_FIELDS_SIZE = 1028;
 
 class STF_EXPORT FieldsAllocator
 {
 public:
     FieldsAllocator();
+    void *allocate(uint32_t size);
 
 private:
-
+    uint8_t m_mem[MAX_FIELDS_SIZE];
+    uint32_t m_offset = 0u;
 };
 
 }

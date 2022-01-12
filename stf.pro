@@ -16,7 +16,7 @@ SOURCES += \
 
 HEADERS += \
     animsprite.hpp \
-    fieldallocator.hpp \
+    fieldsallocator.hpp \
     random.hpp \
     sprite.hpp \
     window.hpp \
