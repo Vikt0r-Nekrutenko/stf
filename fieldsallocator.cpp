@@ -21,9 +21,9 @@ void *stf::FieldsAllocator::allocate(uint32_t size)
 
 void stf::FieldsAllocator::info() const
 {
-    std::printf("Allocator [%x]\n"
-                "Offset [%x]: %ubyte\n"
-                "Memory [%x]\n", this, &m_offset, m_offset, m_mem);
+    std::printf("Allocator [%x] size [%u]byte\n"
+                "Offset [%x]: [%u]byte\n"
+                "Memory [%x]\n", this, sizeof(*this), &m_offset, m_offset, m_mem);
 
     for(uint32_t i = 0u; i < MAX_FIELDS_SIZE; ++i) {
         if(i % 4 == 0) printf("\t");
