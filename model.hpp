@@ -2,16 +2,18 @@
 #define MODEL_HPP
 
 #include "fieldsallocator.hpp"
+#include <cstdio>
 
 namespace stf {
 
-class Model
+class STF_EXPORT Model
 {
 public:
-    Model();
+    Model(const char *dbFileName);
 
 protected:
     FieldsAllocator m_alloc;
+    FILE *m_db_file = nullptr;
 };
 
 }
