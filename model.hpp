@@ -10,6 +10,7 @@ class STF_EXPORT Model
 {
 public:
     Model(const char *dbFileName);
+    void save() const;
 
 protected:
     FieldsAllocator m_alloc;
