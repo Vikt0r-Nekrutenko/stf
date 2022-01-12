@@ -13,8 +13,10 @@ class STF_EXPORT FieldsAllocator
 public:
     FieldsAllocator();
     void *allocate(uint32_t size);
+    void info() const;
 
 private:
+
     uint8_t m_mem[MAX_FIELDS_SIZE];
     uint32_t m_offset = 0u;
 };

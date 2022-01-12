@@ -1,4 +1,5 @@
 #include "fieldsallocator.hpp"
+#include <cstdio>
 #include <cstring>
 #include <exception>
 
@@ -16,4 +17,20 @@ void *stf::FieldsAllocator::allocate(uint32_t size)
     void *block = m_mem + m_offset;
     m_offset = newOffset;
     return block;
+}
+
+void stf::FieldsAllocator::info() const
+{
+    std::printf("Allocator [%x]\n"
+                "Offset [%x]: %ubyte\n"
+                "Memory [%x]\n", this, &m_offset, m_offset, m_mem);
+
+    for(uint32_t i = 0u; i < MAX_FIELDS_SIZE; ++i) {
+        if(i % 4 == 0) printf("\t");
+        if(i % 8 == 0) printf("\n%x\t", m_mem + i);
+        if(m_mem[i] < 0xf) printf("0");
+
+        printf("%x ", m_mem[i]);
+    }
+    printf("\n\n");
 }
