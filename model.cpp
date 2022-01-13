@@ -1,7 +1,7 @@
 #include "model.hpp"
 #include <cstring>
 
-stf::Model::Model(const char *dbFileName)
+stf::_Model::_Model(const char *dbFileName)
 {
     memset(m_title, 0, TITLE_LENGTH);
     m_db_file = fopen(dbFileName, "ab+");
@@ -13,7 +13,7 @@ stf::Model::Model(const char *dbFileName)
     fseek(m_db_file, 0, SEEK_SET);
 }
 
-void stf::Model::save()
+stf::_Model *stf::_Model::save()
 {
     if(m_isCreated) {
         writeTitle();
@@ -21,9 +21,10 @@ void stf::Model::save()
     }
 
     fwrite(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
+    return this;
 }
 
-void stf::Model::load(uint32_t id)
+stf::_Model *stf::_Model::load(uint32_t id)
 {
     if(!m_isVerified) {
         readTitle();
@@ -34,22 +35,24 @@ void stf::Model::load(uint32_t id)
 
     fseek(m_db_file, seek, SEEK_SET);
     fread(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
+
+    return this;
 }
 
-stf::FieldsAllocator &stf::Model::alloc(const stf::FieldID &fid)
+stf::FieldsAllocator &stf::_Model::alloc(const stf::FieldID &fid)
 {
     addFieldToTitle(fid);
     return m_alloc;
 }
 
-void stf::Model::writeTitle()
+void stf::_Model::writeTitle()
 {
     for(FieldID fid : m_title) {
         fwrite(&fid, sizeof(FieldID), 1, m_db_file);
     }
 }
 
-void stf::Model::readTitle()
+void stf::_Model::readTitle()
 {
     fseek(m_db_file, 0, SEEK_SET);
     for(FieldID fid : m_title) {
@@ -63,7 +66,7 @@ void stf::Model::readTitle()
     m_isVerified = true;
 }
 
-void stf::Model::addFieldToTitle(const stf::FieldID &fid)
+void stf::_Model::addFieldToTitle(const stf::FieldID &fid)
 {
     if(m_tptr < TITLE_LENGTH - 1) {
         m_title[m_tptr++] = fid;

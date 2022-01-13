@@ -16,7 +16,7 @@ template<typename T, FieldID fid, unsigned TSize = 0>
 class _Field
 {
 protected:
-    _Field(Model *model)
+    _Field(_Model *model)
     {
         m_ptr = (T *)model->alloc(fid).allocate(TSize ? TSize : sizeof (T));
     }
@@ -39,7 +39,7 @@ template<FieldID fid, unsigned FieldSize>
 class _CharField : public _Field<char, fid, FieldSize>
 {
 protected:
-    _CharField(Model *model) : _Field<char, fid, FieldSize>(model) { }
+    _CharField(_Model *model) : _Field<char, fid, FieldSize>(model) { }
 
     char *operator =(const char *val)
     {
@@ -59,39 +59,39 @@ protected:
 class STF_EXPORT CharSmallField : public _CharField<FieldID::SCHARF, MAX_CHAR_S_SIZE>
 {
 public:
-    CharSmallField(Model *model) : _CharField<FieldID::SCHARF, MAX_CHAR_S_SIZE>(model) { }
+    CharSmallField(_Model *model) : _CharField<FieldID::SCHARF, MAX_CHAR_S_SIZE>(model) { }
 };
 
 class STF_EXPORT CharMediumField : public _CharField<FieldID::MCHARF, MAX_CHAR_M_SIZE>
 {
 public:
-    CharMediumField(Model *model) : _CharField<FieldID::MCHARF, MAX_CHAR_M_SIZE>(model) { }
+    CharMediumField(_Model *model) : _CharField<FieldID::MCHARF, MAX_CHAR_M_SIZE>(model) { }
 };
 
 class STF_EXPORT CharLargeField : public _CharField<FieldID::LCHARF, MAX_CHAR_L_SIZE>
 {
 public:
-    CharLargeField(Model *model) : _CharField<FieldID::LCHARF, MAX_CHAR_L_SIZE>(model) { }
+    CharLargeField(_Model *model) : _CharField<FieldID::LCHARF, MAX_CHAR_L_SIZE>(model) { }
 };
 
 class STF_EXPORT IntField : public _Field<int, FieldID::INTF>
 {
 public:
-    IntField(Model *model) : _Field<int, FieldID::INTF>(model) { }
+    IntField(_Model *model) : _Field<int, FieldID::INTF>(model) { }
     using _Field<int, FieldID::INTF>::operator=;
 };
 
 class STF_EXPORT FloatField : public _Field<float, FieldID::FLOATF>
 {
 public:
-    FloatField(Model *model) : _Field<float, FieldID::FLOATF>(model) { }
+    FloatField(_Model *model) : _Field<float, FieldID::FLOATF>(model) { }
     using _Field<float, FieldID::FLOATF>::operator=;
 };
 
 class STF_EXPORT DateTimeField : public _Field<Time, FieldID::DATEF>
 {
 public:
-    DateTimeField(Model *model) : _Field<Time, FieldID::DATEF>(model) { }
+    DateTimeField(_Model *model) : _Field<Time, FieldID::DATEF>(model) { }
     using _Field<Time, FieldID::DATEF>::operator=;
 };
 

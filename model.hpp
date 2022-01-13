@@ -19,12 +19,16 @@ enum class FieldID : uint8_t
     LCHARF  = 'L'
 };
 
-class STF_EXPORT Model
+class _Model
 {
 public:
-    Model(const char *dbFileName);
-    void save();
-    void load(uint32_t id);
+    _Model(const char *dbFileName);
+
+    virtual _Model *front() { return load(0); };
+    virtual _Model *back() {return load(m_db_fileSize - m_alloc.offset()); }
+
+    virtual _Model *save();
+    virtual _Model *load(uint32_t id);
 
     inline const FieldsAllocator& alloc() const
     {
