@@ -7,6 +7,8 @@
 
 namespace stf {
 
+constexpr unsigned TITLE_LENGTH = MAX_FIELDS_SIZE / sizeof(int);
+
 enum class FieldID : uint8_t
 {
     INTF    = 'I',
@@ -34,12 +36,14 @@ public:
 protected:
 
     FieldsAllocator m_alloc;
-    std::vector<FieldID> m_title;
+    FieldID m_title[TITLE_LENGTH];
     FILE *m_db_file = nullptr;
+    unsigned m_tptr = 0;
     bool m_isCreated = false;
 
     void writeTitle();
     void readTitle();
+    void addFieldToTitle(const FieldID& fid);
 };
 
 }
