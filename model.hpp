@@ -40,6 +40,7 @@ protected:
     FILE *m_db_file = nullptr;
     unsigned m_tptr = 0;
     bool m_isCreated = false;
+    bool m_isVerified = false;
 
     void writeTitle();
     void readTitle();

@@ -4,15 +4,11 @@
 stf::Model::Model(const char *dbFileName)
 {
     memset(m_title, 0, TITLE_LENGTH);
-
     m_db_file = fopen(dbFileName, "rb+");
 
     if(m_db_file == nullptr) {
-        printf("CREATED\n");
         m_db_file = fopen(dbFileName, "wb+");
         m_isCreated = true;
-    } else {
-        readTitle();
     }
 }
 
@@ -28,8 +24,12 @@ void stf::Model::save()
 
 void stf::Model::load(uint32_t id)
 {
-    fseek(m_db_file, m_alloc.offset() * id, SEEK_SET);
-    fread(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
+    if(m_isVerified) {
+        fseek(m_db_file, m_alloc.offset() * id, SEEK_SET);
+        fread(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
+    } else {
+        readTitle();
+    }
 }
 
 stf::FieldsAllocator &stf::Model::alloc(const stf::FieldID &fid)
@@ -52,8 +52,7 @@ void stf::Model::readTitle()
         fread(&id, sizeof(FieldID), 1, m_db_file);
 
         if(id != fid) {
-            printf("%d != %d\n", id, fid);
-//            throw "title isn't same";
+            throw "title isn't same";
         }
     }
 }
