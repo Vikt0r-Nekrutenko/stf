@@ -38,6 +38,7 @@ protected:
     FieldsAllocator m_alloc;
     FieldID m_title[TITLE_LENGTH];
     FILE *m_db_file = nullptr;
+    long m_db_fileSize = 0;
     unsigned m_tptr = 0;
     bool m_isCreated = false;
     bool m_isVerified = false;

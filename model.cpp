@@ -4,12 +4,13 @@
 stf::Model::Model(const char *dbFileName)
 {
     memset(m_title, 0, TITLE_LENGTH);
-    m_db_file = fopen(dbFileName, "rb+");
+    m_db_file = fopen(dbFileName, "ab+");
 
-    if(m_db_file == nullptr) {
-        m_db_file = fopen(dbFileName, "wb+");
+    fseek(m_db_file, 0, SEEK_END);
+    if((m_db_fileSize = ftell(m_db_file)) == 0) {
         m_isCreated = true;
     }
+    fseek(m_db_file, 0, SEEK_SET);
 }
 
 void stf::Model::save()
@@ -24,12 +25,15 @@ void stf::Model::save()
 
 void stf::Model::load(uint32_t id)
 {
-    if(m_isVerified) {
-        fseek(m_db_file, m_alloc.offset() * id, SEEK_SET);
-        fread(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
-    } else {
+    if(!m_isVerified) {
         readTitle();
     }
+
+    long seek = m_alloc.offset() * id + TITLE_LENGTH;
+    if(seek >= m_db_fileSize) throw "bad index";
+
+    fseek(m_db_file, seek, SEEK_SET);
+    fread(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
 }
 
 stf::FieldsAllocator &stf::Model::alloc(const stf::FieldID &fid)
@@ -47,6 +51,7 @@ void stf::Model::writeTitle()
 
 void stf::Model::readTitle()
 {
+    fseek(m_db_file, 0, SEEK_SET);
     for(FieldID fid : m_title) {
         FieldID id;
         fread(&id, sizeof(FieldID), 1, m_db_file);
@@ -55,6 +60,7 @@ void stf::Model::readTitle()
             throw "title isn't same";
         }
     }
+    m_isVerified = true;
 }
 
 void stf::Model::addFieldToTitle(const stf::FieldID &fid)

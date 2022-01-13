@@ -26,12 +26,13 @@ protected:
         return (*m_ptr = val);
     }
 
+    T *m_ptr = nullptr;
+
+public:
     virtual T operator () ()
     {
         return *m_ptr;
     }
-
-    T *m_ptr = nullptr;
 };
 
 template<FieldID fid, unsigned FieldSize>
