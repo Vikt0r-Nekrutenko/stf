@@ -35,7 +35,15 @@ stf::FieldsAllocator &stf::Model::alloc(const stf::FieldID &fid)
 
 void stf::Model::writeTitle()
 {
+    size_t tsz = m_title.size();
+    fwrite(&tsz, sizeof(std::size_t), 1, m_db_file);
+
     for(FieldID fid : m_title) {
         fwrite(&fid, sizeof(FieldID), 1, m_db_file);
     }
+}
+
+void stf::Model::readTitle()
+{
+
 }

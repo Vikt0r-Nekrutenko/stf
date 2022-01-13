@@ -39,6 +39,7 @@ protected:
     bool m_isCreated = false;
 
     void writeTitle();
+    void readTitle();
 };
 
 }
