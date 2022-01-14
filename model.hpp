@@ -78,6 +78,7 @@ public:
     virtual ~Model() { fclose(m_db_file); }
 
     inline uint64_t offset(uint32_t indx) const { return m_alloc.offset() * indx + sizeof (m_header); }
+    inline const FieldsAllocator& alloc() const { return m_alloc; }
 
     template<class ModelT=Model> ModelT *front() { return load<ModelT>(0); };
     template<class ModelT=Model> ModelT *back() { return load<ModelT>(m_header.backPos()); }
@@ -90,6 +91,16 @@ public:
         fseek(m_db_file, offset(m_header.backPos()), SEEK_SET);
         fwrite(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
         return static_cast<ModelT *>(this);
+    }
+
+    template<class FieldT> bool filter(FieldT field, int val)
+    {
+        for(int i = 0; i < m_header.size(); ++i) {
+            if(*field.m_ptr == val) {
+                return true;
+            }
+        }
+        return false;
     }
 
     template<class ModelT=Model> ModelT *load(uint32_t indx)
@@ -112,9 +123,20 @@ public:
         return static_cast<ModelT *>(this);
     }
 
-    inline const FieldsAllocator& alloc() const
+    void remove(uint32_t indx)
     {
-        return m_alloc;
+        if(indx >= m_header.size()) {
+            throw std::string("bad index");
+        }
+
+        fseek(m_db_file, offset(m_header.backPos()), SEEK_SET);
+        fread(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
+
+        fseek(m_db_file, offset(indx), SEEK_SET);
+        fwrite(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
+
+        --m_header.m_size;
+        m_header.writeTitle(m_db_file);
     }
 
     FieldsAllocator& alloc(const FieldID& fid);
