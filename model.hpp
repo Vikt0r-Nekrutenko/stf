@@ -5,6 +5,7 @@
 #include <string>
 #include <cstdio>
 #include <cstring>
+#include <vector>
 
 namespace stf {
 
@@ -71,6 +72,21 @@ public:
     }
 };
 
+template<class ModelT>
+class QueryResult : public std::vector<uint32_t>
+{
+public:
+    QueryResult(ModelT *model) : std::vector<uint32_t>(), m_model(model) { }
+
+    ModelT& at(size_type indx)
+    {
+        return m_model->load(indx);
+    }
+
+private:
+    ModelT *m_model = nullptr;
+};
+
 class STF_EXPORT Model
 {
 public:
@@ -93,10 +109,12 @@ public:
         return static_cast<ModelT *>(this);
     }
 
-    template<class FieldT> bool filter(FieldT field, int val)
+    template<class FieldT, class ValueT> bool filter(const FieldT& field, const ValueT& val)
     {
-        for(int i = 0; i < m_header.size(); ++i) {
-            if(*field.m_ptr == val) {
+        for(long i = (long)m_header.backPos(); i >= 0;  --i) {
+            load(i);
+
+            if(field() == val) {
                 return true;
             }
         }

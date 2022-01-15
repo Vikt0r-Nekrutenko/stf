@@ -246,6 +246,16 @@ std::string stf::Time::asString() const {
     return dateAsString() + " " + timeAsString();
 }
 
+bool stf::Time::operator ==(const stf::Time &t) const
+{
+    return (m_year == t.m_year &&
+            m_month == t.m_month &&
+            m_day == t.m_day &&
+            m_hours == t.m_hours &&
+            m_minutes == t.m_minutes &&
+            m_seconds == t.m_seconds);
+}
+
 std::string stf::Time::twoDigitsConvert(int value) const {
     return (value < 10 ? "0" + std::to_string(value) : std::to_string(value));
 }

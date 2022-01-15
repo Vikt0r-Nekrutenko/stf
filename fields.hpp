@@ -29,17 +29,70 @@ protected:
     T *m_ptr = nullptr;
 
 public:
+
     virtual T operator () ()
     {
         return *m_ptr;
     }
+
+    const T& operator () () const
+    {
+        return *m_ptr;
+    }
+
+    bool operator == (const T& val) const
+    {
+        return *m_ptr == val;
+    }
+
+    bool operator == (const _Field& f) const
+    {
+        return *m_ptr == *f.m_ptr;
+    }
 };
 
-template<FieldID fid, unsigned FieldSize>
-class _CharField : public _Field<char, fid, FieldSize>
+template<typename T, FieldID fid, unsigned TSize = 0>
+class _FieldPtr : protected _Field<T, fid, TSize>
 {
 protected:
-    _CharField(Model *model) : _Field<char, fid, FieldSize>(model) { }
+    _FieldPtr(Model *model) : _Field<T, fid, TSize>(model)
+    {
+        m_ptr = (T)model->alloc(fid).allocate(TSize);
+    }
+
+    T operator = (const T ptr) override = 0;
+
+    T m_ptr = nullptr;
+
+public:
+
+    T operator () () override
+    {
+        return m_ptr;
+    }
+
+    const T operator () () const
+    {
+        return m_ptr;
+    }
+
+    bool operator == (const T val) const
+    {
+        return memcmp(m_ptr, val, TSize);
+    }
+
+    bool operator == (const _FieldPtr& f) const
+    {
+        return memcmp(m_ptr, f.m_ptr, TSize);
+    }
+};
+
+
+template<FieldID fid, unsigned FieldSize>
+class _CharField : public _FieldPtr<char *, fid, FieldSize>
+{
+protected:
+    _CharField(Model *model) : _FieldPtr<char *, fid, FieldSize>(model) { }
 
     char *operator =(const char *val)
     {
@@ -47,11 +100,6 @@ protected:
             throw "char field is too long";
         }
         strcpy(this->m_ptr, val);
-        return this->m_ptr;
-    }
-
-    char *operator ()() const
-    {
         return this->m_ptr;
     }
 };
