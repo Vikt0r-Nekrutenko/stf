@@ -49,6 +49,12 @@ public:
     {
         return *m_ptr == *f.m_ptr;
     }
+
+    bool isEq(const T& v) const {
+        if(*m_ptr == v)
+            return true;
+        return false;
+    }
 };
 
 template<typename T, FieldID fid, unsigned TSize = 0>
@@ -127,6 +133,7 @@ class STF_EXPORT IntField : public _Field<int, FieldID::INTF>
 public:
     IntField(Model *model) : _Field<int, FieldID::INTF>(model) { }
     using _Field<int, FieldID::INTF>::operator=;
+    using _Field<int, FieldID::INTF>::isEq;
 };
 
 class STF_EXPORT FloatField : public _Field<float, FieldID::FLOATF>

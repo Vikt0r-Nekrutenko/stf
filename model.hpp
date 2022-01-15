@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstring>
 #include <vector>
+#include <functional>
 
 namespace stf {
 
@@ -127,13 +128,17 @@ public:
         return static_cast<ModelT *>(this);
     }
 
-    template<class FieldT, class ValueT> QueryResult *filter(const FieldT& field, const ValueT& val)
+    template<class FieldT, class ValueT>
+    QueryResult *filter(const FieldT &field,
+                        const ValueT &value,
+                        const std::function<bool(const FieldT &,
+                                                 const ValueT &)> &compf)
     {
         m_qres.clear();
         for(int64_t i = (int64_t)m_header.backPos(); i >= 0;  --i) {
             load(i);
 
-            if(field() == val) {
+            if(compf(field, value)) {
                 m_qres.push_back(i);
             }
         }
