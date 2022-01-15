@@ -81,13 +81,13 @@ public:
         QueryResult(Model *model) : std::vector<int64_t>(), m_model(model) { }
 
         template<class ModelT = Model>
-        ModelT* at(size_type indx)
+        ModelT* get(size_type indx)
         {
             return static_cast<ModelT *>(m_model->load(indx));
         }
 
         template<class ModelT = Model>
-        const ModelT* at(size_type indx) const
+        const ModelT* get(size_type indx) const
         {
             return static_cast<const ModelT *>(m_model->load(indx));
         }
@@ -105,18 +105,24 @@ public:
     inline const FieldsAllocator& alloc() const { return m_alloc; }
 
     template <class ModelT = Model>
-    ModelT *front() { return load(0); };
-
-    template <class ModelT = Model>
-    ModelT *back() { return load(m_header.backPos()); }
-
-    template <class ModelT = Model>
     ModelT *save()
     {
         m_header.m_size++;
         m_header.writeTitle(m_db_file);
 
         fseek(m_db_file, offset(m_header.backPos()), SEEK_SET);
+        fwrite(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
+        return static_cast<ModelT *>(this);
+    }
+
+    template <class ModelT = Model>
+    ModelT *save(uint32_t indx)
+    {
+        if(indx >= m_header.size()) {
+            throw std::string("bad idex when force storing");
+        }
+
+        fseek(m_db_file, offset(indx), SEEK_SET);
         fwrite(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
         return static_cast<ModelT *>(this);
     }
