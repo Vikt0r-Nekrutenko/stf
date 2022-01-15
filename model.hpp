@@ -72,34 +72,46 @@ public:
     }
 };
 
-template<class ModelT>
-class QueryResult : public std::vector<uint32_t>
-{
-public:
-    QueryResult(ModelT *model) : std::vector<uint32_t>(), m_model(model) { }
-
-    ModelT& at(size_type indx)
-    {
-        return m_model->load(indx);
-    }
-
-private:
-    ModelT *m_model = nullptr;
-};
-
 class STF_EXPORT Model
 {
 public:
+    class QueryResult : public std::vector<int64_t>
+    {
+    public:
+        QueryResult(Model *model) : std::vector<int64_t>(), m_model(model) { }
+
+        template<class ModelT = Model>
+        ModelT* at(size_type indx)
+        {
+            return static_cast<ModelT *>(m_model->load(indx));
+        }
+
+        template<class ModelT = Model>
+        const ModelT* at(size_type indx) const
+        {
+            return static_cast<const ModelT *>(m_model->load(indx));
+        }
+
+    private:
+        Model *m_model = nullptr;
+    };
+
+public:
+
     Model(const char *dbFileName);
     virtual ~Model() { fclose(m_db_file); }
 
     inline uint64_t offset(uint32_t indx) const { return m_alloc.offset() * indx + sizeof (m_header); }
     inline const FieldsAllocator& alloc() const { return m_alloc; }
 
-    template<class ModelT=Model> ModelT *front() { return load<ModelT>(0); };
-    template<class ModelT=Model> ModelT *back() { return load<ModelT>(m_header.backPos()); }
+    template <class ModelT = Model>
+    ModelT *front() { return load(0); };
 
-    template<class ModelT=Model> ModelT *save()
+    template <class ModelT = Model>
+    ModelT *back() { return load(m_header.backPos()); }
+
+    template <class ModelT = Model>
+    ModelT *save()
     {
         m_header.m_size++;
         m_header.writeTitle(m_db_file);
@@ -109,19 +121,21 @@ public:
         return static_cast<ModelT *>(this);
     }
 
-    template<class FieldT, class ValueT> bool filter(const FieldT& field, const ValueT& val)
+    template<class FieldT, class ValueT> QueryResult *filter(const FieldT& field, const ValueT& val)
     {
-        for(long i = (long)m_header.backPos(); i >= 0;  --i) {
+        m_qres.clear();
+        for(int64_t i = (int64_t)m_header.backPos(); i >= 0;  --i) {
             load(i);
 
             if(field() == val) {
-                return true;
+                m_qres.push_back(i);
             }
         }
-        return false;
+        return &m_qres;
     }
 
-    template<class ModelT=Model> ModelT *load(uint32_t indx)
+    template <class ModelT = Model>
+    ModelT *load(uint32_t indx)
     {
         if(!m_isVerified) {
             m_isVerified = m_header.titleIsSame(m_db_file);
@@ -163,6 +177,7 @@ public:
 
     FieldsAllocator m_alloc;
     Header m_header;
+    QueryResult m_qres;
     FILE *m_db_file = NULL;
     bool m_isCreated = false;
     bool m_isVerified = false;
