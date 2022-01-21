@@ -117,7 +117,7 @@ public:
     }
 
     template <class ModelT = Model>
-    ModelT *save(uint32_t indx)
+    ModelT *update(uint32_t indx)
     {
         if(indx >= m_header.size()) {
             throw std::string("bad idex when force storing");
@@ -144,6 +144,28 @@ public:
         }
         return &m_qres;
     }
+
+    template<class FieldT, class ValueT>
+    QueryResult *sort(const FieldT &field, const int type = 0)
+    {
+        m_qres.clear();
+        for(int64_t i = m_header.backPos(); i >= 0; --i) {
+            m_qres.push_back(i);
+        }
+
+        std::sort(m_qres.begin(), m_qres.end(), [this, &field, &type](const int64_t i, const int64_t j){
+            load(i);
+            ValueT it = field();
+
+            load(j);
+            ValueT jt = field();
+
+            return type ? it < jt : jt > it;
+        });
+
+        return &m_qres;
+    }
+
 
     template <class ModelT = Model>
     ModelT *load(uint32_t indx)
