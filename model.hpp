@@ -64,6 +64,14 @@ public:
         return static_cast<ModelT *>(this);
     }
 
+    QueryResult *all()
+    {
+        for(int64_t i = m_header.backPos(); i >= 0; --i) {
+            m_qres.push_back(i);
+        }
+        return &m_qres;
+    }
+
     template<class FieldT, class ValueT>
     QueryResult *filter(const FieldT &field,
                         const ValueT &value,
