@@ -58,21 +58,19 @@ public:
 };
 
 template<typename T, FieldID fid, unsigned TSize = 0>
-class _FieldPtr : protected _Field<T, fid, TSize>
+class _FieldPtr
 {
 protected:
-    _FieldPtr(Model *model) : _Field<T, fid, TSize>(model)
+    _FieldPtr(Model *model)
     {
         m_ptr = (T)model->alloc(fid).allocate(TSize);
     }
-
-    T operator = (const T ptr) override = 0;
 
     T m_ptr = nullptr;
 
 public:
 
-    T operator () () override
+    T operator () ()
     {
         return m_ptr;
     }
@@ -97,10 +95,10 @@ public:
 template<FieldID fid, unsigned FieldSize>
 class _CharField : public _FieldPtr<char *, fid, FieldSize>
 {
-protected:
+public:
     _CharField(Model *model) : _FieldPtr<char *, fid, FieldSize>(model) { }
 
-    char *operator =(const char *val)
+    char* operator = (const char* val)
     {
         if(std::strlen(val) >= FieldSize) {
             throw "char field is too long";
@@ -108,12 +106,19 @@ protected:
         strcpy(this->m_ptr, val);
         return this->m_ptr;
     }
+
+    bool isEq(const char* str) const
+    {
+        return !strcmp(this->m_ptr, str);
+    }
 };
 
 class STF_EXPORT CharSmallField : public _CharField<FieldID::SCHARF, MAX_CHAR_S_SIZE>
 {
 public:
     CharSmallField(Model *model) : _CharField<FieldID::SCHARF, MAX_CHAR_S_SIZE>(model) { }
+    using _FieldPtr<char *, FieldID::SCHARF, MAX_CHAR_S_SIZE>::operator==;
+    using _CharField<FieldID::SCHARF, MAX_CHAR_S_SIZE>::operator=;
 };
 
 class STF_EXPORT CharMediumField : public _CharField<FieldID::MCHARF, MAX_CHAR_M_SIZE>
