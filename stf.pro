@@ -5,8 +5,8 @@ CONFIG += c++11
 
 SOURCES += \
     animsprite.cpp \
+    basefields.cpp \
     dbheader.cpp \
-    fields.cpp \
     fieldsallocator.cpp \
     model.cpp \
     random.cpp \
@@ -19,8 +19,8 @@ SOURCES += \
 
 HEADERS += \
     animsprite.hpp \
+    basefields.hpp \
     dbheader.hpp \
-    fields.hpp \
     fieldsallocator.hpp \
     model.hpp \
     random.hpp \

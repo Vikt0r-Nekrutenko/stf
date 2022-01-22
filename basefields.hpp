@@ -1,5 +1,5 @@
-#ifndef FIELDS_HPP
-#define FIELDS_HPP
+#ifndef BASEFIELDS_H
+#define BASEFIELDS_H
 
 #include "model.hpp"
 #include "utils.hpp"
@@ -154,4 +154,4 @@ public:
 
 }
 
-#endif // FIELDS_HPP
+#endif // BASEFIELDS_H
