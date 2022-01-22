@@ -104,6 +104,22 @@ public:
             return this;
         }
 
+        template<class FieldT, class ValueT>
+        QueryResult *sortNext(const FieldT &field, const int type = 0)
+        {
+            std::sort(begin(), end(), [this, &field, &type](const int64_t i, const int64_t j){
+                m_model->load(i);
+                ValueT it = field();
+
+                m_model->load(j);
+                ValueT jt = field();
+
+                return type ? it < jt : jt > it;
+            });
+
+            return this;
+        }
+
     private:
         Model *m_model = nullptr;
     };
