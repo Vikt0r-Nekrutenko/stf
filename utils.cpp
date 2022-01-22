@@ -230,6 +230,19 @@ stf::Time::Time(uint32_t year, uint32_t month, uint32_t day, uint32_t hours, uin
 {
 }
 
+time_t stf::Time::asRaw() const
+{
+    uint64_t rawdt = 0;
+    uint64_t sec = m_seconds;                 rawdt |= sec;
+    uint64_t min = m_minutes;   min <<= 0x08; rawdt |= min;
+    uint64_t hor = m_hours;     hor <<= 0x10; rawdt |= hor;
+    uint64_t day = m_day;       day <<= 0x18; rawdt |= day;
+    uint64_t mon = m_month;     mon <<= 0x20; rawdt |= mon;
+    uint64_t yer = m_year;      yer <<= 0x28; rawdt |= yer;
+
+    return rawdt;
+}
+
 std::string stf::Time::dateAsString() const {
     return std::string(std::to_string(m_year) + "-" +
                        twoDigitsConvert(m_month) + "-" +
@@ -248,17 +261,32 @@ std::string stf::Time::asString() const {
 
 bool stf::Time::operator ==(const stf::Time &t) const
 {
-    return (m_year == t.m_year &&
-            m_month == t.m_month &&
-            m_day == t.m_day &&
-            m_hours == t.m_hours &&
-            m_minutes == t.m_minutes &&
-            m_seconds == t.m_seconds);
+    return asRaw() == t.asRaw();
 }
 
 bool stf::Time::operator !=(const Time &t) const
 {
-    return !operator==(t);
+    return asRaw() != t.asRaw();
+}
+
+bool stf::Time::operator >(const Time &t) const
+{
+    return asRaw() > t.asRaw();
+}
+
+bool stf::Time::operator <(const Time &t) const
+{
+    return asRaw() < t.asRaw();
+}
+
+bool stf::Time::operator >=(const Time &t) const
+{
+    return asRaw() >= t.asRaw();
+}
+
+bool stf::Time::operator <=(const Time &t) const
+{
+    return asRaw() <= t.asRaw();
 }
 
 std::string stf::Time::twoDigitsConvert(int value) const {
