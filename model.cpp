@@ -1,7 +1,7 @@
 #include "model.hpp"
 
 stf::Model::Model(const char *dbFileName)
-    : m_qres(this)
+    : query(this)
 {
     m_db_file = fopen(dbFileName, "r+b");
 

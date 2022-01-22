@@ -67,9 +67,9 @@ public:
     QueryResult *all()
     {
         for(int64_t i = m_header.backPos(); i >= 0; --i) {
-            m_qres.push_back(i);
+            query.push_back(i);
         }
-        return &m_qres;
+        return &query;
     }
 
     template<class FieldT, class ValueT>
@@ -78,26 +78,26 @@ public:
                         const std::function<bool(const FieldT &,
                                                  const ValueT &)> &compf)
     {
-        m_qres.clear();
+        query.clear();
         for(int64_t i = (int64_t)m_header.backPos(); i >= 0;  --i) {
             load(i);
 
             if(compf(field, value)) {
-                m_qres.push_back(i);
+                query.push_back(i);
             }
         }
-        return &m_qres;
+        return &query;
     }
 
     template<class FieldT, class ValueT>
     QueryResult *sort(const FieldT &field, const int type = 0)
     {
-        m_qres.clear();
+        query.clear();
         for(int64_t i = m_header.backPos(); i >= 0; --i) {
-            m_qres.push_back(i);
+            query.push_back(i);
         }
 
-        std::sort(m_qres.begin(), m_qres.end(), [this, &field, &type](const int64_t i, const int64_t j){
+        std::sort(query.begin(), query.end(), [this, &field, &type](const int64_t i, const int64_t j){
             load(i);
             ValueT it = field();
 
@@ -107,7 +107,7 @@ public:
             return type ? it < jt : jt > it;
         });
 
-        return &m_qres;
+        return &query;
     }
 
 
@@ -150,13 +150,12 @@ public:
 
     FieldsAllocator& alloc(const FieldID& fid);
 
-//protected:
+protected:
 
     FieldsAllocator m_alloc;
     Header m_header;
-    QueryResult m_qres;
+    QueryResult query;
     FILE *m_db_file = NULL;
-    bool m_isCreated = false;
     bool m_isVerified = false;
 };
 
