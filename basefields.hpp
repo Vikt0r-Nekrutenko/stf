@@ -15,6 +15,8 @@ constexpr unsigned MAX_CHAR_L_SIZE = 256;
 template<typename T, FieldID fid, unsigned TSize = 0>
 class _Field
 {
+    T *m_ptr = nullptr;
+
 public:
 
     _Field(Model *model)
@@ -22,15 +24,12 @@ public:
         m_ptr = (T *)model->alloc(fid).allocate(TSize ? TSize : sizeof (T));
     }
 
-    virtual T operator = (const T val)
+    T operator = (const T val)
     {
         return (*m_ptr = val);
     }
 
-    T *m_ptr = nullptr;
-
-
-    virtual T operator () ()
+    T operator () ()
     {
         return *m_ptr;
     }
@@ -50,19 +49,23 @@ public:
         return *m_ptr == *f.m_ptr;
     }
 
-    bool isEq(const T& v) const {
+    bool isEq(const T& v) const
+    {
         return (*m_ptr == v);
     }
 
-    bool isNotEq(const T& v) const {
+    bool isNotEq(const T& v) const
+    {
         return (*m_ptr != v);
     }
 
-    bool isLt(const T& v) const {
+    bool isLt(const T& v) const
+    {
         return *m_ptr < v;
     }
 
-    bool isGt(const T& v) const {
+    bool isGt(const T& v) const
+    {
         return *m_ptr > v;
     }
 };

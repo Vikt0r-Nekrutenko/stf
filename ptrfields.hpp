@@ -8,15 +8,13 @@ namespace stf {
 template<typename T, FieldID fid, unsigned TSize = 0>
 class _FieldPtr
 {
-protected:
+    T m_ptr = nullptr;
+public:
+
     _FieldPtr(Model *model)
     {
         m_ptr = (T)model->alloc(fid).allocate(TSize);
     }
-
-    T m_ptr = nullptr;
-
-public:
 
     T operator () ()
     {
