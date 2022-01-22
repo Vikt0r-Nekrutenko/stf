@@ -23,6 +23,7 @@ HEADERS += \
     animsprite.hpp \
     basefields.hpp \
     dbheader.hpp \
+    fields.hpp \
     fieldsallocator.hpp \
     model.hpp \
     numericfields.hpp \
