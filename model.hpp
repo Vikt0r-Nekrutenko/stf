@@ -47,6 +47,24 @@ public:
         }
 
         template<class FieldT, class ValueT>
+        QueryResult *filterNext(const FieldT &field,
+                                const ValueT &value,
+                                const std::function<bool(const FieldT &,
+                                                         const ValueT &)> &compf)
+        {
+            for(auto it = begin(); it != end(); ) {
+                m_model->load(*it);
+
+                if(!compf(field, value)) {
+                    it = erase(it);
+                } else {
+                    it++;
+                }
+            }
+            return this;
+        }
+
+        template<class FieldT, class ValueT>
         QueryResult *filter(const FieldT &field,
                             const ValueT &valueL,
                             const ValueT &valueR,
