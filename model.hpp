@@ -90,6 +90,25 @@ public:
     }
 
     template<class FieldT, class ValueT>
+    QueryResult *filter(const FieldT &field,
+                        const ValueT &valueL,
+                        const ValueT &valueR,
+                        const std::function<bool(const FieldT &,
+                                                 const ValueT &,
+                                                 const ValueT &)> &compf)
+    {
+        query.clear();
+        for(int64_t i = (int64_t)m_header.backPos(); i >= 0;  --i) {
+            load(i);
+
+            if(compf(field, valueL, valueR)) {
+                query.push_back(i);
+            }
+        }
+        return &query;
+    }
+
+    template<class FieldT, class ValueT>
     QueryResult *sort(const FieldT &field, const int type = 0)
     {
         query.clear();

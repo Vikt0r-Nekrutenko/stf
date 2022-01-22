@@ -78,6 +78,16 @@ public:
     {
         return *m_ptr >= v;
     }
+
+    bool isBt(const T& l, const T& r) const
+    {
+        return *m_ptr > l && *m_ptr < r;
+    }
+
+    bool isBet(const T& l, const T& r) const
+    {
+        return *m_ptr >= l && *m_ptr <= r;
+    }
 };
 
 }
