@@ -29,17 +29,81 @@ public:
             return static_cast<const ModelT *>(m_model->load(indx));
         }
 
+        template<class FieldT, class ValueT>
+        QueryResult *filter(const FieldT &field,
+                            const ValueT &value,
+                            const std::function<bool(const FieldT &,
+                                                     const ValueT &)> &compf)
+        {
+            clear();
+            for(int64_t i = (int64_t)m_model->header().backPos(); i >= 0;  --i) {
+                m_model->load(i);
+
+                if(compf(field, value)) {
+                    push_back(i);
+                }
+            }
+            return this;
+        }
+
+        template<class FieldT, class ValueT>
+        QueryResult *filter(const FieldT &field,
+                            const ValueT &valueL,
+                            const ValueT &valueR,
+                            const std::function<bool(const FieldT &,
+                                                     const ValueT &,
+                                                     const ValueT &)> &compf)
+        {
+            clear();
+            for(int64_t i = (int64_t)m_model->header().backPos(); i >= 0;  --i) {
+                m_model->load(i);
+
+                if(compf(field, valueL, valueR)) {
+                    push_back(i);
+                }
+            }
+            return this;
+        }
+
+        template<class FieldT, class ValueT>
+        QueryResult *sort(const FieldT &field, const int type = 0)
+        {
+            clear();
+            for(int64_t i = m_model->header().backPos(); i >= 0; --i) {
+                push_back(i);
+            }
+
+            std::sort(begin(), end(), [this, &field, &type](const int64_t i, const int64_t j){
+                m_model->load(i);
+                ValueT it = field();
+
+                m_model->load(j);
+                ValueT jt = field();
+
+                return type ? it < jt : jt > it;
+            });
+
+            return this;
+        }
+
     private:
         Model *m_model = nullptr;
     };
 
 public:
+    QueryResult query;
 
     Model(const char *dbFileName);
     virtual ~Model() { fclose(m_db_file); }
 
     inline uint64_t offset(uint32_t indx) const { return m_alloc.offset() * indx + sizeof (m_header); }
     inline const FieldsAllocator& alloc() const { return m_alloc; }
+    inline const Header& header() const { return m_header; }
+
+    QueryResult *all();
+    void remove(uint32_t indx);
+    FieldsAllocator& alloc(const FieldID& fid);
+
 
     template <class ModelT = Model>
     ModelT *save()
@@ -64,72 +128,6 @@ public:
         return static_cast<ModelT *>(this);
     }
 
-    QueryResult *all()
-    {
-        for(int64_t i = m_header.backPos(); i >= 0; --i) {
-            query.push_back(i);
-        }
-        return &query;
-    }
-
-    template<class FieldT, class ValueT>
-    QueryResult *filter(const FieldT &field,
-                        const ValueT &value,
-                        const std::function<bool(const FieldT &,
-                                                 const ValueT &)> &compf)
-    {
-        query.clear();
-        for(int64_t i = (int64_t)m_header.backPos(); i >= 0;  --i) {
-            load(i);
-
-            if(compf(field, value)) {
-                query.push_back(i);
-            }
-        }
-        return &query;
-    }
-
-    template<class FieldT, class ValueT>
-    QueryResult *filter(const FieldT &field,
-                        const ValueT &valueL,
-                        const ValueT &valueR,
-                        const std::function<bool(const FieldT &,
-                                                 const ValueT &,
-                                                 const ValueT &)> &compf)
-    {
-        query.clear();
-        for(int64_t i = (int64_t)m_header.backPos(); i >= 0;  --i) {
-            load(i);
-
-            if(compf(field, valueL, valueR)) {
-                query.push_back(i);
-            }
-        }
-        return &query;
-    }
-
-    template<class FieldT, class ValueT>
-    QueryResult *sort(const FieldT &field, const int type = 0)
-    {
-        query.clear();
-        for(int64_t i = m_header.backPos(); i >= 0; --i) {
-            query.push_back(i);
-        }
-
-        std::sort(query.begin(), query.end(), [this, &field, &type](const int64_t i, const int64_t j){
-            load(i);
-            ValueT it = field();
-
-            load(j);
-            ValueT jt = field();
-
-            return type ? it < jt : jt > it;
-        });
-
-        return &query;
-    }
-
-
     template <class ModelT = Model>
     ModelT *load(uint32_t indx)
     {
@@ -150,26 +148,6 @@ public:
 
         return static_cast<ModelT *>(this);
     }
-
-    void remove(uint32_t indx)
-    {
-        if(indx >= m_header.size) {
-            throw std::string("bad index");
-        }
-
-        fseek(m_db_file, offset(m_header.backPos()), SEEK_SET);
-        fread(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
-
-        fseek(m_db_file, offset(indx), SEEK_SET);
-        fwrite(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
-
-        --m_header.size;
-        m_header.writeTitle(m_db_file);
-    }
-
-    FieldsAllocator& alloc(const FieldID& fid);
-
-    QueryResult query;
 
 protected:
 

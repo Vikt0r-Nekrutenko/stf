@@ -17,3 +17,27 @@ stf::FieldsAllocator &stf::Model::alloc(const stf::FieldID &fid)
     m_header.addFieldToTitle(fid);
     return m_alloc;
 }
+
+stf::Model::QueryResult *stf::Model::all()
+{
+    for(int64_t i = m_header.backPos(); i >= 0; --i) {
+        query.push_back(i);
+    }
+    return &query;
+}
+
+void stf::Model::remove(uint32_t indx)
+{
+    if(indx >= m_header.size) {
+        throw std::string("bad index");
+    }
+
+    fseek(m_db_file, offset(m_header.backPos()), SEEK_SET);
+    fread(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
+
+    fseek(m_db_file, offset(indx), SEEK_SET);
+    fwrite(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
+
+    --m_header.size;
+    m_header.writeTitle(m_db_file);
+}
