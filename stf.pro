@@ -9,6 +9,8 @@ SOURCES += \
     dbheader.cpp \
     fieldsallocator.cpp \
     model.cpp \
+    numericfields.cpp \
+    ptrfields.cpp \
     random.cpp \
     sprite.cpp \
     window.cpp \
@@ -23,6 +25,8 @@ HEADERS += \
     dbheader.hpp \
     fieldsallocator.hpp \
     model.hpp \
+    numericfields.hpp \
+    ptrfields.hpp \
     random.hpp \
     sprite.hpp \
     window.hpp \
