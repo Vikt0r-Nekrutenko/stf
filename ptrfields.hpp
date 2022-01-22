@@ -47,6 +47,21 @@ public:
     {
         return !strcmp(this->m_ptr, str);
     }
+
+    bool isNotEq(const char* str) const
+    {
+        return strcmp(this->m_ptr, str);
+    }
+
+    bool isLt(const char* str) const
+    {
+        return strcmp(this->m_ptr, str) > 1 ? false : true;
+    }
+
+    bool isGt(const char* str) const
+    {
+        return strcmp(this->m_ptr, str) < 1 ? false : true;
+    }
 };
 
 class STF_EXPORT CharSmallField : public _CharField<FieldID::SCHARF, MAX_CHAR_S_SIZE>
