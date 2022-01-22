@@ -51,9 +51,11 @@ public:
     }
 
     bool isEq(const T& v) const {
-        if(*m_ptr == v)
-            return true;
-        return false;
+        return (*m_ptr == v);
+    }
+
+    bool isNotEq(const T& v) const {
+        return (*m_ptr != v);
     }
 };
 
