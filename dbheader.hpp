@@ -23,52 +23,23 @@ enum class FieldID : uint8_t
 class Header
 {
 public:
+    uint32_t size = 0;
 
+    Header();
+
+    uint32_t backPos() const;
+
+    void writeTitle(FILE *dbFile);
+
+    void addFieldToTitle(const stf::FieldID &fid);
+
+    void readSize(FILE *dbFile);
+
+    bool titleIsSame(FILE *dbFile);
+
+private:
     FieldID m_title[TITLE_LENGTH];
     uint32_t m_tptr = 0;
-    uint32_t m_size = 0;
-
-    Header()
-    {
-        memset(m_title, 0, TITLE_LENGTH);
-    }
-
-    inline uint32_t backPos() const { return m_size > 0 ? m_size - 1 : 0; }
-    inline uint32_t size() const { return m_size; }
-
-    void writeTitle(FILE *dbFile)
-    {
-        fseek(dbFile, 0, SEEK_SET);
-        fwrite(&m_size, sizeof(m_size), 1, dbFile);
-        fwrite(m_title, sizeof(FieldID), TITLE_LENGTH, dbFile);
-    }
-
-    void addFieldToTitle(const stf::FieldID &fid)
-    {
-        if(m_tptr < TITLE_LENGTH - 1) {
-            m_title[m_tptr++] = fid;
-        } else throw std::string("memory isn't enouth [title adding operation]");
-    }
-
-    void readSize(FILE *dbFile)
-    {
-        fseek(dbFile, 0, SEEK_SET);
-        fread(&m_size, sizeof (m_size), 1, dbFile);
-    }
-
-    bool titleIsSame(FILE *dbFile)
-    {
-        readSize(dbFile);
-        for(FieldID fid : m_title) {
-            FieldID id;
-            fread(&id, sizeof(FieldID), 1, dbFile);
-
-            if(id != fid) {
-                return false;
-            }
-        }
-        return true;
-    }
 };
 
 

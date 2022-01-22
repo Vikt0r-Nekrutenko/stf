@@ -5,6 +5,7 @@ CONFIG += c++11
 
 SOURCES += \
     animsprite.cpp \
+    dbheader.cpp \
     fields.cpp \
     fieldsallocator.cpp \
     model.cpp \

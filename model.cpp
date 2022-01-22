@@ -7,7 +7,6 @@ stf::Model::Model(const char *dbFileName)
 
     if(m_db_file == NULL) {
         m_db_file = fopen(dbFileName, "w+b");
-        m_isCreated = true;
     } else {
         m_header.readSize(m_db_file);
     }

@@ -44,7 +44,7 @@ public:
     template <class ModelT = Model>
     ModelT *save()
     {
-        m_header.m_size++;
+        m_header.size++;
         m_header.writeTitle(m_db_file);
 
         fseek(m_db_file, offset(m_header.backPos()), SEEK_SET);
@@ -55,7 +55,7 @@ public:
     template <class ModelT = Model>
     ModelT *update(uint32_t indx)
     {
-        if(indx >= m_header.size()) {
+        if(indx >= m_header.size) {
             throw std::string("bad idex when force storing");
         }
 
@@ -122,7 +122,7 @@ public:
             }
         }
 
-        if(indx >= m_header.size()) {
+        if(indx >= m_header.size) {
             throw std::string("bad index");
         }
 
@@ -134,7 +134,7 @@ public:
 
     void remove(uint32_t indx)
     {
-        if(indx >= m_header.size()) {
+        if(indx >= m_header.size) {
             throw std::string("bad index");
         }
 
@@ -144,17 +144,18 @@ public:
         fseek(m_db_file, offset(indx), SEEK_SET);
         fwrite(m_alloc.mem(), m_alloc.offset(), 1, m_db_file);
 
-        --m_header.m_size;
+        --m_header.size;
         m_header.writeTitle(m_db_file);
     }
 
     FieldsAllocator& alloc(const FieldID& fid);
 
+    QueryResult query;
+
 protected:
 
     FieldsAllocator m_alloc;
     Header m_header;
-    QueryResult query;
     FILE *m_db_file = NULL;
     bool m_isVerified = false;
 };
