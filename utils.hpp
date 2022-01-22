@@ -42,6 +42,8 @@ public:
 
     bool operator == (const Time& t) const;
 
+    bool operator != (const Time& t) const;
+
 private:
     uint32_t m_year, m_month, m_day, m_hours, m_minutes, m_seconds;
 

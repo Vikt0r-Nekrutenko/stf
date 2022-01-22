@@ -14,13 +14,13 @@ enum class FieldID : uint8_t
 {
     INTF    = 'I',
     FLOATF  = 'F',
-    DATEF   = 'D',
+    TIMEF   = 'D',
     SCHARF  = 'S',
     MCHARF  = 'M',
     LCHARF  = 'L'
 };
 
-class Header
+class STF_EXPORT Header
 {
 public:
     uint32_t size = 0;

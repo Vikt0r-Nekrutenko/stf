@@ -256,6 +256,11 @@ bool stf::Time::operator ==(const stf::Time &t) const
             m_seconds == t.m_seconds);
 }
 
+bool stf::Time::operator !=(const Time &t) const
+{
+    return !operator==(t);
+}
+
 std::string stf::Time::twoDigitsConvert(int value) const {
     return (value < 10 ? "0" + std::to_string(value) : std::to_string(value));
 }

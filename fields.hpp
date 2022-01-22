@@ -57,6 +57,14 @@ public:
     bool isNotEq(const T& v) const {
         return (*m_ptr != v);
     }
+
+    bool isLt(const T& v) const {
+        return *m_ptr < v;
+    }
+
+    bool isGt(const T& v) const {
+        return *m_ptr > v;
+    }
 };
 
 template<typename T, FieldID fid, unsigned TSize = 0>
@@ -132,6 +140,8 @@ public:
     IntField(Model *model) : _Field<int, FieldID::INTF>(model) { }
     using _Field<int, FieldID::INTF>::operator=;
     using _Field<int, FieldID::INTF>::isEq;
+    using _Field<int, FieldID::INTF>::isNotEq;
+    using _Field<int, FieldID::INTF>::isGt;
 };
 
 class STF_EXPORT FloatField : public _Field<float, FieldID::FLOATF>
@@ -139,13 +149,17 @@ class STF_EXPORT FloatField : public _Field<float, FieldID::FLOATF>
 public:
     FloatField(Model *model) : _Field<float, FieldID::FLOATF>(model) { }
     using _Field<float, FieldID::FLOATF>::operator=;
+    using _Field<float, FieldID::FLOATF>::isEq;
+    using _Field<float, FieldID::FLOATF>::isNotEq;
 };
 
-class STF_EXPORT DateTimeField : public _Field<Time, FieldID::DATEF>
+class STF_EXPORT DateTimeField : public _Field<Time, FieldID::TIMEF>
 {
 public:
-    DateTimeField(Model *model) : _Field<Time, FieldID::DATEF>(model) { }
-    using _Field<Time, FieldID::DATEF>::operator=;
+    DateTimeField(Model *model) : _Field<Time, FieldID::TIMEF>(model) { }
+    using _Field<Time, FieldID::TIMEF>::operator=;
+    using _Field<Time, FieldID::TIMEF>::isEq;
+    using _Field<Time, FieldID::TIMEF>::isNotEq;
 };
 
 }
