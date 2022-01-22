@@ -18,6 +18,7 @@ SOURCES += \
 
 HEADERS += \
     animsprite.hpp \
+    dbheader.hpp \
     fields.hpp \
     fieldsallocator.hpp \
     model.hpp \
