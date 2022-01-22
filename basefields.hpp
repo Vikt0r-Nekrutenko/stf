@@ -64,9 +64,19 @@ public:
         return *m_ptr < v;
     }
 
+    bool isLet(const T& v) const
+    {
+        return *m_ptr <= v;
+    }
+
     bool isGt(const T& v) const
     {
         return *m_ptr > v;
+    }
+
+    bool isGet(const T& v) const
+    {
+        return *m_ptr >= v;
     }
 };
 
