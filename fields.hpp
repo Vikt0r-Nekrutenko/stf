@@ -79,16 +79,6 @@ public:
     {
         return m_ptr;
     }
-
-    bool operator == (const T val) const
-    {
-        return memcmp(m_ptr, val, TSize);
-    }
-
-    bool operator == (const _FieldPtr& f) const
-    {
-        return memcmp(m_ptr, f.m_ptr, TSize);
-    }
 };
 
 
@@ -117,7 +107,6 @@ class STF_EXPORT CharSmallField : public _CharField<FieldID::SCHARF, MAX_CHAR_S_
 {
 public:
     CharSmallField(Model *model) : _CharField<FieldID::SCHARF, MAX_CHAR_S_SIZE>(model) { }
-    using _FieldPtr<char *, FieldID::SCHARF, MAX_CHAR_S_SIZE>::operator==;
     using _CharField<FieldID::SCHARF, MAX_CHAR_S_SIZE>::operator=;
 };
 
@@ -125,12 +114,14 @@ class STF_EXPORT CharMediumField : public _CharField<FieldID::MCHARF, MAX_CHAR_M
 {
 public:
     CharMediumField(Model *model) : _CharField<FieldID::MCHARF, MAX_CHAR_M_SIZE>(model) { }
+    using _CharField<FieldID::MCHARF, MAX_CHAR_M_SIZE>::operator=;
 };
 
 class STF_EXPORT CharLargeField : public _CharField<FieldID::LCHARF, MAX_CHAR_L_SIZE>
 {
 public:
     CharLargeField(Model *model) : _CharField<FieldID::LCHARF, MAX_CHAR_L_SIZE>(model) { }
+    using _CharField<FieldID::LCHARF, MAX_CHAR_L_SIZE>::operator=;
 };
 
 class STF_EXPORT IntField : public _Field<int, FieldID::INTF>
