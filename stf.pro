@@ -13,6 +13,7 @@ SOURCES += \
     ptrfields.cpp \
     random.cpp \
     sprite.cpp \
+    stackmodel.cpp \
     window.cpp \
     renderer.cpp \
     vec2d.cpp \
@@ -30,6 +31,7 @@ HEADERS += \
     ptrfields.hpp \
     random.hpp \
     sprite.hpp \
+    stackmodel.hpp \
     window.hpp \
     renderer.hpp \
     global.hpp \
