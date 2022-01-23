@@ -10,7 +10,12 @@ class StackModel : protected Model
 public:
     StackModel(const char *filename);
 
-    template <class ModelT> ModelT *back();
+    template <class ModelT> ModelT *back()
+    {
+        load(m_header.backPos());
+        return static_cast<ModelT *>(this);
+    }
+
     template <class ModelT> ModelT *pop();
     template <class ModelT> ModelT *push();
 };
