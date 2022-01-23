@@ -6,7 +6,7 @@ CONFIG += c++11
 SOURCES += \
     animsprite.cpp \
     smv/box.cpp \
-    smv/model.cpp \
+    smv/imodel.cpp \
     smv/view.cpp \
     sprite.cpp \
     time.cpp \
@@ -28,7 +28,7 @@ HEADERS += \
     animsprite.hpp \
     random.hpp \
     smv/box.hpp \
-    smv/model.hpp \
+    smv/imodel.hpp \
     smv/view.hpp \
     sprite.hpp \
     time.hpp \

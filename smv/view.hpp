@@ -3,26 +3,30 @@
 
 #include <vector>
 #include "box.hpp"
+#include "imodel.hpp"
 
 namespace stf { namespace smv {
 
-class Model;
-
-class View
+class STF_EXPORT View
 {
 public:
-    View(Model *model);
+    View(IModel *model);
+
+    void addControl(Box* box)
+    {
+        m_controls.push_back(box);
+    }
 
     virtual void show(Renderer &renderer)
     {
-        for(Box& box : m_controls) {
-            box.show(renderer);
+        for(Box *box : m_controls) {
+            box->show(renderer);
         }
     }
 
 protected:
-    std::vector<Box> m_controls;
-    Model *m_model = nullptr;
+    std::vector<Box *> m_controls;
+    IModel *m_model = nullptr;
 };
 
 }}

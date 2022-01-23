@@ -6,7 +6,7 @@
 
 namespace stf { namespace smv {
 
-class Box
+class STF_EXPORT Box
 {
 public:
     const Vec2d Size;
@@ -18,7 +18,7 @@ public:
     {
         for(int y = 0; y < Size.y; ++y) {
             for(int x = 0; x < Size.x; ++x) {
-                renderer.drawPixel(Pos, '#');
+                renderer.drawPixel(Pos + Vec2d{x,y}, '#');
             }
         }
     }
