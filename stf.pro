@@ -6,6 +6,7 @@ CONFIG += c++11
 SOURCES += \
     animsprite.cpp \
     sprite.cpp \
+    time.cpp \
     window.cpp \
     renderer.cpp \
     vec2d.cpp \
@@ -24,6 +25,7 @@ HEADERS += \
     animsprite.hpp \
     random.hpp \
     sprite.hpp \
+    time.hpp \
     window.hpp \
     renderer.hpp \
     global.hpp \
