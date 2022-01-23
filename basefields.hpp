@@ -6,7 +6,7 @@
 #include <cstring>
 
 
-namespace stf {
+namespace stf { namespace sdb {
 
 constexpr unsigned MAX_CHAR_S_SIZE = 32;
 constexpr unsigned MAX_CHAR_M_SIZE = 128;
@@ -90,6 +90,6 @@ public:
     }
 };
 
-}
+}}
 
 #endif // BASEFIELDS_H
