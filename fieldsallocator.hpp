@@ -4,7 +4,7 @@
 #include "global.hpp"
 #include <cstdint>
 
-namespace stf {
+namespace stf { namespace sdb {
 
 constexpr uint32_t MAX_FIELDS_SIZE = 1024;
 
@@ -24,6 +24,6 @@ private:
     uint32_t m_offset = 0u;
 };
 
-}
+}}
 
 #endif // FIELDSALLOCATOR_HPP

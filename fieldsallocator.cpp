@@ -3,12 +3,12 @@
 #include <cstring>
 #include <exception>
 
-stf::FieldsAllocator::FieldsAllocator()
+stf::sdb::FieldsAllocator::FieldsAllocator()
 {
     memset(m_mem, 0, MAX_FIELDS_SIZE);
 }
 
-void *stf::FieldsAllocator::allocate(uint32_t size)
+void *stf::sdb::FieldsAllocator::allocate(uint32_t size)
 {
     uint32_t newOffset = m_offset + size;
     if(newOffset >= MAX_FIELDS_SIZE) {
@@ -19,7 +19,7 @@ void *stf::FieldsAllocator::allocate(uint32_t size)
     return block;
 }
 
-void stf::FieldsAllocator::info() const
+void stf::sdb::FieldsAllocator::info() const
 {
     std::printf("Allocator [%x] size [%u]byte\n"
                 "Offset [%x]: [%u]byte\n"
