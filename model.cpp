@@ -1,6 +1,6 @@
 #include "model.hpp"
 
-stf::Model::Model(const char *dbFileName)
+stf::sdb::Model::Model(const char *dbFileName)
     : query(this)
 {
     m_db_file = fopen(dbFileName, "r+b");
@@ -12,13 +12,13 @@ stf::Model::Model(const char *dbFileName)
     }
 }
 
-stf::FieldsAllocator &stf::Model::alloc(const stf::FieldID &fid)
+stf::FieldsAllocator &stf::sdb::Model::alloc(const stf::FieldID &fid)
 {
     m_header.addFieldToTitle(fid);
     return m_alloc;
 }
 
-stf::Model::QueryResult *stf::Model::all()
+stf::sdb::Model::QueryResult *stf::sdb::Model::all()
 {
     for(int64_t i = m_header.backPos(); i >= 0; --i) {
         query.push_back(i);
@@ -26,7 +26,7 @@ stf::Model::QueryResult *stf::Model::all()
     return &query;
 }
 
-void stf::Model::remove(uint32_t indx)
+void stf::sdb::Model::remove(uint32_t indx)
 {
     if(indx >= m_header.size) {
         throw std::string("bad index");

@@ -6,7 +6,7 @@
 #include <vector>
 #include <functional>
 
-namespace stf {
+namespace stf { namespace sdb {
 
 
 class STF_EXPORT Model
@@ -181,5 +181,5 @@ protected:
     bool m_isVerified = false;
 };
 
-}
+}}
 #endif // MODEL_HPP
