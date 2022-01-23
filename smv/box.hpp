@@ -13,15 +13,12 @@ public:
     const Vec2d Pos;
 
     Box(const Vec2d size, const Vec2d pos);
+    virtual ~Box();
 
-    virtual void show(Renderer &renderer)
-    {
-        for(int y = 0; y < Size.y; ++y) {
-            for(int x = 0; x < Size.x; ++x) {
-                renderer.drawPixel(Pos + Vec2d{x,y}, '#');
-            }
-        }
-    }
+    virtual void show(Renderer &renderer);
+
+protected:
+    uint8_t *m_box;
 };
 
 }}
