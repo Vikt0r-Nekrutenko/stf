@@ -3,7 +3,7 @@
 
 #include "basefields.hpp"
 
-namespace stf {
+namespace stf { namespace sdb {
 
 template<typename T, FieldID fid, unsigned TSize = 0>
 class _FieldPtr
@@ -85,5 +85,5 @@ public:
     using _CharField<FieldID::LCHARF, MAX_CHAR_L_SIZE>::operator=;
 };
 
-}
+}}
 #endif // PTRFIELDS_HPP
