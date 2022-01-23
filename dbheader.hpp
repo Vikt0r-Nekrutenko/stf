@@ -6,7 +6,7 @@
 #include <cstdio>
 #include <string>
 
-namespace stf {
+namespace stf { namespace sdb {
 
 constexpr unsigned TITLE_LENGTH = MAX_FIELDS_SIZE / sizeof(int);
 
@@ -31,7 +31,7 @@ public:
 
     void writeTitle(FILE *dbFile);
 
-    void addFieldToTitle(const stf::FieldID &fid);
+    void addFieldToTitle(const FieldID &fid);
 
     void readSize(FILE *dbFile);
 
@@ -43,6 +43,6 @@ private:
 };
 
 
-}
+}}
 
 #endif // DBHEADER_HPP

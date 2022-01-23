@@ -1,34 +1,34 @@
 #include "dbheader.hpp"
 
 
-stf::Header::Header()
+stf::sdb::Header::Header()
 {
     memset(m_title, 0, TITLE_LENGTH);
 }
 
-uint32_t stf::Header::backPos() const { return size > 0 ? size - 1 : 0; }
+uint32_t stf::sdb::Header::backPos() const { return size > 0 ? size - 1 : 0; }
 
-void stf::Header::writeTitle(FILE *dbFile)
+void stf::sdb::Header::writeTitle(FILE *dbFile)
 {
     fseek(dbFile, 0, SEEK_SET);
     fwrite(&size, sizeof(size), 1, dbFile);
     fwrite(m_title, sizeof(FieldID), TITLE_LENGTH, dbFile);
 }
 
-void stf::Header::addFieldToTitle(const FieldID &fid)
+void stf::sdb::Header::addFieldToTitle(const stf::sdb::FieldID &fid)
 {
     if(m_tptr < TITLE_LENGTH - 1) {
         m_title[m_tptr++] = fid;
     } else throw std::string("memory isn't enouth [title adding operation]");
 }
 
-void stf::Header::readSize(FILE *dbFile)
+void stf::sdb::Header::readSize(FILE *dbFile)
 {
     fseek(dbFile, 0, SEEK_SET);
     fread(&size, sizeof (size), 1, dbFile);
 }
 
-bool stf::Header::titleIsSame(FILE *dbFile)
+bool stf::sdb::Header::titleIsSame(FILE *dbFile)
 {
     readSize(dbFile);
     for(FieldID fid : m_title) {
