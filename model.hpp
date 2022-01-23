@@ -29,6 +29,9 @@ public:
             return static_cast<const ModelT *>(m_model->load(indx));
         }
 
+        /** Filter by selected field.
+         *  Example:
+         *  QueryResult *qres = model.query.filter<IntField, int>(model.id, 7, IntField::isEq);*/
         template<class FieldT, class ValueT>
         QueryResult *filter(const FieldT &field,
                             const ValueT &value,
@@ -46,6 +49,10 @@ public:
             return this;
         }
 
+        /** Filter by selected field. Allow reuse result previous query.function.
+         *  Example:
+         *  QueryResult *qres = model.query.filter<IntField, int>(model.id, 7, IntField::isEq).
+         *                                  filterNext<CharSmallField, char*>(model.name, "viktor", CharSmallField::isEq);*/
         template<class FieldT, class ValueT>
         QueryResult *filterNext(const FieldT &field,
                                 const ValueT &value,
@@ -64,6 +71,9 @@ public:
             return this;
         }
 
+        /** Filter by selected field. Value must be beetween valueL and valueR.
+         *  Example:
+         *  QueryResult *qres = model.query.filter<IntField, int>(model.id, 7, 10, IntField::isBt);*/
         template<class FieldT, class ValueT>
         QueryResult *filter(const FieldT &field,
                             const ValueT &valueL,
@@ -83,6 +93,10 @@ public:
             return this;
         }
 
+        /** Sort by selected field. Use type = 0 for sorting from min to max,
+         *  and non zero value for max to min.
+         *  Example:
+         *  QueryResult *qres = model.query.sort<IntField, int>(model.id, 0);*/
         template<class FieldT, class ValueT>
         QueryResult *sort(const FieldT &field, const int type = 0)
         {
@@ -94,6 +108,12 @@ public:
             return sortNext<FieldT, ValueT>(field, type);;
         }
 
+        /** Sort by selected field. Allow reuse result previous query.function.
+         *  Use type = 0 for sorting from min to max,
+         *  and non zero value for max to min.
+         *  Example:
+         *  QueryResult *qres = model.query.filter<IntField, int>(model.id, 7, 10, IntField::isBt)->
+         *                                  query.sort<IntField, int>(model.id, 0);*/
         template<class FieldT, class ValueT>
         QueryResult *sortNext(const FieldT &field, const int type = 0)
         {

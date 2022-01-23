@@ -8,7 +8,10 @@ namespace stf { namespace sdb {
 template<typename T, FieldID fid, unsigned TSize = 0>
 class _FieldPtr
 {
+protected:
+
     T m_ptr = nullptr;
+
 public:
 
     _FieldPtr(Model *model)
