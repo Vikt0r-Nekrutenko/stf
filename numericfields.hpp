@@ -3,7 +3,7 @@
 
 #include "basefields.hpp"
 
-namespace stf {
+namespace stf { namespace sdb {
 
 class STF_EXPORT IntField : public _Field<int, FieldID::INTF>
 {
@@ -26,6 +26,6 @@ public:
     using _Field<Time, FieldID::TIMEF>::operator=;
 };
 
-}
+}}
 
 #endif // NUMERICFIELDS_HPP
