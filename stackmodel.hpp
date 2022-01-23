@@ -8,16 +8,18 @@ namespace stf { namespace sdb {
 class StackModel : protected Model
 {
 public:
-    StackModel(const char *filename);
+    StackModel(const char *filename)
+        : Model(filename)
+    {}
 
     template <class ModelT> ModelT *back()
     {
-        return load<ModelT>(m_header.backPos());
+        return static_cast<ModelT*>(load(m_header.backPos()));
     }
 
     template <class ModelT> ModelT *push()
     {
-        return save<ModelT>();
+        return static_cast<ModelT*>(save());
     }
 
     template <class ModelT> ModelT *pop()
