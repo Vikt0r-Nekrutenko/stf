@@ -12,11 +12,14 @@ public:
 
     template <class ModelT> ModelT *back()
     {
-        load(m_header.backPos());
-        return static_cast<ModelT *>(this);
+        return load<ModelT>(m_header.backPos());
     }
 
-    template <class ModelT> ModelT *pop();
+    template <class ModelT> ModelT *pop()
+    {
+        return save<ModelT>();
+    }
+
     template <class ModelT> ModelT *push();
 };
 
