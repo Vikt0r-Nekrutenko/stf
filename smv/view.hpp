@@ -4,6 +4,7 @@
 #include <vector>
 #include "box.hpp"
 #include "imodel.hpp"
+#include "input.hpp"
 
 namespace stf { namespace smv {
 
@@ -17,12 +18,19 @@ public:
         m_controls.push_back(box);
     }
 
+    void inc(const MouseRecord& mr)
+    {
+        m_model->n++;
+    }
+
     virtual void show(Renderer &renderer)
     {
         for(Box *box : m_controls) {
             box->show(renderer);
         }
     }
+
+    virtual void mouseEventsHandler(const MouseRecord& mr);
 
 protected:
     std::vector<Box *> m_controls;
