@@ -1,4 +1,5 @@
 #include "view.hpp"
+#include <functional>
 
 stf::smv::View::View(IModel *model)
     : m_model(model)

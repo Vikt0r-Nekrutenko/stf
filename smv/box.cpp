@@ -1,7 +1,7 @@
 #include "box.hpp"
 
-stf::smv::Box::Box(const Vec2d size, const Vec2d pos)
-    : Size(size), Pos(pos)
+stf::smv::Box::Box(const Vec2d size, const Vec2d pos, const std::string& cap)
+    : caption(cap), Size(size), Pos(pos)
 {
 
 }
@@ -9,6 +9,10 @@ stf::smv::Box::Box(const Vec2d size, const Vec2d pos)
 void stf::smv::Box::show(Renderer &renderer)
 {
     renderer.drawFrame(Pos, Size);
+    std::string capView(caption.begin(), caption.size() > Size.x - 2 ?
+                                        caption.begin() + Size.x - 2 :
+                                        caption.end());
+    renderer.drawText(Pos + 1, capView.c_str());
 }
 
 bool stf::smv::Box::isOverlapped(const Vec2d &pos)
