@@ -15,6 +15,7 @@ public:
     Box(const Vec2d size, const Vec2d pos);
 
     virtual void show(Renderer &renderer);
+    bool isOverlapped(const Vec2d& pos);
 };
 
 }}
