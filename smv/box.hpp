@@ -4,7 +4,7 @@
 #include "vec2d.hpp"
 #include "renderer.hpp"
 #include "functional"
-#include "input.hpp"
+#include "event.hpp"
 
 namespace stf { namespace smv {
 
@@ -13,7 +13,7 @@ class STF_EXPORT Box
 public:
     const Vec2d Size;
     const Vec2d Pos;
-    const std::function<void(const MouseRecord& mr)> onClickHandler;
+    Event onClickHandler;
 
     Box(const Vec2d size, const Vec2d pos);
 

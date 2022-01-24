@@ -9,6 +9,8 @@ class STF_EXPORT IModel
 {
 public:
     IModel();
+
+    int n = 0;
 };
 
 }}
