@@ -13,13 +13,13 @@ void stf::smv::View::mouseEventsHandler(const MouseRecord &mr)
             try {
                 switch(mr.type) {
                 case MouseInputType::leftPressed:
-                    control->onClickHandler(mr);
+                    control->onClickHandler(this, mr);
                     break;
                 case MouseInputType::rightPressed:
-                    control->onClickHandler(mr);
+                    control->onClickHandler(this, mr);
                     break;
                 case MouseInputType::wheelPressed:
-                    control->onClickHandler(mr);
+                    control->onClickHandler(this, mr);
                     break;
                 case MouseInputType::buttonReleased:
                     break;
@@ -28,8 +28,6 @@ void stf::smv::View::mouseEventsHandler(const MouseRecord &mr)
                 case MouseInputType::wheelDown:
                     break;
                 }
-
-                control->onClickHandler(mr);
             } catch (const std::bad_function_call& ex) { }
         }
     }

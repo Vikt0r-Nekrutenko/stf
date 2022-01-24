@@ -32,7 +32,7 @@ public:
 
     virtual void mouseEventsHandler(const MouseRecord& mr);
 
-protected:
+//protected:
     std::vector<Box *> m_controls;
     IModel *m_model = nullptr;
 };
