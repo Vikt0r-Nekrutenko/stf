@@ -1,16 +1,24 @@
 #include "event.hpp"
 #include <functional>
 
-void stf::smv::Event::operator()(View *sender, const MouseRecord &mr)
+stf::smv::Event::Event(TMouseEventHandler meh)
+    : m_mouseHandler(meh)
+{}
+
+stf::smv::Event::Event(TKeyEventHandler keh)
+    : m_keyHandler(keh)
+{}
+
+uint8_t stf::smv::Event::operator ()(View *sender, const MouseRecord &mr)
 {
     if(m_mouseHandler != nullptr) {
-        (sender->*m_mouseHandler)(mr);
+        return (sender->*m_mouseHandler)(mr);
     } else throw std::bad_function_call();
 }
 
-void stf::smv::Event::operator()(View *sender, const InputRecord &mr)
+uint8_t stf::smv::Event::operator()(View *sender, const InputRecord &mr)
 {
     if(m_keyHandler != nullptr) {
-        (sender->*m_keyHandler)(mr);
+        return (sender->*m_keyHandler)(mr);
     } else throw std::bad_function_call();
 }
