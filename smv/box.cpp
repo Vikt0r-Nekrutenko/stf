@@ -1,7 +1,7 @@
 #include "box.hpp"
 
-stf::smv::Box::Box(const Vec2d size, const Vec2d pos, const std::string& cap)
-    : caption(cap), Size(size), Pos(pos)
+stf::smv::Box::Box(const Vec2d size, const Vec2d pos, const std::string& cap, TMouseEventHandler meh)
+    : onClickHandler(meh), caption(cap), Size(size), Pos(pos)
 {
 
 }
