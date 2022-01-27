@@ -3,8 +3,13 @@
 
 stf::smv::View::View(IModel *model)
     : m_model(model)
-{
+{}
 
+stf::smv::View::~View()
+{
+    for(Box* c : m_controls) {
+        delete c;
+    }
 }
 
 stf::smv::ModelBaseState stf::smv::View::mouseEventsHandler(const MouseRecord &mr)
@@ -14,14 +19,11 @@ stf::smv::ModelBaseState stf::smv::View::mouseEventsHandler(const MouseRecord &m
             try {
                 switch(mr.type) {
                 case MouseInputType::leftPressed:
-                    control->onClickHandler(this, mr);
-                    break;
+                    return (ModelBaseState)control->onClickHandler(this, mr);
                 case MouseInputType::rightPressed:
-                    control->onClickHandler(this, mr);
-                    break;
+                    return (ModelBaseState)control->onClickHandler(this, mr);
                 case MouseInputType::wheelPressed:
-                    control->onClickHandler(this, mr);
-                    break;
+                    return (ModelBaseState)control->onClickHandler(this, mr);
                 case MouseInputType::buttonReleased:
                     break;
                 case MouseInputType::wheelUp:
@@ -38,4 +40,11 @@ stf::smv::ModelBaseState stf::smv::View::mouseEventsHandler(const MouseRecord &m
 stf::smv::ModelBaseState stf::smv::View::keyEventsHandler(const int key)
 {
     return m_model->keyEventsHandler(key);
+}
+
+void stf::smv::View::show(Renderer &renderer)
+{
+    for(Box *box : m_controls) {
+        box->show(renderer);
+    }
 }
