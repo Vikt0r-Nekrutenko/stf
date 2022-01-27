@@ -18,21 +18,19 @@ public:
         m_controls.push_back(box);
     }
 
-    void inc(const MouseRecord& mr)
-    {
-        m_model->n++;
-    }
-
     virtual void show(Renderer &renderer)
     {
         for(Box *box : m_controls) {
             box->show(renderer);
         }
+
+        renderer.drawPixel({m_model->pos.x, m_model->pos.y}, '*');
     }
 
-    virtual void mouseEventsHandler(const MouseRecord& mr);
+    virtual ModelBaseState mouseEventsHandler(const MouseRecord& mr);
+    virtual ModelBaseState keyEventsHandler(const int key);
 
-//protected:
+protected:
     std::vector<Box *> m_controls;
     IModel *m_model = nullptr;
 };
