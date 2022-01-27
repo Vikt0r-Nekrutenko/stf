@@ -11,7 +11,7 @@ namespace stf { namespace smv {
 class STF_EXPORT BaseView
 {
 public:
-    BaseView(IModel *model);
+    BaseView(BaseModel *model);
     virtual ~BaseView();
 
     virtual void show(Renderer &renderer);
@@ -19,9 +19,16 @@ public:
     virtual ModelBaseState mouseEventsHandler(const MouseRecord& mr);
     virtual ModelBaseState keyEventsHandler(const int key);
 
+    template<class ModelT> ModelT *model()
+    {
+        return dynamic_cast<ModelT*>(m_model);
+    }
+
 protected:
     std::vector<Box *> m_controls;
-    IModel *m_model = nullptr;
+
+private:
+    BaseModel *m_model = nullptr;
 };
 
 }}

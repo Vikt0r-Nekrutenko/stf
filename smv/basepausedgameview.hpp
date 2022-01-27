@@ -7,7 +7,7 @@ namespace stf { namespace smv {
 class STF_EXPORT BasePausedGameView : public BaseGameView
 {
 public:
-    BasePausedGameView(stf::smv::IModel *model);
+    BasePausedGameView(stf::smv::BaseModel *model);
 
     stf::smv::ModelBaseState update(const float dt) override;
 

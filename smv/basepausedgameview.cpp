@@ -1,7 +1,7 @@
 #include "basepausedgameview.hpp"
 
 
-stf::smv::BasePausedGameView::BasePausedGameView(IModel *model)
+stf::smv::BasePausedGameView::BasePausedGameView(BaseModel *model)
     : BaseGameView(model)
 {}
 

@@ -8,7 +8,7 @@ namespace stf { namespace smv {
 class STF_EXPORT BaseGameView : public BaseView
 {
 public:
-    BaseGameView(IModel *model);
+    BaseGameView(BaseModel *model);
 
     ModelBaseState update(const float dt) override;
 

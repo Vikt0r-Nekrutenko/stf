@@ -8,7 +8,7 @@ namespace stf { namespace smv {
 class STF_EXPORT BaseEndView : public stf::smv::BaseView
 {
 public:
-    BaseEndView(stf::smv::IModel *model);
+    BaseEndView(stf::smv::BaseModel *model);
 
     stf::smv::ModelBaseState update(const float dt);
 

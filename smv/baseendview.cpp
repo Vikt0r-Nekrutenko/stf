@@ -1,6 +1,6 @@
 #include "baseendview.hpp"
 
-stf::smv::BaseEndView::BaseEndView(IModel *model)
+stf::smv::BaseEndView::BaseEndView(BaseModel *model)
     : BaseView(model)
 {}
 

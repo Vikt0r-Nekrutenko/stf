@@ -8,7 +8,7 @@ namespace stf { namespace smv {
 class STF_EXPORT BaseMenuView : public stf::smv::BaseView
 {
 public:
-    BaseMenuView(stf::smv::IModel *model);
+    BaseMenuView(stf::smv::BaseModel *model);
 
     stf::smv::ModelBaseState update(const float dt) override;
 

@@ -1,6 +1,6 @@
 #include "basegameview.hpp"
 
-stf::smv::BaseGameView::BaseGameView(IModel *model)
+stf::smv::BaseGameView::BaseGameView(BaseModel *model)
     : BaseView(model)
 {}
 

@@ -1,7 +1,7 @@
 #include "basemenuview.hpp"
 
 
-stf::smv::BaseMenuView::BaseMenuView(IModel *model)
+stf::smv::BaseMenuView::BaseMenuView(BaseModel *model)
     : BaseView(model)
 {}
 

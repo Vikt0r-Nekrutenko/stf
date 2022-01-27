@@ -18,36 +18,22 @@ enum class ModelBaseState : uint8_t
     exit,
 };
 
-class STF_EXPORT IModel
+class STF_EXPORT BaseModel
 {
 public:
-    virtual ~IModel() = default;
+    virtual ~BaseModel() = default;
 
     virtual ModelBaseState update(const float dt) = 0;
 
-    virtual ModelBaseState keyEventsHandler(const int key)
-    {
-        if (key == 'p') {
-            return changeActiveState();
-        } else if(key == 'x') {
-            return ModelBaseState::end;
-        }
-        return ModelBaseState::none;
-    }
+    virtual ModelBaseState keyEventsHandler(const int key);
 
-    virtual ModelBaseState mouseEventsHandler(const MouseRecord& mr)
-    {
-        return ModelBaseState::none;
-    }
+    virtual ModelBaseState mouseEventsHandler(const MouseRecord& mr);
 
-    ModelBaseState changeActiveState()
-    {
-        return state = state == ModelBaseState::pause ?
-                    ModelBaseState::start :
-                    ModelBaseState::pause;
-    }
+    virtual void reset() = 0;
 
-    ModelBaseState isActive()
+    ModelBaseState changeActiveState();
+
+    inline ModelBaseState isActive()
     {
         return state;
     }

@@ -1,7 +1,7 @@
 #include "baseview.hpp"
 #include <functional>
 
-stf::smv::BaseView::BaseView(IModel *model)
+stf::smv::BaseView::BaseView(BaseModel *model)
     : m_model(model)
 {}
 
