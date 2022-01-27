@@ -1,0 +1,21 @@
+#ifndef BASEMENUVIEW_HPP
+#define BASEMENUVIEW_HPP
+
+#include "view.hpp"
+
+namespace stf { namespace smv {
+
+class STF_EXPORT BaseMenuView : public stf::smv::View
+{
+public:
+    BaseMenuView(stf::smv::IModel *model);
+
+    stf::smv::ModelBaseState update(const float dt) override;
+
+    stf::smv::ModelBaseState keyEventsHandler(const int key) override;
+
+    void show(stf::Renderer &renderer) override;
+};
+
+}}
+#endif // BASEMENUVIEW_HPP
