@@ -1,11 +1,11 @@
 #ifndef BASEMENUVIEW_HPP
 #define BASEMENUVIEW_HPP
 
-#include "view.hpp"
+#include "baseview.hpp"
 
 namespace stf { namespace smv {
 
-class STF_EXPORT BaseMenuView : public stf::smv::View
+class STF_EXPORT BaseMenuView : public stf::smv::BaseView
 {
 public:
     BaseMenuView(stf::smv::IModel *model);

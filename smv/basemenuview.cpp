@@ -2,7 +2,7 @@
 
 
 stf::smv::BaseMenuView::BaseMenuView(IModel *model)
-    : View(model)
+    : BaseView(model)
 {}
 
 stf::smv::ModelBaseState stf::smv::BaseMenuView::update(const float dt)

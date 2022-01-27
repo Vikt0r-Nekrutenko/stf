@@ -5,11 +5,14 @@ CONFIG += c++11
 
 SOURCES += \
     animsprite.cpp \
+    smv/baseendview.cpp \
+    smv/basegameview.cpp \
     smv/basemenuview.cpp \
+    smv/basepausedgameview.cpp \
+    smv/baseview.cpp \
     smv/event.cpp \
     smv/box.cpp \
     smv/imodel.cpp \
-    smv/view.cpp \
     sprite.cpp \
     time.cpp \
     window.cpp \
@@ -28,7 +31,11 @@ SOURCES += \
 
 HEADERS += \
     animsprite.hpp \
+    smv/baseendview.hpp \
+    smv/basegameview.hpp \
     smv/basemenuview.hpp \
+    smv/basepausedgameview.hpp \
+    smv/baseview.hpp \
     smv/event.hpp \
     random.hpp \
     smv/box.hpp \

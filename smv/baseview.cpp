@@ -1,18 +1,18 @@
-#include "view.hpp"
+#include "baseview.hpp"
 #include <functional>
 
-stf::smv::View::View(IModel *model)
+stf::smv::BaseView::BaseView(IModel *model)
     : m_model(model)
 {}
 
-stf::smv::View::~View()
+stf::smv::BaseView::~BaseView()
 {
     for(Box* c : m_controls) {
         delete c;
     }
 }
 
-stf::smv::ModelBaseState stf::smv::View::mouseEventsHandler(const MouseRecord &mr)
+stf::smv::ModelBaseState stf::smv::BaseView::mouseEventsHandler(const MouseRecord &mr)
 {
     for(Box* control : m_controls) {
         if(control->isOverlapped({mr.x, mr.y})) {
@@ -37,12 +37,12 @@ stf::smv::ModelBaseState stf::smv::View::mouseEventsHandler(const MouseRecord &m
     return m_model->mouseEventsHandler(mr);
 }
 
-stf::smv::ModelBaseState stf::smv::View::keyEventsHandler(const int key)
+stf::smv::ModelBaseState stf::smv::BaseView::keyEventsHandler(const int key)
 {
     return m_model->keyEventsHandler(key);
 }
 
-void stf::smv::View::show(Renderer &renderer)
+void stf::smv::BaseView::show(Renderer &renderer)
 {
     for(Box *box : m_controls) {
         box->show(renderer);

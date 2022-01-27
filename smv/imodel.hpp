@@ -54,7 +54,7 @@ public:
 
 protected:
 
-    ModelBaseState state = ModelBaseState::pause;
+    ModelBaseState state = ModelBaseState::start;
 };
 
 }}
