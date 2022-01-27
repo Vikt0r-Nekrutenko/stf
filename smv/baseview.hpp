@@ -26,8 +26,6 @@ public:
 
 protected:
     std::vector<Box *> m_controls;
-
-private:
     BaseModel *m_model = nullptr;
 };
 

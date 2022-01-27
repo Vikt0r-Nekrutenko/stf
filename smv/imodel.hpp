@@ -29,8 +29,6 @@ public:
 
     virtual ModelBaseState mouseEventsHandler(const MouseRecord& mr);
 
-    virtual void reset() = 0;
-
     ModelBaseState changeActiveState();
 
     inline ModelBaseState isActive()
