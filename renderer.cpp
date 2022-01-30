@@ -181,3 +181,21 @@ void stf::Renderer::drawLine(Vec2d p1, Vec2d p2, uint8_t sym)
     }
   }
 }
+
+void stf::Renderer::drawFrame(const Vec2d &pos, const Vec2d &size)
+{
+    for(int y = pos.y; y < pos.y + size.y; ++y) {
+        for(int x = pos.x; x < pos.x + size.x; ++x) {
+            if(x==pos.x || x==size.x+pos.x-1) {
+                drawPixel({x,y}, '|');
+            } else if(y==pos.y || y==size.y+pos.y-1) {
+                drawPixel({x,y}, '-');
+            }
+        }
+    }
+
+    drawPixel({pos.x, pos.y}, '+');
+    drawPixel({pos.x + size.x - 1, pos.y}, '+');
+    drawPixel({pos.x, pos.y + size.y - 1}, '+');
+    drawPixel({pos.x + size.x - 1, pos.y + size.y - 1}, '+');
+}

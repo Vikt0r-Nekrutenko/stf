@@ -28,6 +28,7 @@ class STF_EXPORT Renderer
   void drawNumber(const Vec2d& pos, const double n);
   void draw(const Vec2d& pos, const char *format, ...);
   void drawLine(Vec2d p1, Vec2d p2, uint8_t sym);
+  void drawFrame(const Vec2d& pos, const Vec2d& size);
   
   private:
   

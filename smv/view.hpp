@@ -1,19 +1,9 @@
 #ifndef VIEW_HPP
 #define VIEW_HPP
 
-namespace stf { namespace smv {
-
-class Model;
-
-class View
-{
-public:
-    View(Model *model);
-
-protected:
-    Model *m_model = nullptr;
-};
-
-}}
+#include "smv/baseendview.hpp"
+#include "smv/basegameview.hpp"
+#include "smv/basemenuview.hpp"
+#include "smv/basepausedgameview.hpp"
 
 #endif // VIEW_HPP
