@@ -16,7 +16,7 @@ public:
 
     _FieldPtr(Model *model)
     {
-        m_ptr = (T)model->alloc(fid).allocate(TSize);
+//        m_ptr = (T)model->alloc(fid).allocate(TSize);
     }
 
     T operator () ()

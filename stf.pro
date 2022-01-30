@@ -5,6 +5,7 @@ CONFIG += c++11
 
 SOURCES += \
     animsprite.cpp \
+    sdb/vectorfields.cpp \
     smv/baseendview.cpp \
     smv/basegameview.cpp \
     smv/basemenuview.cpp \
@@ -31,6 +32,7 @@ SOURCES += \
 
 HEADERS += \
     animsprite.hpp \
+    sdb/vectorfields.hpp \
     smv/baseendview.hpp \
     smv/basegameview.hpp \
     smv/basemenuview.hpp \

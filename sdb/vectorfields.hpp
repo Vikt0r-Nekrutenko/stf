@@ -1,0 +1,57 @@
+#ifndef VECTORFIELDS_HPP
+#define VECTORFIELDS_HPP
+
+#include "model.hpp"
+
+namespace stf { namespace sdb {
+
+template <class T, FieldID fid>
+class _VecField
+{
+public:
+    _VecField(Model *model, const uint16_t size)
+        : m_size(size)
+    {
+        m_ptr = (T *)model->alloc({fid, (uint16_t)size}).allocate(sizeof(T) * size);
+    }
+
+    _VecField(Model *model, const std::vector<T>& v)
+        : m_size(v.size())
+    {
+        m_ptr = (int *)model->alloc({fid, (uint16_t)v.size()}).allocate(sizeof(T) * v.size());
+
+        for (size_t i = 0; i < v.size(); ++i) {
+            memcpy(&m_ptr[i], &v.data()[i], 4);
+        }
+    }
+
+    std::vector<T> operator()()
+    {
+        std::vector<T> v;
+        for(uint16_t i = 0; i < m_size; ++i) {
+            v.push_back(m_ptr[i]);
+        }
+        return v;
+    }
+
+    T& operator[](const uint16_t i)
+    {
+        return m_ptr[i];
+    }
+
+protected:
+
+    T *m_ptr = nullptr;
+    uint16_t m_size = 0;
+};
+
+class STF_EXPORT IntVecField : public _VecField<int, FieldID::INTF>
+{
+public:
+    IntVecField(Model *model, const uint32_t size) : _VecField(model, size) {}
+    IntVecField(Model *model, const std::vector<int>& v) : _VecField(model, v) {}
+};
+
+}}
+
+#endif // VECTORFIELDS_HPP
