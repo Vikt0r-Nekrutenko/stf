@@ -12,17 +12,15 @@ constexpr unsigned MAX_CHAR_S_SIZE = 32;
 constexpr unsigned MAX_CHAR_M_SIZE = 128;
 constexpr unsigned MAX_CHAR_L_SIZE = 256;
 
-template<typename T, FieldID fid, unsigned TSize = 0>
+template<typename T>
 class _Field
 {
+
+protected:
+
     T *m_ptr = nullptr;
 
 public:
-
-    _Field(Model *model)
-    {
-        m_ptr = (T *)model->alloc(fid).allocate(TSize ? TSize : sizeof (T));
-    }
 
     T operator = (const T val)
     {
