@@ -202,37 +202,5 @@ protected:
     bool m_isVerified = false;
 };
 
-class IntVecField
-{
-public:
-    IntVecField(Model *model, const uint32_t size)
-    {
-        m_ptr = (int *)model->alloc(FieldID::INTF).allocate(sizeof(int) * size);
-        this->size = size;
-    }
-
-    IntVecField(Model *model, const std::vector<int>& v)
-    {
-        m_ptr = (int *)model->alloc(FieldID::INTF).allocate(sizeof(int) * v.size());
-        size = v.size();
-
-        for (size_t i = 0; i < v.size(); ++i) {
-            memcpy(&m_ptr[i], &v.data()[i], 4);
-        }
-    }
-
-    std::vector<int> operator() ()
-    {
-        std::vector<int> v;
-        for(uint32_t i = 0; i < size; ++i) {
-            v.push_back(m_ptr[i]);
-        }
-        return v;
-    }
-
-    int *m_ptr;
-    uint32_t size;
-};
-
 }}
 #endif // MODEL_HPP
