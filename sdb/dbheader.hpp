@@ -36,7 +36,7 @@ public:
 
     void writeTitle(FILE *dbFile);
 
-    void addFieldToTitle(const FieldID &fid);
+    void addFieldToTitle(const FieldRecord &fid);
 
     void readSize(FILE *dbFile);
 
@@ -45,7 +45,7 @@ public:
     uint32_t sizeofHeader() const;
 
 private:
-    std::vector<FieldID> m_title;
+    std::vector<FieldRecord> m_title;
     uint32_t m_tptr = 0;
 };
 

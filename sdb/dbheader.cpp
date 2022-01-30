@@ -9,7 +9,7 @@ void stf::sdb::Header::writeTitle(FILE *dbFile)
     fwrite(m_title.data(), sizeof(FieldID), m_title.size(), dbFile);
 }
 
-void stf::sdb::Header::addFieldToTitle(const stf::sdb::FieldID &fid)
+void stf::sdb::Header::addFieldToTitle(const FieldRecord &fid)
 {
     m_title.push_back(fid);
 }
@@ -23,11 +23,14 @@ void stf::sdb::Header::readSize(FILE *dbFile)
 bool stf::sdb::Header::titleIsSame(FILE *dbFile)
 {
     readSize(dbFile);
-    for(FieldID fid : m_title) {
-        FieldID id;
-        fread(&id, sizeof(FieldID), 1, dbFile);
+    for(const FieldRecord& frec : m_title) {
+        FieldRecord rec;
+        fread(&rec.fid, sizeof(FieldID), 1, dbFile);
+        fread(&rec.fcount, sizeof(uint16_t), 1, dbFile);
 
-        if(id != fid) {
+        if(rec.fid != frec.fid ||
+           rec.fcount != frec.fcount)
+        {
             return false;
         }
     }
@@ -36,5 +39,5 @@ bool stf::sdb::Header::titleIsSame(FILE *dbFile)
 
 uint32_t stf::sdb::Header::sizeofHeader() const
 {
-    return sizeof(size) + m_title.size() * sizeof(FieldID);
+    return sizeof(size) + m_title.size() * sizeof(FieldRecord);
 }

@@ -146,7 +146,7 @@ public:
 
     QueryResult *all();
     void remove(uint32_t indx);
-    FieldsAllocator& alloc(const FieldID& fid);
+    FieldsAllocator& alloc(const FieldRecord& fid);
 
 
     template <class ModelT = Model>

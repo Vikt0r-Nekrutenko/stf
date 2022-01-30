@@ -12,7 +12,7 @@ stf::sdb::Model::Model(const char *dbFileName)
     }
 }
 
-stf::sdb::FieldsAllocator &stf::sdb::Model::alloc(const stf::sdb::FieldID &fid)
+stf::sdb::FieldsAllocator &stf::sdb::Model::alloc(const stf::sdb::FieldRecord &fid)
 {
     m_header.addFieldToTitle(fid);
     return m_alloc;
