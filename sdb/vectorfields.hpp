@@ -22,7 +22,7 @@ public:
         m_ptr = (int *)model->alloc({fid, (uint16_t)v.size()}).allocate(sizeof(T) * v.size());
 
         for (size_t i = 0; i < v.size(); ++i) {
-            memcpy(&m_ptr[i], &v.data()[i], sizeof(T));
+            std::memcpy(&m_ptr[i], &v.data()[i], sizeof(T));
         }
     }
 
@@ -65,6 +65,14 @@ public:
     IntVecField(Model *model, const uint32_t size) : _VecField(model, size) {}
     IntVecField(Model *model, const std::vector<int>& v) : _VecField(model, v) {}
     using _VecField<int, FieldID::INTF>::operator=;
+};
+
+class STF_EXPORT FloatVecField : public _VecField<float, FieldID::FLOATF>
+{
+public:
+    FloatVecField(Model *model, const uint32_t size) : _VecField(model, size) {}
+    FloatVecField(Model *model, const std::vector<float>& v) : _VecField(model, v) {}
+    using _VecField<float, FieldID::FLOATF>::operator=;
 };
 
 }}
