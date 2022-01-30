@@ -41,3 +41,16 @@ bool stf::sdb::Header::titleIsSame(FILE *dbFile)
     }
     return true;
 }
+
+void stf::sdb::DynamicHeader::writeTitle(FILE *dbFile)
+{
+    fseek(dbFile, 0, SEEK_SET);
+    size_t size = m_title.size();
+    fwrite(&size, sizeof(m_title.size()), 1, dbFile);
+    fwrite(m_title.data(), sizeof(FieldTitleRecord), m_title.size(), dbFile);
+}
+
+void stf::sdb::DynamicHeader::addFieldToTitle(const FieldTitleRecord &fid)
+{
+    m_title.push_back(fid);
+}

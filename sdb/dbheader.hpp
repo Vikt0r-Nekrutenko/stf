@@ -5,6 +5,7 @@
 #include <cstring>
 #include <cstdio>
 #include <string>
+#include <vector>
 
 namespace stf { namespace sdb {
 
@@ -42,6 +43,20 @@ private:
     uint32_t m_tptr = 0;
 };
 
+class STF_EXPORT DynamicHeader
+{
+public:
+    struct FieldTitleRecord
+    {
+        FieldID fid;
+        uint32_t fcount;
+    };
+
+    void writeTitle(FILE *dbFile);
+    void addFieldToTitle(const FieldTitleRecord &fid);
+private:
+    std::vector<FieldTitleRecord> m_title;
+};
 
 }}
 
