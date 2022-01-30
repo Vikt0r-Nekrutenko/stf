@@ -6,7 +6,7 @@ void stf::sdb::Header::writeTitle(FILE *dbFile)
 {
     fseek(dbFile, 0, SEEK_SET);
     fwrite(&size, sizeof(size), 1, dbFile);
-    fwrite(m_title.data(), sizeof(FieldID), m_title.size(), dbFile);
+    fwrite(m_title.data(), sizeof(FieldRecord), m_title.size(), dbFile);
 }
 
 void stf::sdb::Header::addFieldToTitle(const FieldRecord &fid)
