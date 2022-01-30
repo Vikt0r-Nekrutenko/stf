@@ -1,25 +1,17 @@
 #include "dbheader.hpp"
 
-
-stf::sdb::Header::Header()
-{
-    memset(m_title, 0, TITLE_LENGTH);
-}
-
 uint32_t stf::sdb::Header::backPos() const { return size > 0 ? size - 1 : 0; }
 
 void stf::sdb::Header::writeTitle(FILE *dbFile)
 {
     fseek(dbFile, 0, SEEK_SET);
     fwrite(&size, sizeof(size), 1, dbFile);
-    fwrite(m_title, sizeof(FieldID), TITLE_LENGTH, dbFile);
+    fwrite(m_title.data(), sizeof(FieldID), m_title.size(), dbFile);
 }
 
 void stf::sdb::Header::addFieldToTitle(const stf::sdb::FieldID &fid)
 {
-    if(m_tptr < TITLE_LENGTH - 1) {
-        m_title[m_tptr++] = fid;
-    } else throw std::string("memory isn't enouth [title adding operation]");
+    m_title.push_back(fid);
 }
 
 void stf::sdb::Header::readSize(FILE *dbFile)
@@ -42,15 +34,7 @@ bool stf::sdb::Header::titleIsSame(FILE *dbFile)
     return true;
 }
 
-void stf::sdb::DynamicHeader::writeTitle(FILE *dbFile)
+uint32_t stf::sdb::Header::sizeofHeader() const
 {
-    fseek(dbFile, 0, SEEK_SET);
-    size_t size = m_title.size();
-    fwrite(&size, sizeof(m_title.size()), 1, dbFile);
-    fwrite(m_title.data(), sizeof(FieldTitleRecord), m_title.size(), dbFile);
-}
-
-void stf::sdb::DynamicHeader::addFieldToTitle(const FieldTitleRecord &fid)
-{
-    m_title.push_back(fid);
+    return sizeof(size) + m_title.size() * sizeof(FieldID);
 }

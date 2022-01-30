@@ -140,7 +140,7 @@ public:
     Model(const char *dbFileName);
     virtual ~Model() { fclose(m_db_file); }
 
-    inline uint64_t offset(uint32_t indx) const { return m_alloc.offset() * indx + sizeof (m_header); }
+    inline uint64_t offset(uint32_t indx) const { return m_alloc.offset() * indx + m_header.sizeofHeader(); }
     inline const FieldsAllocator& alloc() const { return m_alloc; }
     inline const Header& header() const { return m_header; }
 
@@ -196,9 +196,42 @@ public:
 protected:
 
     FieldsAllocator m_alloc;
+    DynamicFieldsAllocator m_dalloc;
     Header m_header;
     FILE *m_db_file = NULL;
     bool m_isVerified = false;
+};
+
+class IntVecField
+{
+public:
+    IntVecField(Model *model, const uint32_t size)
+    {
+        m_ptr = (int *)model->alloc(FieldID::INTF).allocate(sizeof(int) * size);
+        this->size = size;
+    }
+
+    IntVecField(Model *model, const std::vector<int>& v)
+    {
+        m_ptr = (int *)model->alloc(FieldID::INTF).allocate(sizeof(int) * v.size());
+        size = v.size();
+
+        for (size_t i = 0; i < v.size(); ++i) {
+            memcpy(&m_ptr[i], &v.data()[i], 4);
+        }
+    }
+
+    std::vector<int> operator() ()
+    {
+        std::vector<int> v;
+        for(uint32_t i = 0; i < size; ++i) {
+            v.push_back(m_ptr[i]);
+        }
+        return v;
+    }
+
+    int *m_ptr;
+    uint32_t size;
 };
 
 }}

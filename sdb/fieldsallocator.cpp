@@ -52,6 +52,7 @@ void *stf::sdb::DynamicFieldsAllocator::allocate(uint32_t size)
     uint32_t newOffset = m_offset + size;
     while(newOffset >= m_capacity) {
         uint8_t *newMem = (uint8_t *)malloc(m_capacity + MAX_FIELDS_SIZE);
+        memset(newMem, 0, m_capacity + MAX_FIELDS_SIZE);
         memcpy(newMem, m_mem, m_capacity);
         free(m_mem);
         m_mem = newMem;

@@ -26,8 +26,6 @@ class STF_EXPORT Header
 public:
     uint32_t size = 0;
 
-    Header();
-
     uint32_t backPos() const;
 
     void writeTitle(FILE *dbFile);
@@ -38,24 +36,11 @@ public:
 
     bool titleIsSame(FILE *dbFile);
 
+    uint32_t sizeofHeader() const;
+
 private:
-    FieldID m_title[TITLE_LENGTH];
+    std::vector<FieldID> m_title;
     uint32_t m_tptr = 0;
-};
-
-class STF_EXPORT DynamicHeader
-{
-public:
-    struct FieldTitleRecord
-    {
-        FieldID fid;
-        uint32_t fcount;
-    };
-
-    void writeTitle(FILE *dbFile);
-    void addFieldToTitle(const FieldTitleRecord &fid);
-private:
-    std::vector<FieldTitleRecord> m_title;
 };
 
 }}

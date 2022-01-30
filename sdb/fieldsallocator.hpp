@@ -6,7 +6,7 @@
 
 namespace stf { namespace sdb {
 
-constexpr uint32_t MAX_FIELDS_SIZE = 8;
+constexpr uint32_t MAX_FIELDS_SIZE = 1024;
 
 class STF_EXPORT FieldsAllocator
 {
