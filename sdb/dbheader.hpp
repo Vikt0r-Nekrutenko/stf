@@ -11,7 +11,7 @@ namespace stf { namespace sdb {
 
 constexpr unsigned TITLE_LENGTH = MAX_FIELDS_SIZE / sizeof(int);
 
-enum class FieldID : uint8_t
+enum class FieldID : uint16_t
 {
     INTF    = 'I',
     FLOATF  = 'F',
@@ -19,6 +19,12 @@ enum class FieldID : uint8_t
     SCHARF  = 'S',
     MCHARF  = 'M',
     LCHARF  = 'L'
+};
+
+struct FieldRecord
+{
+    FieldID fid;
+    uint16_t fcount;
 };
 
 class STF_EXPORT Header
