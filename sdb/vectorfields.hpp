@@ -19,7 +19,7 @@ public:
     _VecField(Model *model, const std::vector<T>& v)
         : m_size(v.size())
     {
-        m_ptr = (int *)model->alloc({fid, (uint16_t)v.size()}).allocate(sizeof(T) * v.size());
+        m_ptr = (T *)model->alloc({fid, (uint16_t)v.size()}).allocate(sizeof(T) * v.size());
 
         for (size_t i = 0; i < v.size(); ++i) {
             std::memcpy(&m_ptr[i], &v.data()[i], sizeof(T));
