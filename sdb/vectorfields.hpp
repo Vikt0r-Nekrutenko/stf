@@ -2,6 +2,7 @@
 #define VECTORFIELDS_HPP
 
 #include "model.hpp"
+#include <stdexcept>
 
 namespace stf { namespace sdb {
 
@@ -21,7 +22,7 @@ public:
         m_ptr = (int *)model->alloc({fid, (uint16_t)v.size()}).allocate(sizeof(T) * v.size());
 
         for (size_t i = 0; i < v.size(); ++i) {
-            memcpy(&m_ptr[i], &v.data()[i], 4);
+            memcpy(&m_ptr[i], &v.data()[i], sizeof(T));
         }
     }
 
@@ -36,7 +37,20 @@ public:
 
     T& operator[](const uint16_t i)
     {
+        if (i >= m_size) {
+            throw std::out_of_range("vector operator []");
+        }
         return m_ptr[i];
+    }
+
+    void operator =(const std::vector<T>& v)
+    {
+        if(m_size != v.size()) {
+            throw std::length_error("vectors lenght is not equal");
+        }
+        for (size_t i = 0; i < v.size(); ++i) {
+            std::memcpy(&m_ptr[i], &v.data()[i], sizeof(T));
+        }
     }
 
 protected:
@@ -50,6 +64,7 @@ class STF_EXPORT IntVecField : public _VecField<int, FieldID::INTF>
 public:
     IntVecField(Model *model, const uint32_t size) : _VecField(model, size) {}
     IntVecField(Model *model, const std::vector<int>& v) : _VecField(model, v) {}
+    using _VecField<int, FieldID::INTF>::operator=;
 };
 
 }}
