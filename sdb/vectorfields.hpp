@@ -99,27 +99,31 @@ protected:
 class STF_EXPORT IntVecField : public _VecField<int, FieldID::INTF>
 {
 public:
-    IntVecField(Model *model, const uint32_t size) : _VecField(model, size) {}
-    IntVecField(Model *model, const std::vector<int>& v) : _VecField(model, v) {}
+    IntVecField(Model *model, const uint32_t size);
+    IntVecField(Model *model, const std::vector<int>& v);
     using _VecField<int, FieldID::INTF>::operator=;
 };
 
 class STF_EXPORT FloatVecField : public _VecField<float, FieldID::FLOATF>
 {
 public:
-    FloatVecField(Model *model, const uint32_t size) : _VecField(model, size) {}
-    FloatVecField(Model *model, const std::vector<float>& v) : _VecField(model, v) {}
+    FloatVecField(Model *model, const uint32_t size);
+    FloatVecField(Model *model, const std::vector<float>& v);
     using _VecField<float, FieldID::FLOATF>::operator=;
 };
 
 class STF_EXPORT Vec2dField : public _Field<Vec2d>
 {
 public:
-    Vec2dField(Model *model) : _Field<Vec2d>()
-    {
-        m_ptr = (Vec2d *)model->alloc({FieldID::INTF, 2}).allocate(sizeof(Vec2d));
-    }
+    Vec2dField(Model *model);
     using _Field<Vec2d>::operator=;
+};
+
+class STF_EXPORT Vec2fField : public _Field<Vec2f>
+{
+public:
+    Vec2fField(Model *model);
+    using _Field<Vec2f>::operator=;
 };
 
 }}
