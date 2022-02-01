@@ -1,12 +1,14 @@
 #include "vectorfields.hpp"
 #include "vec2f.hpp"
 
-stf::sdb::Vec2dField::Vec2dField(Model *model) : _Field<Vec2d>()
+stf::sdb::Vec2dField::Vec2dField(Model *model)
+    : _Field<Vec2d>()
 {
     m_ptr = (Vec2d *)model->alloc({FieldID::INTF, 2}).allocate(sizeof(Vec2d));
 }
 
-stf::sdb::Vec2fField::Vec2fField(Model *model) : _Field<Vec2f>()
+stf::sdb::Vec2fField::Vec2fField(Model *model)
+    : _Field<Vec2f>()
 {
     m_ptr = (Vec2f *)model->alloc({FieldID::FLOATF, 2}).allocate(sizeof(Vec2f));
 }
