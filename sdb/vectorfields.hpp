@@ -39,7 +39,7 @@ public:
     void operator =(const std::vector<T>& v)
     {
         if(m_size != v.size()) {
-            throw std::length_error("vectors lenght is not equal");
+            throw std::length_error("lenght of vectors is not equal");
         }
         std::copy(v.begin(), v.end(), m_ptr);
     }
@@ -57,6 +57,36 @@ public:
     inline std::vector<int>::iterator end()
     {
         return std::vector<int>::iterator(m_ptr + m_size);
+    }
+
+    bool operator == (const _VecField<T, fid>& v) const
+    {
+        return std::memcmp(m_ptr, v.m_ptr, sizeof(T) * m_size) == 0;
+    }
+
+    bool operator == (const std::vector<T>& v) const
+    {
+        return !std::memcmp(m_ptr, v.data(), sizeof(T) * m_size) == 0;
+    }
+
+    bool operator != (const std::vector<T>& v) const
+    {
+        return std::memcmp(m_ptr, v.data(), sizeof(T) * m_size) != 0;
+    }
+
+    bool isEq(const std::vector<T>& v) const
+    {
+        return std::memcmp(m_ptr, v.data(), sizeof(T) * m_size) == 0;
+    }
+
+    bool isNotEq(const std::vector<T>& v) const
+    {
+        return std::memcmp(m_ptr, v.data(), sizeof(T) * m_size) != 0;
+    }
+
+    bool isContain(const std::vector<T>& v) const
+    {
+        return std::search(m_ptr, m_ptr + m_size, v.begin(), v.end()) != m_ptr + m_size;
     }
 
 protected:
