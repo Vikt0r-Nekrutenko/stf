@@ -112,6 +112,14 @@ public:
     using _VecField<float, FieldID::FLOATF>::operator=;
 };
 
+class STF_EXPORT Vec2dVectorField : public _VecField<Vec2d, FieldID::INTF>
+{
+public:
+    Vec2dVectorField(Model *model, const uint32_t size);
+    Vec2dVectorField(Model *model, const std::vector<Vec2d> &v);
+    using _VecField<Vec2d, FieldID::INTF>::operator=;
+};
+
 class STF_EXPORT Vec2dField : public _Field<Vec2d>
 {
 public:

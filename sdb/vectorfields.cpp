@@ -18,3 +18,7 @@ stf::sdb::IntVecField::IntVecField(Model *model, const std::vector<int> &v) : _V
 stf::sdb::FloatVecField::FloatVecField(Model *model, const uint32_t size) : _VecField(model, size) {}
 
 stf::sdb::FloatVecField::FloatVecField(Model *model, const std::vector<float> &v) : _VecField(model, v) {}
+
+stf::sdb::Vec2dVectorField::Vec2dVectorField(Model *model, const uint32_t size) : _VecField(model, size) {}
+
+stf::sdb::Vec2dVectorField::Vec2dVectorField(Model *model, const std::vector<Vec2d> &v) : _VecField(model, v) {}
