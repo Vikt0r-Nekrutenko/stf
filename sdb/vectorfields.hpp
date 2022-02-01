@@ -19,20 +19,13 @@ public:
     _VecField(Model *model, const std::vector<T>& v)
         : m_size(v.size())
     {
-        m_ptr = (T *)model->alloc({fid, (uint16_t)v.size()}).allocate(sizeof(T) * v.size());
-
-        for (size_t i = 0; i < v.size(); ++i) {
-            std::memcpy(&m_ptr[i], &v.data()[i], sizeof(T));
-        }
+        m_ptr = (T *)model->alloc({fid, m_size}).allocate(sizeof(T) * m_size);
+        std::copy(v.begin(), v.end(), m_ptr);
     }
 
-    std::vector<T> operator()()
+    const std::vector<T> operator()() const
     {
-        std::vector<T> v;
-        for(uint16_t i = 0; i < m_size; ++i) {
-            v.push_back(m_ptr[i]);
-        }
-        return v;
+        return std::vector<T>(m_ptr, m_ptr + m_size);
     }
 
     T& operator[](const uint16_t i)
@@ -48,9 +41,22 @@ public:
         if(m_size != v.size()) {
             throw std::length_error("vectors lenght is not equal");
         }
-        for (size_t i = 0; i < v.size(); ++i) {
-            std::memcpy(&m_ptr[i], &v.data()[i], sizeof(T));
-        }
+        std::copy(v.begin(), v.end(), m_ptr);
+    }
+
+    inline uint16_t size() const
+    {
+        return m_size;
+    }
+
+    inline std::vector<int>::iterator begin()
+    {
+        return std::vector<int>::iterator(m_ptr);
+    }
+
+    inline std::vector<int>::iterator end()
+    {
+        return std::vector<int>::iterator(m_ptr + m_size);
     }
 
 protected:
