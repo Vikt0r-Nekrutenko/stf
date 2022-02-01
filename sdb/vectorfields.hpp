@@ -86,7 +86,7 @@ public:
 
     bool isContain(const std::vector<T>& v) const
     {
-        return std::search(m_ptr, m_ptr + m_size, v.begin(), v.end()) != m_ptr + m_size;
+        return std::search(begin(), end(), v.begin(), v.end()) != end();
     }
 
 protected:
