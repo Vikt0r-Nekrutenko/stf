@@ -2,6 +2,7 @@
 #define VECTORFIELDS_HPP
 
 #include "model.hpp"
+#include "basefields.hpp"
 #include <stdexcept>
 
 namespace stf { namespace sdb {
@@ -109,6 +110,16 @@ public:
     FloatVecField(Model *model, const uint32_t size) : _VecField(model, size) {}
     FloatVecField(Model *model, const std::vector<float>& v) : _VecField(model, v) {}
     using _VecField<float, FieldID::FLOATF>::operator=;
+};
+
+class STF_EXPORT Vec2dField : public _Field<Vec2d>
+{
+public:
+    Vec2dField(Model *model) : _Field<Vec2d>()
+    {
+        m_ptr = (Vec2d *)model->alloc({FieldID::INTF, 2}).allocate(sizeof(Vec2d));
+    }
+    using _Field<Vec2d>::operator=;
 };
 
 }}
