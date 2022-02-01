@@ -5,25 +5,25 @@
 
 namespace stf { namespace sdb {
 
-class STF_EXPORT IntField : public _Field<int, FieldID::INTF>
+class STF_EXPORT IntField : public _Field<int>
 {
 public:
-    IntField(Model *model) : _Field<int, FieldID::INTF>(model) { }
-    using _Field<int, FieldID::INTF>::operator=;
+    IntField(Model *model);
+    using _Field<int>::operator=;
 };
 
-class STF_EXPORT FloatField : public _Field<float, FieldID::FLOATF>
+class STF_EXPORT FloatField : public _Field<float>
 {
 public:
-    FloatField(Model *model) : _Field<float, FieldID::FLOATF>(model) { }
-    using _Field<float, FieldID::FLOATF>::operator=;
+    FloatField(Model *model);
+    using _Field<float>::operator=;
 };
 
-class STF_EXPORT DateTimeField : public _Field<Time, FieldID::TIMEF>
+class STF_EXPORT DateTimeField : public _Field<Time>
 {
 public:
-    DateTimeField(Model *model) : _Field<Time, FieldID::TIMEF>(model) { }
-    using _Field<Time, FieldID::TIMEF>::operator=;
+    DateTimeField(Model *model);
+    using _Field<Time>::operator=;
 };
 
 }}

@@ -140,13 +140,13 @@ public:
     Model(const char *dbFileName);
     virtual ~Model() { fclose(m_db_file); }
 
-    inline uint64_t offset(uint32_t indx) const { return m_alloc.offset() * indx + sizeof (m_header); }
+    inline uint64_t offset(uint32_t indx) const { return m_alloc.offset() * indx + m_header.sizeofHeader(); }
     inline const FieldsAllocator& alloc() const { return m_alloc; }
     inline const Header& header() const { return m_header; }
 
     QueryResult *all();
     void remove(uint32_t indx);
-    FieldsAllocator& alloc(const FieldID& fid);
+    FieldsAllocator& alloc(const FieldRecord& fid);
 
 
     template <class ModelT = Model>
@@ -196,6 +196,7 @@ public:
 protected:
 
     FieldsAllocator m_alloc;
+    DynamicFieldsAllocator m_dalloc;
     Header m_header;
     FILE *m_db_file = NULL;
     bool m_isVerified = false;

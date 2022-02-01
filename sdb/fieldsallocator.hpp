@@ -24,6 +24,32 @@ private:
     uint32_t m_offset = 0u;
 };
 
+class STF_EXPORT DynamicFieldsAllocator
+{
+public:
+    DynamicFieldsAllocator();
+    ~DynamicFieldsAllocator();
+
+    inline const uint32_t& offset() const
+    {
+        return m_offset;
+    }
+
+    inline uint8_t *mem()
+    {
+        return m_mem;
+    }
+
+    void *allocate(uint32_t size);
+    void info() const;
+
+private:
+
+    uint8_t *m_mem;
+    uint32_t m_offset = 0u;
+    uint32_t m_capacity = MAX_FIELDS_SIZE;
+};
+
 }}
 
 #endif // FIELDSALLOCATOR_HPP
