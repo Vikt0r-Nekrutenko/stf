@@ -29,5 +29,9 @@ class STF_EXPORT Window
     
     stf::Renderer renderer;
     stf::Vec2f camera { 0.f, 0.f };
+    
+    private:
+    
+    Vec2d getWindowMaxSize() const;
 };
 }

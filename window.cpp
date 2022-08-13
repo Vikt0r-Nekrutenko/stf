@@ -3,6 +3,15 @@
 #include <thread>
 #include <ctime>
 
+#ifndef WIN_SYS
+#include <termios.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <err.h>
+#else
+#include <windows.h>
+#endif
+
 using namespace std;
 using namespace chrono;
 
@@ -34,6 +43,30 @@ void stf::Window::camUpdate(const Vec2f& obj_pos, const Vec2d& lim)
   {
     camera.y = obj_pos.y - rh;
   }
+}
+
+stf::Vec2d stf::Window::getWindowMaxSize() const
+{
+    #ifndef WIN_SYS
+
+    winsize ws;
+    int fd;
+
+    fd = open("/dev/tty", O_RDWR);
+    if (fd < 0) err(1, "/dev/tty");
+
+    if (ioctl(fd, TIOCGWINSZ, &ws) < 0) err(1, "/dev/tty");
+
+    close(fd);
+    return {ws.ws_col, ws.ws_row};
+
+    #else
+    
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
+    return { csbi.srWindow.Right + 1, csbi.srWindow.Bottom + 1 };
+    
+    #endif
 }
 
 int stf::Window::run()
