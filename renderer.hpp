@@ -4,10 +4,6 @@
 #include "vec2f.hpp"
 #include "vec2d.hpp"
 
-#ifdef WIN_SYS
-#include <windows.h>
-#endif
-
 namespace stf {
     
 class STF_EXPORT Renderer
@@ -32,10 +28,6 @@ class STF_EXPORT Renderer
   
   private:
   
-  #ifndef WIN_SYS
   std::vector<uint8_t> m_pixs;
-  #else
-  CHAR_INFO *m_pixs = nullptr;
-  #endif
 };
 }
