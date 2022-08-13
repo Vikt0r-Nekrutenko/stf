@@ -3,12 +3,6 @@
 #include <cstdarg>
 #include <cstring>
 
-stf::Renderer::Renderer()
-  : Size(getws())
-{
-  m_pixs = std::vector<uint8_t>(Size.x * Size.y);
-}
-
 stf::Renderer::Renderer(const Vec2d& size)
   : Size(size)
 {

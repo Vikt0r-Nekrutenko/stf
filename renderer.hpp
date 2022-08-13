@@ -12,7 +12,6 @@ class STF_EXPORT Renderer
 
   const Vec2d Size;
   
-  Renderer();
   Renderer(const Vec2d& size);
   
   void display();

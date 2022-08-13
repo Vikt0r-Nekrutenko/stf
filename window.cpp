@@ -16,6 +16,7 @@ using namespace std;
 using namespace chrono;
 
 stf::Window::Window()
+  : renderer(getWindowMaxSize())
   { }
 
 stf::Window::Window(const Vec2d& size) 
