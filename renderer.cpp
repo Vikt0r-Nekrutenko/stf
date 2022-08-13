@@ -47,11 +47,7 @@ void stf::Renderer::display()
 {
   #ifndef WIN_SYS
 
-  printf("\033[0;0H");
-  /*for(uint8_t pix : m_pixs)
-  {
-    printf("%c", pix);
-  }*/
+  printf("\033[H");
   fwrite(m_pixs.data(), m_pixs.size(), 1, stdout);
 
   #else
@@ -65,13 +61,7 @@ void stf::Renderer::display()
     
 void stf::Renderer::clear(const char sym)
 {
-  for(int y = 0; y < Size.y; y++)
-  {
-    for(int x = 0; x < Size.x; x++)
-    {
-        drawPixel({x, y}, sym);
-    }
-  }
+  memset(m_pixs.data(), sym, m_pixs.size());
 }
 
 void stf::Renderer::drawPixel(const Vec2d& pos, const char sym)
