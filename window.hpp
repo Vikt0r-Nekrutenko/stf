@@ -33,5 +33,6 @@ class STF_EXPORT Window
     private:
     
     Vec2d getWindowMaxSize() const;
+    InputRecord getInput() const;
 };
 }

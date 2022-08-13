@@ -109,7 +109,7 @@ int stf::Window::run()
     
     #endif
 
-    InputRecord inp = get_input();
+    InputRecord inp = getInput();
 
     if(inp.type == InputType::keyboard && inp.keyRecord == 'q') break;
 
@@ -144,4 +144,76 @@ int stf::Window::run()
   #endif
   
   return 0;
+}
+
+stf::InputRecord stf::Window::getInput() const
+{
+  InputRecord new_inp;
+  memset(&new_inp, 0, sizeof(new_inp));
+    
+    #ifndef WIN_SYS
+    
+    struct timeval tv;
+    fd_set fs;
+    tv.tv_usec = tv.tv_sec = 0;
+    FD_ZERO(&fs);
+    FD_SET(STDIN_FILENO, &fs);
+    select(STDIN_FILENO + 1, &fs, 0, 0, &tv);
+
+    int key = 0;
+    
+    if (FD_ISSET(STDIN_FILENO, &fs)) {
+        key = getchar();
+        if (key == 27 && getchar() == 91)
+        {
+            new_inp.type = InputType::mouse;
+            new_inp.mouseRecord.unused  = getchar();
+            new_inp.mouseRecord.type    = (MouseInputType)getchar();
+            new_inp.mouseRecord.x       = getchar() - 33;
+            new_inp.mouseRecord.y       = getchar() - 33;
+        }
+        else {
+            new_inp.type      = InputType::keyboard;
+            new_inp.keyRecord = key;
+        }
+        set_mode(0);
+    }
+    
+    #else
+
+    HANDLE in = GetStdHandle(STD_INPUT_HANDLE);
+    INPUT_RECORD ir[32];
+    DWORD n;
+
+    GetNumberOfConsoleInputEvents(in, &n);
+    if (n > 0)
+    {
+      ReadConsoleInputA(in, ir, n, &n);
+
+      for (DWORD i = 0; i < n; i++)
+      {
+        switch (ir[i].EventType)
+        {
+        case MOUSE_EVENT:
+        new_inp.type = InputType::mouse;
+        new_inp.mouseRecord.unused = 0;
+        new_inp.mouseRecord.x = ir[i].Event.MouseEvent.dwMousePosition.X;
+        new_inp.mouseRecord.y = ir[i].Event.MouseEvent.dwMousePosition.Y;
+        if (ir[i].Event.MouseEvent.dwButtonState == FROM_LEFT_1ST_BUTTON_PRESSED) new_inp.mouseRecord.type = MouseInputType::leftPressed;
+        else if(ir[i].Event.MouseEvent.dwButtonState == RIGHTMOST_BUTTON_PRESSED) new_inp.mouseRecord.type = MouseInputType::rightPressed;
+        break;
+
+        case KEY_EVENT:
+            if(ir[i].Event.KeyEvent.bKeyDown){
+                new_inp.type = InputType::keyboard;
+                new_inp.keyRecord = ir[i].Event.KeyEvent.uChar.AsciiChar;
+            }
+        break;
+        }
+      }
+    }
+
+    #endif
+    
+    return new_inp;
 }
