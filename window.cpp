@@ -1,6 +1,7 @@
 #include "window.hpp"
 #include <chrono>
 #include <thread>
+#include <ctime>
 
 using namespace std;
 using namespace chrono;
@@ -37,7 +38,7 @@ void stf::Window::camUpdate(const Vec2f& obj_pos, const Vec2d& lim)
 
 int stf::Window::run()
 {
-  double dt = 0.0, elpsdTime = 0.0, fps = 0.0;
+  double dt = 0.0, elpsdTime = 0.0, fps = 30.0;
   size_t cntdFrms = 0ull;
   
   #ifndef WIN_SYS
@@ -59,13 +60,14 @@ int stf::Window::run()
 
   while(true)
   {
-    if (elpsdTime >= 1.0)
+    if (elpsdTime / (double) CLOCKS_PER_SEC * 1000.0 > 1000.0)
     {
-      fps = cntdFrms / elpsdTime;
-      elpsdTime = cntdFrms = 0;
+      fps = (double)cntdFrms * 0.5 + fps * 0.5;
+      elpsdTime -= CLOCKS_PER_SEC;
+	  cntdFrms = 0;
     }
 
-    auto t1 = high_resolution_clock::now();
+    auto t1 = clock();
 
     #ifndef WIN_SYS
 
@@ -91,8 +93,8 @@ int stf::Window::run()
 
     renderer.display();
     
-    auto t2 = high_resolution_clock::now();
-    dt = duration_cast<milliseconds>(t2-t1).count() / 1000.0;
+    auto t2 = clock();
+    dt = t2-t1;
     elpsdTime += dt;
     cntdFrms++;
   }
