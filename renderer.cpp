@@ -48,10 +48,11 @@ void stf::Renderer::display()
   #ifndef WIN_SYS
 
   printf("\033[0;0H");
-  for(uint8_t pix : m_pixs)
+  /*for(uint8_t pix : m_pixs)
   {
     printf("%c", pix);
-  }
+  }*/
+  fwrite(m_pixs.data(), m_pixs.size(), 1, stdout);
 
   #else
 

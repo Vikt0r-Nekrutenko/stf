@@ -86,7 +86,7 @@ int stf::Window::run()
     case InputType::mouse:      mouseEvents(inp.mouseRecord);   break;
     }
 
-    renderer.clear();
+    renderer.clear('#');
 
     renderer.draw({0u, 0u}, "FPS: %d", int(fps));
     if(!onUpdate(float(dt))) break;
