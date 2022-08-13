@@ -105,7 +105,7 @@ int stf::Window::run()
 
     #ifndef WIN_SYS
 
-    stf::set_mode(1);
+    setMode(1);
     
     #endif
 
@@ -176,7 +176,7 @@ stf::InputRecord stf::Window::getInput() const
             new_inp.type      = InputType::keyboard;
             new_inp.keyRecord = key;
         }
-        set_mode(0);
+        setMode(0);
     }
     
     #else
@@ -217,3 +217,36 @@ stf::InputRecord stf::Window::getInput() const
     
     return new_inp;
 }
+
+#ifndef WIN_SYS
+void stf::Window::setMode(int want_key) const
+{
+  static struct termios old, newt;
+	if (!want_key) {
+		tcsetattr(STDIN_FILENO, TCSANOW, &old);
+		return;
+	}
+    
+	tcgetattr(STDIN_FILENO, &old);
+	newt = old;
+	newt.c_lflag &= ~(ICANON | ECHO);
+	tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+}
+
+int stf::Window::getKey() const
+{
+  int c = 0;
+	struct timeval tv;
+	fd_set fs;
+	tv.tv_usec = tv.tv_sec = 0;
+	FD_ZERO(&fs);
+	FD_SET(STDIN_FILENO, &fs);
+	select(STDIN_FILENO + 1, &fs, 0, 0, &tv);
+    
+	if (FD_ISSET(STDIN_FILENO, &fs)) {
+		c = getchar();
+		setMode(0);
+	}
+	return c;
+}
+#endif

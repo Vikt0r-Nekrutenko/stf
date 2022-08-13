@@ -34,5 +34,9 @@ class STF_EXPORT Window
     
     Vec2d getWindowMaxSize() const;
     InputRecord getInput() const;
+    #ifndef WIN_SYS
+    void setMode(int want_key) const;
+    int getKey() const;
+    #endif
 };
 }

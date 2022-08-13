@@ -21,8 +21,8 @@ char * STF_EXPORT tostr(int n, char* b);
 char * STF_EXPORT tostr(double n, char *b);
 
 #ifndef WIN_SYS
-void STF_EXPORT set_mode(int want_key);
-int STF_EXPORT get_key();
+//void STF_EXPORT set_mode(int want_key);
+//int STF_EXPORT get_key();
 #endif
 
 InputRecord STF_EXPORT get_input();
