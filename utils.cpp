@@ -105,7 +105,7 @@ char *stf::tostr(double n, char* b)
 }
 
 #ifndef WIN_SYS
-void stf::set_mode(int want_key)
+void set_mode(int want_key)
 {
 	static struct termios old, newt;
 	if (!want_key) {
@@ -119,7 +119,7 @@ void stf::set_mode(int want_key)
 	tcsetattr(STDIN_FILENO, TCSANOW, &newt);
 }
 
-int stf::get_key()
+int get_key()
 {
 	int c = 0;
 	struct timeval tv;
