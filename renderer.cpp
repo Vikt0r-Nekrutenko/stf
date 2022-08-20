@@ -2,6 +2,7 @@
 #include "utils.hpp"
 #include <cstdarg>
 #include <cstring>
+#include <string>
 
 stf::Renderer::Renderer(const Vec2d& size)
   : Size(size)
@@ -37,14 +38,12 @@ void stf::Renderer::drawText(const Vec2d& pos, const char *txt)
 
 void stf::Renderer::drawNumber(const Vec2d& pos, const int n)
 {
-  char buff[str_buff_size];
-  drawText(pos, tostr(n, buff));
+  drawText(pos, std::to_string(n).c_str());
 }
 
 void stf::Renderer::drawNumber(const Vec2d& pos, const double n)
 {
-  char buff[str_buff_size];
-  drawText(pos, tostr(n, buff));
+  drawText(pos, std::to_string(n, buff));
 }
 
 void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
