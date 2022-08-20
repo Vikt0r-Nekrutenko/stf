@@ -43,7 +43,7 @@ void stf::Renderer::drawNumber(const Vec2d& pos, const int n)
 
 void stf::Renderer::drawNumber(const Vec2d& pos, const double n)
 {
-  drawText(pos, std::to_string(n, buff));
+  drawText(pos, std::to_string(n).c_str());
 }
 
 void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
