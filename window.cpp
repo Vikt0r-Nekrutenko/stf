@@ -74,23 +74,26 @@ int stf::Window::run()
 {
   double dt = 0.0, elpsdTime = 0.0, fps = 30.0;
   size_t cntdFrms = 0ull;
+
+  auto setCursorVisibility = [](bool visibility){
   
   #ifndef WIN_SYS
   
-  system("echo \"\\e[?25l\"\"\\e[?1000h\"");
+  if(visibility)
+    system("stty echo");
+  printf("\33[?25%c\33[?1000%c", (!visibility ? 'l' : 'h'),
+                                (!visibility ? 'h' : 'l'));
   
   #else
-
-  auto setCursorVisibility = [](bool visibility){
+  
     CONSOLE_CURSOR_INFO cursorInfo;
     GetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
     cursorInfo.bVisible = visibility;
     SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
+  #endif
   };
 
   setCursorVisibility(false);
-
-  #endif
 
   while(true)
   {
@@ -133,15 +136,7 @@ int stf::Window::run()
     cntdFrms++;
   }
 
-  #ifndef WIN_SYS
-  
-  system("stty echo && echo \"\\e[?1000l\"");
-  
-  #else
-  
   setCursorVisibility(true);
-
-  #endif
   
   return 0;
 }
