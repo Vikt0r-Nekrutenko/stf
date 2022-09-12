@@ -9,9 +9,9 @@ class STF_EXPORT BasePausedGameView : public BaseGameView
 public:
     BasePausedGameView(stf::smv::BaseModel *model);
 
-    stf::smv::ModelBaseState update(const float dt) override;
+    stf::smv::IView* update(const float dt) override;
 
-    stf::smv::ModelBaseState keyEventsHandler(const int key) override;
+    stf::smv::IView* keyEventsHandler(const int key) override;
 };
 
 }}
