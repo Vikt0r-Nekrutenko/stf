@@ -7,6 +7,13 @@ stf::smv::IView::IView(stf::smv::BaseModel* model)
   : m_model(model)
 {}
 
+stf::smv::IView::~IView()
+{
+  for(Box* c : m_controls) {
+      delete c;
+  }
+}
+
 void* stf::smv::IView::operator new(size_t size)
 {
   void* ptr;
@@ -25,10 +32,37 @@ stf::smv::IView* stf::smv::IView::update(const float dt)
 
 stf::smv::IView* stf::smv::IView::mouseEventsHandler(const stf::MouseRecord& mr)
 {
+  for(Box* control : m_controls) {
+    if(control->isOverlapped({mr.x, mr.y})) {
+      try {
+        switch(mr.type) {
+        case MouseInputType::leftPressed:
+            return control->onClickHandler(this, mr);
+        case MouseInputType::rightPressed:
+            return control->onClickHandler(this, mr);
+        case MouseInputType::wheelPressed:
+            return control->onClickHandler(this, mr);
+        case MouseInputType::buttonReleased:
+            break;
+        case MouseInputType::wheelUp:
+            break;
+        case MouseInputType::wheelDown:
+            break;
+        }
+      } catch (const std::bad_function_call& ex) { }
+    }
+  }
   return m_model->mouseEventsHandler(mr);
 }
 
 stf::smv::IView* stf::smv::IView::keyEventsHandler(const int key)
 {
   return m_model->keyEventsHandler(key);
+}
+
+void stf::smv::IView::show(stf::Renderer& renderer)
+{
+  for(Box *box : m_controls) {
+    box->show(renderer);
+  }
 }

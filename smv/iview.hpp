@@ -4,6 +4,7 @@
 #include "fieldsallocator.hpp"
 #include "renderer.hpp"
 #include "input.hpp"
+#include "box.hpp"
 
 namespace stf { namespace smv {
   
@@ -15,7 +16,7 @@ namespace stf { namespace smv {
   {
     public:
       IView(BaseModel* model);
-      virtual ~IView() = default;
+      virtual ~IView();
       void* operator new(size_t size);
       virtual void show(Renderer &renderer) = 0;
       virtual IView* update(const float dt);
@@ -23,6 +24,7 @@ namespace stf { namespace smv {
       virtual IView* keyEventsHandler(const int key);
 
     protected:
+      std::vector<Box *> m_controls;
       BaseModel* m_model = nullptr; 
       static uint32_t m_offset;
   };
