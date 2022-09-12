@@ -5,7 +5,7 @@
 
 namespace stf { namespace smv {
 
-class STF_EXPORT BaseMenuView : public stf::smv::BaseView
+class STF_EXPORT BaseMenuView : public stf::smv::IView
 {
 public:
     BaseMenuView(stf::smv::BaseModel *model);

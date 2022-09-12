@@ -5,7 +5,7 @@
 
 namespace stf { namespace smv {
 
-class STF_EXPORT BaseGameView : public BaseView
+class STF_EXPORT BaseGameView : public IView
 {
 public:
     BaseGameView(BaseModel *model);

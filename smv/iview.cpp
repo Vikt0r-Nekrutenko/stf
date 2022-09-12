@@ -25,10 +25,10 @@ stf::smv::IView* stf::smv::IView::update(const float dt)
 
 stf::smv::IView* stf::smv::IView::mouseEventsHandler(const stf::MouseRecord& mr)
 {
-  return this;
+  return m_model->mouseEventsHandler(mr);
 }
 
 stf::smv::IView* stf::smv::IView::keyEventsHandler(const int key)
 {
-  return this;
+  return m_model->keyEventsHandler(key);
 }

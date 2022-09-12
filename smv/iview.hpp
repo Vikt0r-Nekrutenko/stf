@@ -1,3 +1,6 @@
+#ifndef IVIEW_HPP
+#define IVIEW_HPP
+
 #include "fieldsallocator.hpp"
 #include "renderer.hpp"
 #include "input.hpp"
@@ -24,3 +27,4 @@ namespace stf { namespace smv {
       static uint32_t m_offset;
   };
 }}
+#endif // IVIEW_HPP

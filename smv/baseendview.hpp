@@ -1,11 +1,11 @@
 #ifndef BASEENDVIEW_HPP
 #define BASEENDVIEW_HPP
 
-#include "baseview.hpp"
+#include "IView.hpp"
 
 namespace stf { namespace smv {
 
-class STF_EXPORT BaseEndView : public stf::smv::BaseView
+class STF_EXPORT BaseEndView : public stf::smv::IView
 {
 public:
     BaseEndView(stf::smv::BaseModel *model);

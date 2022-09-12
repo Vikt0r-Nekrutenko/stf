@@ -13,11 +13,11 @@ class STF_EXPORT BaseModel
 public:
   virtual ~BaseModel() = default;
 
-  virtual IVIew* update(const float dt) = 0;
+  virtual IView* update(const float dt) = 0;
 
-  virtual IVIew* keyEventsHandler(const int key) = 0;
+  virtual IView* keyEventsHandler(const int key) = 0;
 
-  virtual IVIew* mouseEventsHandler(const MouseRecord& mr) = 0;
+  virtual IView* mouseEventsHandler(const MouseRecord& mr) = 0;
 };
 
 }}

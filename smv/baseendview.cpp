@@ -1,7 +1,7 @@
 #include "baseendview.hpp"
 
 stf::smv::BaseEndView::BaseEndView(BaseModel *model)
-    : BaseView(model)
+    : IView(model)
 {}
 
 stf::smv::IView* stf::smv::BaseEndView::update(const float dt)

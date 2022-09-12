@@ -1,4 +1,5 @@
 #include "basemenuview.hpp"
+#include "basegameview.hpp"
 
 
 stf::smv::BaseMenuView::BaseMenuView(BaseModel *model)
