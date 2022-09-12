@@ -2,43 +2,22 @@
 #define IMODEL_H
 
 #include "global.hpp"
-#include "vec2f.hpp"
-#include "vec2d.hpp"
 #include "input.hpp"
 
 namespace stf { namespace smv {
 
-enum class ModelBaseState : uint8_t
-{
-    none,
-    start,
-    pause,
-    menu,
-    end,
-    exit,
-};
+class IView;
 
 class STF_EXPORT BaseModel
 {
 public:
-    virtual ~BaseModel() = default;
+  virtual ~BaseModel() = default;
 
-    virtual ModelBaseState update(const float dt) = 0;
+  virtual IVIew* update(const float dt) = 0;
 
-    virtual ModelBaseState keyEventsHandler(const int key);
+  virtual IVIew* keyEventsHandler(const int key) = 0;
 
-    virtual ModelBaseState mouseEventsHandler(const MouseRecord& mr);
-
-    ModelBaseState changeActiveState();
-
-    inline ModelBaseState isActive()
-    {
-        return state;
-    }
-
-protected:
-
-    ModelBaseState state = ModelBaseState::start;
+  virtual IVIew* mouseEventsHandler(const MouseRecord& mr) = 0;
 };
 
 }}
