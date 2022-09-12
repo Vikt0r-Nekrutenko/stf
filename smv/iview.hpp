@@ -8,8 +8,6 @@
 
 namespace stf { namespace smv {
   
-  sdb::DynamicFieldsAllocator _viewAllocator;
-  
   class BaseModel;
   
   class IView

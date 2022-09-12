@@ -7,21 +7,24 @@ stf:
 	cp *.o obj
 	rm -r *.o
 
-view.o:
-	clang++ -fpic $(INC) smv/iview.cpp  -c
-	cp *.o obj
-	rm -r *.o
-
 sdb.o:
 	clang++ -fpic $(INC) sdb/*.cpp -c
 	cp *.o obj
 	rm -r *.o
+
+iview.o:
+	clang++ -fpic $(INC) smv/iview.cpp -c
 	
-smv.o:
-	clang++ -fpic $(INC) smv/*.cpp -c
+box.o:
+	clang++ -fpic $(INC) smv/box.cpp -c
+	
+event.o:
+	clang++ -fpic $(INC) smv/event.cpp -c
+	
+smv.o: iview.o box.o event.o
 	cp *.o obj
 	rm -r *.o
 	
-all:
+all: smv.o sdb.o stf
 	clang++ -shared obj/*.o -o ~/libstf.so
 	
