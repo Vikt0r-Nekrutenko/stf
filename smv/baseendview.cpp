@@ -4,14 +4,14 @@ stf::smv::BaseEndView::BaseEndView(BaseModel *model)
     : BaseView(model)
 {}
 
-stf::smv::ModelBaseState stf::smv::BaseEndView::update(const float dt)
+stf::smv::IView* stf::smv::BaseEndView::update(const float dt)
 {
-    return stf::smv::ModelBaseState::none;
+    return this;
 }
 
-stf::smv::ModelBaseState stf::smv::BaseEndView::keyEventsHandler(const int key)
+stf::smv::IView* stf::smv::BaseEndView::keyEventsHandler(const int key)
 {
-    return stf::smv::ModelBaseState::menu;
+    return this;
 }
 
 void stf::smv::BaseEndView::show(Renderer &renderer)

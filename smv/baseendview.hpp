@@ -10,9 +10,9 @@ class STF_EXPORT BaseEndView : public stf::smv::BaseView
 public:
     BaseEndView(stf::smv::BaseModel *model);
 
-    stf::smv::ModelBaseState update(const float dt);
+    stf::smv::IView* update(const float dt);
 
-    stf::smv::ModelBaseState keyEventsHandler(const int key);
+    stf::smv::IView* keyEventsHandler(const int key);
 
     void show(stf::Renderer &renderer);
 };
