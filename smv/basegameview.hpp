@@ -1,7 +1,7 @@
 #ifndef BASEGAMEVIEW_HPP
 #define BASEGAMEVIEW_HPP
 
-#include "baseview.hpp"
+#include "iview.hpp"
 
 namespace stf { namespace smv {
 
@@ -10,9 +10,9 @@ class STF_EXPORT BaseGameView : public BaseView
 public:
     BaseGameView(BaseModel *model);
 
-    ModelBaseState update(const float dt) override;
+    IView* update(const float dt) override;
 
-    ModelBaseState keyEventsHandler(const int key) override;
+    IView* keyEventsHandler(const int key) override;
 };
 
 }}
