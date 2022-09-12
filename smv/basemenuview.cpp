@@ -2,22 +2,22 @@
 
 
 stf::smv::BaseMenuView::BaseMenuView(BaseModel *model)
-    : BaseView(model)
+    : IView(model)
 {}
 
-stf::smv::ModelBaseState stf::smv::BaseMenuView::update(const float dt)
+stf::smv::IView* stf::smv::BaseMenuView::update(const float dt)
 {
-    return stf::smv::ModelBaseState::none;
+    return this;
 }
 
-stf::smv::ModelBaseState stf::smv::BaseMenuView::keyEventsHandler(const int key)
+stf::smv::IView* stf::smv::BaseMenuView::keyEventsHandler(const int key)
 {
     if(key == 's') {
-        return stf::smv::ModelBaseState::start;
+        return new BaseGameView(model);
     } else if (key == 'x') {
-        return stf::smv::ModelBaseState::exit;
+        return nullptr;
     }
-    return stf::smv::ModelBaseState::none;
+    return this;
 }
 
 void stf::smv::BaseMenuView::show(Renderer &renderer)
