@@ -28,7 +28,7 @@ void* stf::smv::IView::operator new(size_t size)
 
 stf::smv::IView* stf::smv::IView::update(const float dt)
 {
-  return m_model->update(dt);
+  return m_model->update(this, dt);
 }
 
 stf::smv::IView* stf::smv::IView::mouseEventsHandler(const stf::MouseRecord& mr)
@@ -53,12 +53,12 @@ stf::smv::IView* stf::smv::IView::mouseEventsHandler(const stf::MouseRecord& mr)
       } catch (const std::bad_function_call& ex) { }
     }
   }
-  return m_model->mouseEventsHandler(mr);
+  return m_model->mouseEventsHandler(this, mr);
 }
 
 stf::smv::IView* stf::smv::IView::keyEventsHandler(const int key)
 {
-  return m_model->keyEventsHandler(key);
+  return m_model->keyEventsHandler(this, key);
 }
 
 void stf::smv::IView::show(stf::Renderer& renderer)

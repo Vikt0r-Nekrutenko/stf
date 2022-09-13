@@ -12,6 +12,9 @@ sdb.o:
 	cp *.o obj
 	rm -r *.o
 
+imodel.o:
+	clang++ -fpic $(INC) smv/imodel.cpp -c
+	
 iview.o:
 	clang++ -fpic $(INC) smv/iview.cpp -c
 	
@@ -21,7 +24,7 @@ box.o:
 event.o:
 	clang++ -fpic $(INC) smv/event.cpp -c
 	
-smv.o: iview.o box.o event.o
+smv.o: imodel.o iview.o box.o event.o
 	cp *.o obj
 	rm -r *.o
 	
