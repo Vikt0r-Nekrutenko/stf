@@ -8,8 +8,8 @@ namespace stf { namespace smv {
 
 class IView;
 
-typedef IView*(IView::*TMouseEventHandler)(const MouseRecord&);
-typedef IView*(IView::*TKeyEventHandler)(const InputRecord&);
+typedef IView*(IView::*TMouseEventHandler)(IView* sender, const MouseRecord&);
+typedef IView*(IView::*TKeyEventHandler)(IView* sender, const InputRecord&);
 
 class STF_EXPORT Event
 {

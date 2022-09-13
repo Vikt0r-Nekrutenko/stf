@@ -13,13 +13,13 @@ stf::smv::Event::Event(TKeyEventHandler keh)
 stf::smv::IView* stf::smv::Event::operator ()(IView *sender, const MouseRecord &mr)
 {
     if(m_mouseHandler != nullptr) {
-        return (sender->*m_mouseHandler)(mr);
+        return (sender->*m_mouseHandler)(sender, mr);
     } else throw std::bad_function_call();
 }
 
 stf::smv::IView* stf::smv::Event::operator()(IView *sender, const InputRecord &mr)
 {
     if(m_keyHandler != nullptr) {
-        return (sender->*m_keyHandler)(mr);
+        return (sender->*m_keyHandler)(sender, mr);
     } else throw std::bad_function_call();
 }

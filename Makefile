@@ -25,6 +25,6 @@ smv.o: iview.o box.o event.o
 	cp *.o obj
 	rm -r *.o
 	
-all: smv.o sdb.o stf
+all:
 	clang++ -shared obj/*.o -o ~/libstf.so
 	
