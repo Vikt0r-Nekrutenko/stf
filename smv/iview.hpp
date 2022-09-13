@@ -10,7 +10,7 @@ namespace stf { namespace smv {
   
   class BaseModel;
   
-  class IView
+  class STF_EXPORT IView
   {
     public:
       IView(BaseModel* model);
