@@ -46,7 +46,12 @@ void stf::Sprite::readRect(std::ifstream &file)
     for(int y = 0; y < m_size.y; ++y) {
         std::getline(file, line);
         for(int x = 0; x < m_size.x; ++x) {
-            m_rect[m_size.x * y + x] = line[x];
+            if(line[x] == '&') {
+                m_markers.push_back({x,y});
+                m_rect[m_size.x * y + x] = ',';
+            } else {
+                m_rect[m_size.x * y + x] = line[x];
+            }
         }
     }
 }

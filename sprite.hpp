@@ -26,7 +26,6 @@ protected:
 
     virtual void readParams(std::ifstream &file);
     virtual void readRect(std::ifstream &file);
-    void findMarkers();
 };
 
 }
