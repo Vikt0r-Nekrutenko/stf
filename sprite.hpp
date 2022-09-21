@@ -16,7 +16,7 @@ public:
     virtual void show(stf::Renderer &renderer, const stf::Vec2d &pos) const;
 
     inline const stf::Vec2d& Size() const { return m_size; }
-    inline const std::vector<stf::Vec2d> markers() const { return m_markers; }
+    inline const std::vector<stf::Vec2d>& markers() const { return m_markers; }
 
 protected:
     
