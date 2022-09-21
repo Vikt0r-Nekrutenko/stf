@@ -20,6 +20,7 @@ stf::sdb::FieldsAllocator &stf::sdb::Model::alloc(const stf::sdb::FieldRecord &f
 
 stf::sdb::Model::QueryResult *stf::sdb::Model::all()
 {
+    query.clear();
     for(int64_t i = m_header.backPos(); i >= 0; --i) {
         query.push_back(i);
     }

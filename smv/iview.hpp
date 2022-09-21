@@ -20,6 +20,7 @@ namespace stf { namespace smv {
       virtual IView* update(const float dt);
       virtual IView* mouseEventsHandler(const stf::MouseRecord& mr);
       virtual IView* keyEventsHandler(const int key);
+      virtual bool isContinue() const { return true; }
 
     protected:
       std::vector<Box *> m_controls;

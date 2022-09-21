@@ -114,8 +114,6 @@ int stf::Window::run()
 
     InputRecord inp = getInput();
 
-    if(inp.type == InputType::keyboard && inp.keyRecord == 'q') break;
-
     switch (inp.type)
     {
     case InputType::none:                                       break;
@@ -123,7 +121,7 @@ int stf::Window::run()
     case InputType::mouse:      mouseEvents(inp.mouseRecord);   break;
     }
 
-    renderer.clear('#');
+    renderer.clear();
 
     renderer.draw({0u, 0u}, "FPS: %d", int(fps));
     if(!onUpdate(float(dt))) break;

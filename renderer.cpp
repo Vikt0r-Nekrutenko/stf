@@ -78,6 +78,11 @@ void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
         drawText({pos.x+it, pos.y}, tostr(n, buff));
         it += strlen(buff);
       }
+      else if(*ptr == 'c')
+      {
+        char sym = (char)va_arg(vl, int);
+        drawPixel({pos.x+it++, pos.y}, sym);
+      }
     }
     else
     {
