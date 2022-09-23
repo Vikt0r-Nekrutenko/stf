@@ -3,6 +3,7 @@
 #include <cstdarg>
 #include <cstring>
 #include <string>
+#include <windows.h>
 
 stf::Renderer::Renderer(const Vec2d& size)
   : Size(size)
@@ -12,8 +13,12 @@ stf::Renderer::Renderer(const Vec2d& size)
 
 void stf::Renderer::display()
 {
-  printf("\033[H");
-  fwrite(m_pixs.data(), m_pixs.size(), 1, stdout);
+  #ifndef WIN_SYS
+    printf("\033[H");
+  #else
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), {0,0});
+  #endif
+  fwrite(m_pixs.data(), m_pixs.size() - 1, 1, stdout);
 }
     
 void stf::Renderer::clear(const char sym)
