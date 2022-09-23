@@ -13,7 +13,7 @@ public:
     Sprite(const char *path);
     virtual ~Sprite();
 
-    virtual void show(stf::Renderer &renderer, const stf::Vec2d &pos) const;
+    virtual void show(stf::Renderer &renderer, bool isOnCenter = false, Vec2d pos = {0,0}, const stf::Vec2d& offset = {0,0}) const;
 
     inline const stf::Vec2d& Size() const { return m_size; }
     inline const std::vector<stf::Vec2d>& markers() const { return m_markers; }

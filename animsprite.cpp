@@ -15,8 +15,11 @@ stf::AnimSprite::AnimSprite(const char *path) : Sprite()
     file.close();
 }
 
-void stf::AnimSprite::show(stf::Renderer &renderer, const stf::Vec2d &pos) const
+void stf::AnimSprite::show(stf::Renderer &renderer, bool isOnCenter, Vec2d pos, const Vec2d &offset) const
 {
+    if(isOnCenter && pos == Vec2d{0,0}) {
+        pos += renderer.Size / 2 - m_size / 2 + offset;
+    }
     for(int y = 0; y < m_size.y; ++y) {
         for(int x = 0; x < m_size.x; ++x) {
 
