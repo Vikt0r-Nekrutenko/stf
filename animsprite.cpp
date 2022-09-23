@@ -1,4 +1,5 @@
 #include "animsprite.hpp"
+#include <cstring>
 
 stf::AnimSprite::AnimSprite(const char *path) : Sprite()
 {

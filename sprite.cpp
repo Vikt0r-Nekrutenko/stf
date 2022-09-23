@@ -1,4 +1,5 @@
 #include "sprite.hpp"
+#include <cstring>
 
 stf::Sprite::Sprite(const char *path)
 {

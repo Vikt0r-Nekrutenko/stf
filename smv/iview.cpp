@@ -1,5 +1,6 @@
 #include "iview.hpp"
 #include "imodel.hpp"
+#include <functional>
 
 uint32_t stf::smv::IView::m_offset = 0xffffffff;
 stf::sdb::DynamicFieldsAllocator _viewAllocator;
