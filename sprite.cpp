@@ -101,9 +101,13 @@ void stf::SpriteFromBMP::readParams(std::ifstream &file)
 void stf::SpriteFromBMP::readRect(std::ifstream &file)
 {
     for(int y = m_size.y - 1; y >= 0; --y) {
+        std::vector<Vec2d>::iterator markerIt = m_markers.begin();
         for(int x = 0; x < m_size.x; ++x) {
-            uint32_t pixel;
+            uint32_t pixel = 0u;
             file.read((char*)&pixel, 3);
+            if(pixel == 0xff) {
+                m_markers.insert(markerIt++, {x,y});
+            }
             m_rect[m_size.x * y + x] = !pixel ? '#' : ',';
         }
         file.seekg(m_size.x % 4, std::ios_base::cur);
