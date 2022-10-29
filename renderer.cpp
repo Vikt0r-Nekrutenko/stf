@@ -3,7 +3,10 @@
 #include <cstdarg>
 #include <cstring>
 #include <string>
+
+#ifdef WIN_SYS
 #include <windows.h>
+#endif
 
 stf::Renderer::Renderer(const Vec2d& size)
   : Size(size)
