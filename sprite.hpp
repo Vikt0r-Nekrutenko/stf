@@ -28,6 +28,45 @@ protected:
     virtual void readRect(std::ifstream &file);
 };
 
+class STF_EXPORT SpriteFromBMP : public Sprite
+{
+    SpriteFromBMP(const char *path) : Sprite()
+    {
+
+    }
+
+    void readParams(std::ifstream &file) override
+    {
+        int off = 0;
+        int bitCount = 0;
+
+        file.seekg(0xa, std::ios_base::beg);
+        file.read((char*)&off, 4);
+
+        file.seekg(0x12, std::ios_base::cur);
+        file.read((char*)&m_size.x, 4);
+        file.read((char*)&m_size.y, 4);
+
+        file.seekg(0x1c, std::ios_base::beg);
+        file.read((char*)&bitCount, 2);
+        if(bitCount != 24) throw;
+
+        file.seekg(off, std::ios_base::beg);
+    }
+
+    void readRect(std::ifstream &file) override
+    {
+        for(int y = m_size.y - 1; y >= 0; --y) {
+            for(int x = 0; x < m_size.x; ++x) {
+                uint32_t pixel;
+                file.read((char*)&pixel, 3);
+                m_rect[m_size.x * y + 1] = !pixel ? '#' : ',';
+            }
+            file.seekg(m_size.x % 4, std::ios_base::cur);
+        }
+    }
+};
+
 }
 
 #endif // SPRITE_HPP
