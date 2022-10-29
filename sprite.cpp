@@ -59,3 +59,39 @@ void stf::Sprite::readRect(std::ifstream &file)
         }
     }
 }
+
+stf::SpriteFromBMP::SpriteFromBMP(const char *path) : Sprite(path) {}
+
+void stf::SpriteFromBMP::readParams(std::ifstream &file)
+{
+    int off = 0;
+    int bitCount = 0;
+
+    file.seekg(0xa, std::ios_base::beg);
+    file.read((char*)&off, 4);
+
+    file.seekg(0x12, std::ios_base::cur);
+    file.read((char*)&m_size.x, 4);
+    file.read((char*)&m_size.y, 4);
+
+    file.seekg(0x1c, std::ios_base::beg);
+    file.read((char*)&bitCount, 2);
+    if(bitCount != 24) throw;
+
+    m_rect = new char[m_size.x * m_size.y + 1];
+    memset(m_rect, '@', m_size.x * m_size.y + 1);
+
+    file.seekg(off, std::ios_base::beg);
+}
+
+void stf::SpriteFromBMP::readRect(std::ifstream &file)
+{
+    for(int y = m_size.y - 1; y >= 0; --y) {
+        for(int x = 0; x < m_size.x; ++x) {
+            uint32_t pixel;
+            file.read((char*)&pixel, 3);
+            m_rect[m_size.x * y + 1] = !pixel ? '#' : ',';
+        }
+        file.seekg(m_size.x % 4, std::ios_base::cur);
+    }
+}
