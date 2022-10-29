@@ -28,6 +28,17 @@ protected:
     virtual void readRect(std::ifstream &file);
 };
 
+class STF_EXPORT SpriteFromBMP : public Sprite
+{
+public:
+    SpriteFromBMP(const char *path);
+
+protected:
+
+    void readParams(std::ifstream &file) override;
+    void readRect(std::ifstream &file) override;
+};
+
 }
 
 #endif // SPRITE_HPP
