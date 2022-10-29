@@ -60,7 +60,19 @@ void stf::Sprite::readRect(std::ifstream &file)
     }
 }
 
-stf::SpriteFromBMP::SpriteFromBMP(const char *path) : Sprite(path) {}
+stf::SpriteFromBMP::SpriteFromBMP(const char *path) : Sprite()
+{
+    std::ifstream file(path, std::ios_base::binary);
+
+    if(file.is_open()) {
+        readParams(file);
+
+        if(m_size != stf::Vec2d(0,0)) {
+            readRect(file);
+        }
+    }
+    file.close();
+}
 
 void stf::SpriteFromBMP::readParams(std::ifstream &file)
 {
@@ -70,7 +82,7 @@ void stf::SpriteFromBMP::readParams(std::ifstream &file)
     file.seekg(0xa, std::ios_base::beg);
     file.read((char*)&off, 4);
 
-    file.seekg(0x12, std::ios_base::cur);
+    file.seekg(0x12, std::ios_base::beg);
     file.read((char*)&m_size.x, 4);
     file.read((char*)&m_size.y, 4);
 
@@ -82,6 +94,8 @@ void stf::SpriteFromBMP::readParams(std::ifstream &file)
     memset(m_rect, '@', m_size.x * m_size.y + 1);
 
     file.seekg(off, std::ios_base::beg);
+
+    std::printf("%d %d %d\n", off, m_size.x, m_size.y);
 }
 
 void stf::SpriteFromBMP::readRect(std::ifstream &file)
@@ -90,7 +104,7 @@ void stf::SpriteFromBMP::readRect(std::ifstream &file)
         for(int x = 0; x < m_size.x; ++x) {
             uint32_t pixel;
             file.read((char*)&pixel, 3);
-            m_rect[m_size.x * y + 1] = !pixel ? '#' : ',';
+            m_rect[m_size.x * y + x] = !pixel ? '#' : ',';
         }
         file.seekg(m_size.x % 4, std::ios_base::cur);
     }
