@@ -30,10 +30,7 @@ protected:
 
 class STF_EXPORT SpriteFromBMP : public Sprite
 {
-    SpriteFromBMP(const char *path) : Sprite()
-    {
-
-    }
+    SpriteFromBMP(const char *path) : Sprite(path) {}
 
     void readParams(std::ifstream &file) override
     {
@@ -50,6 +47,9 @@ class STF_EXPORT SpriteFromBMP : public Sprite
         file.seekg(0x1c, std::ios_base::beg);
         file.read((char*)&bitCount, 2);
         if(bitCount != 24) throw;
+
+        m_rect = new char[m_size.x * m_size.y + 1];
+        memset(m_rect, '@', m_size.x * m_size.y + 1);
 
         file.seekg(off, std::ios_base::beg);
     }
