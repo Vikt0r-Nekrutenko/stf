@@ -10,7 +10,16 @@ stf::Renderer::Renderer(const Vec2d &size)
 #ifdef WIN_SYS
     m_pixs = std::vector<CHAR_INFO>(size.x * size.y);
 #else
-    m_pixs = std::vector<uint8_t>(size.x * size.y);
+    std::string cellRec = "\033[30;40m#";
+    m_pixs = std::vector<uint8_t>(size.x * size.y * cellRec.length());
+    
+    std::string::iterator it = cellRec.begin();
+    for(auto &i : m_pixs) {
+      if(*it == '\0') {
+        it = cellRec.begin();
+      } 
+      i = *it++; 
+    }
 #endif
 }
 
@@ -21,7 +30,7 @@ void stf::Renderer::display()
     WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), m_pixs.data(), {(SHORT)Size.x,(SHORT)Size.y}, {0,0}, &rect);
 #else
     printf("\033[H");
-    fwrite(m_pixs.data(), m_pixs.size()-1, 1, stdout);
+    fwrite(m_pixs.data(), m_pixs.size(), 1, stdout);
 #endif
 }
 
@@ -33,7 +42,12 @@ void stf::Renderer::clear(const char sym)
         p.Char.AsciiChar = sym;
     }
 #else
-    memset(m_pixs.data(), sym, m_pixs.size());
+    uint32_t pcol = 3, psym = 8;
+    for(uint32_t i = 0; i < Size.x*Size.y; ++i) {
+      m_pixs.at(pcol + (i*9)) = '0';
+      m_pixs.at(psym + (i*9)) = sym;
+    }
+    //memset(m_pixs.data(), sym, m_pixs.size());
 #endif
 }
 
@@ -45,7 +59,8 @@ void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const uint8_t co
     m_pixs.at(Size.x * pos.y + pos.x).Attributes = col;
 #else
     if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
-    m_pixs.at(Size.x * pos.y + pos.x) = sym;
+    m_pixs.at((Size.x * pos.y + pos.x)*9 + 3) = char('0'+col);
+    m_pixs.at((Size.x * pos.y + pos.x)*9 + 8) = sym;
 #endif
 }
 

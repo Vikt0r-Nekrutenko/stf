@@ -16,6 +16,7 @@ public:
     const Vec2d Size;
 
     IRenderer(const Vec2d& size);
+    virtual~IRenderer() = default;
 
     virtual void display() = 0;
     virtual void clear(const char sym = ' ') = 0;
