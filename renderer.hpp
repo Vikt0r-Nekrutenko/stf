@@ -9,6 +9,19 @@
 #endif
 
 namespace stf {
+
+enum class ColorTable : uint8_t
+{
+  Black   = 0,
+  Red	    = 1,
+  Green	  = 2,
+  Yellow  = 3,
+  Blue    = 4,
+  Magenta	= 5,
+  Cyan    = 6,
+  White   = 7,
+  Default	= 9
+};
     
 class STF_EXPORT IRenderer
 {
@@ -20,7 +33,7 @@ public:
 
     virtual void display() = 0;
     virtual void clear(const char sym = ' ') = 0;
-    virtual void drawPixel(const Vec2d& pos, const char sym, const uint8_t col = 7) = 0;
+    virtual void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::White) = 0;
 
     void drawText(const Vec2d& pos, const char *txt);
     void drawNumber(const Vec2d& pos, const int n);
@@ -39,7 +52,7 @@ class STF_EXPORT Renderer : public IRenderer
 
   void display() final;
   void clear(const char sym = ' ') final;
-  void drawPixel(const Vec2d& pos, const char sym, const uint8_t col = 7) final;
+  void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::White) final;
 
   private:
 

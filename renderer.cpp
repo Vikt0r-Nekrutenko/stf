@@ -51,7 +51,7 @@ void stf::Renderer::clear(const char sym)
 #endif
 }
 
-void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const uint8_t col)
+void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const ColorTable& col)
 {
 #ifdef WIN_SYS
     if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
@@ -59,7 +59,7 @@ void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const uint8_t co
     m_pixs.at(Size.x * pos.y + pos.x).Attributes = col;
 #else
     if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
-    m_pixs.at((Size.x * pos.y + pos.x)*9 + 3) = char('0'+col);
+    m_pixs.at((Size.x * pos.y + pos.x)*9 + 3) = char('0'+(uint8_t)col);
     m_pixs.at((Size.x * pos.y + pos.x)*9 + 8) = sym;
 #endif
 }
