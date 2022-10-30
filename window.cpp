@@ -2,6 +2,7 @@
 #include <chrono>
 #include <thread>
 #include <ctime>
+#include <cstring>
 
 #ifndef WIN_SYS
 #include <termios.h>
