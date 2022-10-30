@@ -19,7 +19,7 @@ public:
 
     virtual void display() = 0;
     virtual void clear(const char sym = ' ') = 0;
-    virtual void drawPixel(const Vec2d& pos, const char sym) = 0;
+    virtual void drawPixel(const Vec2d& pos, const char sym, const uint8_t col = 7) = 0;
 
     void drawText(const Vec2d& pos, const char *txt);
     void drawNumber(const Vec2d& pos, const int n);
@@ -29,7 +29,7 @@ public:
     void drawFrame(const Vec2d& pos, const Vec2d& size);
 
 };
-#ifndef COLORED_RENDERER
+#ifdef COLORED_RENDERER
 class STF_EXPORT Renderer : public IRenderer
 {
   public:
@@ -38,7 +38,7 @@ class STF_EXPORT Renderer : public IRenderer
   
   void display() final;
   void clear(const char sym = ' ') final;
-  void drawPixel(const Vec2d& pos, const char sym) final;
+  void drawPixel(const Vec2d& pos, const char sym, const uint8_t col = 7) final;
   
   private:
   
@@ -53,7 +53,7 @@ class STF_EXPORT Renderer : public IRenderer
 
   void display() final;
   void clear(const char sym = ' ') final;
-  void drawPixel(const Vec2d& pos, const char sym) final;
+  void drawPixel(const Vec2d& pos, const char sym, const uint8_t col = 7) final;
 
   private:
 

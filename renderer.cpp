@@ -4,7 +4,7 @@
 #include <cstring>
 #include <string>
 
-#ifndef COLORED_RENDERER
+#ifdef COLORED_RENDERER
 stf::Renderer::Renderer(const Vec2d& size)
   : IRenderer(size)
 {
@@ -26,7 +26,7 @@ void stf::Renderer::clear(const char sym)
   memset(m_pixs.data(), sym, m_pixs.size());
 }
 
-void stf::Renderer::drawPixel(const Vec2d& pos, const char sym)
+void stf::Renderer::drawPixel(const Vec2d& pos, const char sym, const uint8_t)
 {
   if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
   m_pixs.at(Size.x * pos.y + pos.x) = sym;
@@ -51,16 +51,19 @@ void stf::Renderer::display()
 void stf::Renderer::clear(const char sym)
 {
 #ifdef WIN_SYS
-  memset(m_pixs.data(), sym, m_pixs.size());
+    for(auto& p : m_pixs) {
+        p.Attributes = 7;
+        p.Char.AsciiChar = sym;
+    }
 #endif
 }
 
-void stf::Renderer::drawPixel(const Vec2d &pos, const char sym)
+void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const uint8_t col)
 {
 #ifdef WIN_SYS
     if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
     m_pixs.at(Size.x * pos.y + pos.x).Char.AsciiChar = sym;
-    m_pixs.at(Size.x * pos.y + pos.x).Attributes = 7;
+    m_pixs.at(Size.x * pos.y + pos.x).Attributes = col;
 #endif
 }
 #endif
