@@ -29,22 +29,7 @@ public:
     void drawFrame(const Vec2d& pos, const Vec2d& size);
 
 };
-#ifdef COLORED_RENDERER
-class STF_EXPORT Renderer : public IRenderer
-{
-  public:
-  
-  Renderer(const Vec2d& size);
-  
-  void display() final;
-  void clear(const char sym = ' ') final;
-  void drawPixel(const Vec2d& pos, const char sym, const uint8_t col = 7) final;
-  
-  private:
-  
-  std::vector<uint8_t> m_pixs;
-};
-#else
+
 class STF_EXPORT Renderer : public IRenderer
 {
   public:
@@ -63,5 +48,4 @@ class STF_EXPORT Renderer : public IRenderer
   std::vector<CHAR_INFO> m_pixs;
 #endif
 };
-#endif
 }

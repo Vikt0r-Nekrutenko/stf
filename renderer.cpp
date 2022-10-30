@@ -4,34 +4,6 @@
 #include <cstring>
 #include <string>
 
-#ifdef COLORED_RENDERER
-stf::Renderer::Renderer(const Vec2d& size)
-  : IRenderer(size)
-{
-  m_pixs = std::vector<uint8_t>(size.x * size.y);
-}
-
-void stf::Renderer::display()
-{
-  #ifndef WIN_SYS
-    printf("\033[H");
-  #else
-    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), {0,0});
-  #endif
-  fwrite(m_pixs.data(), m_pixs.size() - 1, 1, stdout);
-}
-    
-void stf::Renderer::clear(const char sym)
-{
-  memset(m_pixs.data(), sym, m_pixs.size());
-}
-
-void stf::Renderer::drawPixel(const Vec2d& pos, const char sym, const uint8_t)
-{
-  if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
-  m_pixs.at(Size.x * pos.y + pos.x) = sym;
-}
-#else
 stf::Renderer::Renderer(const Vec2d &size)
     : IRenderer(size)
 {
@@ -66,7 +38,6 @@ void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const uint8_t co
     m_pixs.at(Size.x * pos.y + pos.x).Attributes = col;
 #endif
 }
-#endif
 
 stf::IRenderer::IRenderer(const Vec2d &size)
     : Size(size) { }
