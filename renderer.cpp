@@ -4,6 +4,7 @@
 #include <cstring>
 #include <string>
 
+#ifndef COLORED_RENDERER
 stf::Renderer::Renderer(const Vec2d& size)
   : IRenderer(size)
 {
@@ -30,6 +31,39 @@ void stf::Renderer::drawPixel(const Vec2d& pos, const char sym)
   if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
   m_pixs.at(Size.x * pos.y + pos.x) = sym;
 }
+#else
+stf::Renderer::Renderer(const Vec2d &size)
+    : IRenderer(size)
+{
+#ifdef WIN_SYS
+    m_pixs = std::vector<CHAR_INFO>(size.x * size.y);
+#endif
+}
+
+void stf::Renderer::display()
+{
+#ifdef WIN_SYS
+    SMALL_RECT rect = {0,0, (SHORT)Size.x, (SHORT)Size.y};
+    WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), m_pixs.data(), {(SHORT)Size.x,(SHORT)Size.y}, {0,0}, &rect);
+#endif
+}
+
+void stf::Renderer::clear(const char sym)
+{
+#ifdef WIN_SYS
+  memset(m_pixs.data(), sym, m_pixs.size());
+#endif
+}
+
+void stf::Renderer::drawPixel(const Vec2d &pos, const char sym)
+{
+#ifdef WIN_SYS
+    if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
+    m_pixs.at(Size.x * pos.y + pos.x).Char.AsciiChar = sym;
+    m_pixs.at(Size.x * pos.y + pos.x).Attributes = 7;
+#endif
+}
+#endif
 
 stf::IRenderer::IRenderer(const Vec2d &size)
     : Size(size) { }
@@ -147,36 +181,4 @@ void stf::IRenderer::drawFrame(const Vec2d &pos, const Vec2d &size)
     drawPixel({pos.x + size.x - 1, pos.y}, '+');
     drawPixel({pos.x, pos.y + size.y - 1}, '+');
     drawPixel({pos.x + size.x - 1, pos.y + size.y - 1}, '+');
-}
-
-stf::RendererColored16Bit::RendererColored16Bit(const Vec2d &size)
-    : IRenderer(size)
-{
-#ifdef WIN_SYS
-    m_pixs = std::vector<CHAR_INFO>(size.x * size.y);
-#endif
-}
-
-void stf::RendererColored16Bit::display()
-{
-#ifdef WIN_SYS
-    SMALL_RECT rect = {0,0, (SHORT)Size.x, (SHORT)Size.y};
-    WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), m_pixs.data(), {(SHORT)Size.x,(SHORT)Size.y}, {0,0}, &rect);
-#endif
-}
-
-void stf::RendererColored16Bit::clear(const char sym)
-{
-#ifdef WIN_SYS
-  memset(m_pixs.data(), sym, m_pixs.size());
-#endif
-}
-
-void stf::RendererColored16Bit::drawPixel(const Vec2d &pos, const char sym)
-{
-#ifdef WIN_SYS
-    if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
-    m_pixs.at(Size.x * pos.y + pos.x).Char.AsciiChar = sym;
-    m_pixs.at(Size.x * pos.y + pos.x).Attributes = 7;
-#endif
 }
