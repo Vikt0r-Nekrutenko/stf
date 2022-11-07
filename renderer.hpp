@@ -1,6 +1,8 @@
 #pragma once
 #include <cstdint>
 #include <vector>
+#include <string>
+#include <list>
 #include "vec2f.hpp"
 #include "vec2d.hpp"
 
@@ -35,6 +37,8 @@ enum class ColorTable : uint8_t
 #endif
 };
     
+const char endl = '\n';
+    
 class STF_EXPORT IRenderer
 {
 public:
@@ -53,12 +57,64 @@ public:
     void draw(const Vec2d& pos, const char *format, ...);
     void drawLine(Vec2d p1, Vec2d p2, uint8_t sym);
     void drawFrame(const Vec2d& pos, const Vec2d& size);
-
 };
 
 class STF_EXPORT Renderer : public IRenderer
 {
   public:
+  
+
+  class Log
+  {
+    public:
+    
+    const int Height = 3;
+    
+    Log()
+    {
+      mStream.push_back({mIndx++, {std::string("log init")}});
+    }
+    
+    void pop()
+    {
+      if(mStream.size() > Height) {
+        mStream.pop_front();
+      }
+      mStream.push_back({mIndx++, {}});
+    }
+    
+    Log& operator <<(const char s)
+    {
+      if(s == stf::endl)
+        pop();
+      else
+      {
+        mStream.back().second.push_back("");
+        mStream.back().second.back().append(1, s);
+      }
+      return *this;
+    }
+    
+    Log& operator <<(const std::string& s)
+    {
+      mStream.back().second.push_back(s);
+      return *this;
+    }
+    
+    std::list<std::pair<uint32_t, std::vector<std::string>>>::iterator begin()
+    {
+      return mStream.begin();
+    }
+    
+    std::list<std::pair<uint32_t, std::vector<std::string>>>::iterator end()
+    {
+      return mStream.end();
+    }
+    
+    std::list<std::pair<uint32_t, std::vector<std::string>>> mStream;
+    uint32_t mIndx = 0;
+  };
+  static Log log;
 
   Renderer(const Vec2d& size);
 

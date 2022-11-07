@@ -125,6 +125,16 @@ int stf::Window::run()
     renderer.clear();
 
     renderer.draw({0u, 0u}, "FPS: %d", int(fps));
+    int y = 0;
+    for(auto &l : stf::Renderer::log) {
+      int hoff = 0;
+      renderer.draw({renderer.Size.x - 15, y}, "%d|", l.first);
+      for(auto &s : l.second) {
+        renderer.drawText({renderer.Size.x - 10 + hoff, y}, s.c_str());
+        hoff += s.length();
+      }
+      ++y;
+    }
     if(!onUpdate(float(dt))) break;
 
     renderer.display();
