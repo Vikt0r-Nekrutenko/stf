@@ -4,7 +4,7 @@
 #include <cstring>
 #include <string>
 
-stf::Renderer::Log stf::Renderer::log = Renderer::Log();
+stf::Logger stf::Renderer::log = stf::Logger();
 
 stf::Renderer::Renderer(const Vec2d &size)
     : IRenderer(size)

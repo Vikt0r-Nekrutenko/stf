@@ -22,6 +22,9 @@ class STF_EXPORT Window
     virtual void mouseEvents(const MouseRecord &mr) = 0;
     
     void camUpdate(const Vec2f& obj_pos, const Vec2d& lim);
+
+    void enableLog();
+    void disableLog();
     
     int run();
     
@@ -29,6 +32,7 @@ class STF_EXPORT Window
     
     stf::Renderer renderer;
     stf::Vec2f camera { 0.f, 0.f };
+    bool logIsEnable = false;
     
     private:
     

@@ -47,6 +47,16 @@ void stf::Window::camUpdate(const Vec2f& obj_pos, const Vec2d& lim)
   }
 }
 
+void stf::Window::enableLog()
+{
+    logIsEnable = true;
+}
+
+void stf::Window::disableLog()
+{
+    logIsEnable = false;
+}
+
 stf::Vec2d stf::Window::getWindowMaxSize() const
 {
     #ifndef WIN_SYS
@@ -125,15 +135,17 @@ int stf::Window::run()
     renderer.clear();
 
     renderer.draw({0u, 0u}, "FPS: %d", int(fps));
-    int y = 0;
-    for(auto &l : stf::Renderer::log) {
-      int hoff = 0;
-      renderer.draw({renderer.Size.x - 15, y}, "%d|", l.first);
-      for(auto &s : l.second) {
-        renderer.drawText({renderer.Size.x - 10 + hoff, y}, s.c_str());
-        hoff += s.length();
-      }
-      ++y;
+
+    if(logIsEnable) {
+        int y = 0;
+        for(auto &vec : stf::Renderer::log.stream()) {
+            int hOff = 0;
+            for(auto &str : vec) {
+                renderer.drawText({Renderer::log.x() + hOff, Renderer::log.y() + y}, str.c_str());
+                hOff += str.length();
+            }
+            ++y;
+        }
     }
     if(!onUpdate(float(dt))) break;
 
