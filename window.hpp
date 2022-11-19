@@ -1,5 +1,4 @@
 #pragma once
-#include <ctime>
 #include <unistd.h>
 
 #include "utils.hpp"
@@ -35,7 +34,7 @@ class STF_EXPORT Window
     bool logIsEnable = false;
     
     private:
-    
+
     Vec2d getWindowMaxSize() const;
     InputRecord getInput() const;
     #ifndef WIN_SYS

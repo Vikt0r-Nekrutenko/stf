@@ -83,7 +83,7 @@ stf::Vec2d stf::Window::getWindowMaxSize() const
 
 int stf::Window::run()
 {
-  double dt = 0.0, elpsdTime = 0.0, fps = 30.0;
+  double elpsdTime = 0.0, dt=0.f, fps = 30.0;
   size_t cntdFrms = 0ull;
 
   auto setCursorVisibility = [](bool visibility){
@@ -106,16 +106,32 @@ int stf::Window::run()
 
   setCursorVisibility(false);
 
+  time_t a = clock();
+  time_t b = clock();
+
   while(true)
   {
+    a = clock();
+    time_t work_time = a - b;
+    time_t t1 = clock();
+
+    if(work_time < 200.0)
+    {
+        time_t delta_ms = 200.0 - work_time;
+        std::this_thread::sleep_for(std::chrono::milliseconds(delta_ms));
+    }
+
+    b = clock();
+    time_t sleep_time = b - a;
+
+    stf::Renderer::log<<stf::endl<< (int)(work_time + sleep_time);
+
     if (elpsdTime / (double) CLOCKS_PER_SEC * 1000.0 > 1000.0)
     {
       fps = (double)cntdFrms * 0.5 + fps * 0.5;
       elpsdTime -= CLOCKS_PER_SEC;
 	  cntdFrms = 0;
     }
-
-    auto t1 = clock();
 
     #ifndef WIN_SYS
 
@@ -147,12 +163,11 @@ int stf::Window::run()
             ++y;
         }
     }
-    if(!onUpdate(float(dt))) break;
+    if(!onUpdate(dt)) break;
 
     renderer.display();
     
-    auto t2 = clock();
-    dt = t2-t1;
+    dt = clock()-t1;;
     elpsdTime += dt;
     cntdFrms++;
   }

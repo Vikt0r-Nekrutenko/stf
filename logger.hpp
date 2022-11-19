@@ -23,6 +23,9 @@ public:
     uint32_t y() const;
     void setY(uint32_t newY);
 
+    uint32_t height() const;
+    void setHeight(uint32_t newHeight);
+
     Logger& operator << (const std::string& s);
     Logger& operator << (const int& s);
     Logger& operator << (const char& s);
@@ -30,6 +33,7 @@ public:
     Logger& operator << (const stf::Vec2d& s);
 
 private:
+
     void pop();
 
     std::list<std::vector<std::string>> mStream;

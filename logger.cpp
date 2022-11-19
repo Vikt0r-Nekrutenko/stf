@@ -45,6 +45,16 @@ void Logger::pop()
     mStream.push_back({std::to_string(mIndx++).append(1,'|')});
 }
 
+uint32_t Logger::height() const
+{
+    return mHeight;
+}
+
+void Logger::setHeight(uint32_t newHeight)
+{
+    mHeight = newHeight;
+}
+
 Logger &Logger::operator <<(const int &s)
 {
     mStream.back().push_back(std::to_string(s));
