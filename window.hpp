@@ -25,7 +25,7 @@ class STF_EXPORT Window
     void enableLog();
     void disableLog();
     
-    int run();
+    int run(const int FPS = 30);
     
     protected:
     

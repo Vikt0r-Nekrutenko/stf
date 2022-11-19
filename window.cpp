@@ -81,11 +81,8 @@ stf::Vec2d stf::Window::getWindowMaxSize() const
     #endif
 }
 
-int stf::Window::run()
+int stf::Window::run(const int FPS)
 {
-  double elpsdTime = 0.0, dt=0.f, fps = 30.0;
-  size_t cntdFrms = 0ull;
-
   auto setCursorVisibility = [](bool visibility){
   
   #ifndef WIN_SYS
@@ -109,13 +106,21 @@ int stf::Window::run()
   time_t tB = clock();
   time_t tE = clock();
 
+  time_t elpsdTime = 0, dt = 0;
+  float fps = FPS;
+  size_t cntdFrms = 0ull;
+
   while(true)
   {
+    cntdFrms++;
     tB = clock();
     dt = tB - tE;
-
     elpsdTime += dt;
-    cntdFrms++;
+
+    if(dt < 1000 / FPS)
+        this_thread::sleep_for(milliseconds(1000 / FPS - dt));
+
+    tE = clock();
 
     if (elpsdTime / (double) CLOCKS_PER_SEC * 1000.0 > 1000.0)
     {
@@ -124,7 +129,6 @@ int stf::Window::run()
 	  cntdFrms = 0;
     }
 
-    tE = clock();
 
     #ifndef WIN_SYS
 
@@ -143,7 +147,7 @@ int stf::Window::run()
 
     renderer.clear();
 
-    renderer.draw({0u, 0u}, "FPS: %d", int(fps));
+    renderer.draw({0u, 0u}, "FPS: %f", fps);
 
     if(logIsEnable) {
         int y = 0;
