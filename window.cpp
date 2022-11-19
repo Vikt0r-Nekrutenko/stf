@@ -112,23 +112,24 @@ int stf::Window::run(const int FPS)
 
   while(true)
   {
-    cntdFrms++;
     tB = clock();
     dt = tB - tE;
+    tE = clock();
+    cntdFrms++;
     elpsdTime += dt;
 
-    if(dt < 1000 / FPS)
-        this_thread::sleep_for(milliseconds(1000 / FPS - dt));
-
-    tE = clock();
+    if(dt < 1000 / FPS) {
+        this_thread::sleep_for(milliseconds(1000 / FPS - (clock() - tB)));
+    }
 
     if (elpsdTime / (double) CLOCKS_PER_SEC * 1000.0 > 1000.0)
     {
-      fps = (double)cntdFrms * 0.5 + fps * 0.5;
+      fps = cntdFrms;
       elpsdTime -= CLOCKS_PER_SEC;
 	  cntdFrms = 0;
+      stf::Renderer::log<<stf::endl<< stf::Time(nullptr).timeAsString();
     }
-
+//    stf::Renderer::log<<stf::endl<< fps;
 
     #ifndef WIN_SYS
 
