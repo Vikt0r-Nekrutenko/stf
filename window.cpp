@@ -106,25 +106,16 @@ int stf::Window::run()
 
   setCursorVisibility(false);
 
-  time_t a = clock();
-  time_t b = clock();
+  time_t tB = clock();
+  time_t tE = clock();
 
   while(true)
   {
-    a = clock();
-    time_t work_time = a - b;
-    time_t t1 = clock();
+    tB = clock();
+    dt = tB - tE;
 
-    if(work_time < 200.0)
-    {
-        time_t delta_ms = 200.0 - work_time;
-        std::this_thread::sleep_for(std::chrono::milliseconds(delta_ms));
-    }
-
-    b = clock();
-    time_t sleep_time = b - a;
-
-    stf::Renderer::log<<stf::endl<< (int)(work_time + sleep_time);
+    elpsdTime += dt;
+    cntdFrms++;
 
     if (elpsdTime / (double) CLOCKS_PER_SEC * 1000.0 > 1000.0)
     {
@@ -132,6 +123,8 @@ int stf::Window::run()
       elpsdTime -= CLOCKS_PER_SEC;
 	  cntdFrms = 0;
     }
+
+    tE = clock();
 
     #ifndef WIN_SYS
 
@@ -167,9 +160,6 @@ int stf::Window::run()
 
     renderer.display();
     
-    dt = clock()-t1;;
-    elpsdTime += dt;
-    cntdFrms++;
   }
 
   setCursorVisibility(true);
