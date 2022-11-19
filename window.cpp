@@ -124,12 +124,10 @@ int stf::Window::run(const int FPS)
 
     if (elpsdTime / (double) CLOCKS_PER_SEC * 1000.0 > 1000.0)
     {
-      fps = cntdFrms;
+      fps = (double)cntdFrms * 0.5 + fps * 0.5;
       elpsdTime -= CLOCKS_PER_SEC;
 	  cntdFrms = 0;
-      stf::Renderer::log<<stf::endl<< stf::Time(nullptr).timeAsString();
     }
-//    stf::Renderer::log<<stf::endl<< fps;
 
     #ifndef WIN_SYS
 
