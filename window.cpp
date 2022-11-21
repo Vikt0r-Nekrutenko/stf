@@ -149,11 +149,11 @@ int stf::Window::run(const int FPS)
     renderer.draw({0u, 0u}, "FPS: %f", fps);
 
     if(logIsEnable) {
-        int y = 0;
+        uint32_t y = 0;
         for(auto &vec : stf::Renderer::log.stream()) {
-            int hOff = 0;
+            uint32_t hOff = 0;
             for(auto &str : vec) {
-                renderer.drawText({Renderer::log.x() + hOff, Renderer::log.y() + y}, str.c_str());
+                renderer.drawText({(int)(Renderer::log.x() + hOff), (int)(Renderer::log.y() + y)}, str.c_str());
                 hOff += str.length();
             }
             ++y;
