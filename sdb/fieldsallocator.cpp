@@ -1,5 +1,5 @@
 #include "fieldsallocator.hpp"
-#include <iostream>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <exception>
@@ -65,15 +65,10 @@ void *stf::sdb::DynamicFieldsAllocator::allocate(uint32_t size)
 
 void stf::sdb::DynamicFieldsAllocator::info() const
 {
-//    std::printf("Allocator [%x] size [%u]byte\n"
-//                "Offset [%x]: [%u]byte\n"
-//                "Capacity [%x] : [%u]byte\n"
-//                "Memory [%x]\n", this, sizeof(*this), &m_offset, m_offset, &m_capacity, m_capacity, m_mem);
-
-    std::cout << "Allocator: [" << std::hex << this << "] size [" << std::dec << sizeof(*this) << "] bytes" << std::endl
-              << "Offset: [" << std::hex << &m_offset << "]: " << std::dec << m_offset << "] bytes" << std::endl
-              << "Capacity: [" << std::hex << &m_capacity << "]: " << std::dec << m_capacity << "] bytes" << std::endl
-              << "Memory [" << std::hex << m_mem << "]" << std::hex << std::endl;
+    std::printf("Allocator [%x] size [%u]byte\n"
+                "Offset [%x]: [%u]byte\n"
+                "Capacity [%x] : [%u]byte\n"
+                "Memory [%x]\n", this, sizeof(*this), &m_offset, m_offset, &m_capacity, m_capacity, m_mem);
 
     for(uint32_t i = 0u; i < m_capacity; ++i) {
         if(i % 4 == 0) printf("\t");
