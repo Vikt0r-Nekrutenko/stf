@@ -1,7 +1,5 @@
 # This file is used to ignore files which are generated
 # ----------------------------------------------------------------------------
-
-Makefile
 *~
 *.autosave
 *.a
@@ -24,6 +22,7 @@ tags
 .DS_Store
 .directory
 *.debug
+Makefile*
 *.prl
 *.app
 moc_*.cpp
