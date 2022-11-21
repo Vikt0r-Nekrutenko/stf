@@ -9,7 +9,7 @@ stf::smv::Box::Box(const Vec2d size, const Vec2d pos, const std::string& cap, TM
 void stf::smv::Box::show(Renderer &renderer)
 {
     renderer.drawFrame(Pos, Size);
-    std::string capView(caption.begin(), caption.size() > Size.x - 2 ?
+    std::string capView(caption.begin(), caption.size() > (size_t)(Size.x - 2) ?
                                         caption.begin() + Size.x - 2 :
                                         caption.end());
     renderer.drawText(Pos + 1, capView.c_str());

@@ -6,7 +6,7 @@ std::default_random_engine stf::Random::eng(rd());
 
 stf::Random::Random(const int seed)
 {
-//    eng.seed(seed);
+    eng.seed(seed);
 }
 
 float stf::Random::getNum(const float min, const float max)
