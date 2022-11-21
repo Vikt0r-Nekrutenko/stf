@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+namespace stf { namespace sdb {
 struct ICell
 {
     virtual ~ICell() = default;
@@ -36,5 +37,6 @@ protected:
     std::vector<ICell*> mArray;
     stf::Vec2d Size;
 };
+}}
 
 #endif // CHUNK_HPP
