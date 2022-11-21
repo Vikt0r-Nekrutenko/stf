@@ -47,8 +47,7 @@ public:
 
     size_t memUsage() const
     {
-
-        return mCache.size() * IChunkT().sizeOfSelf() + sizeof(stf::Vec2d);
+        return mCache.size() * (IChunkT().sizeOfSelf() + sizeof(stf::Vec2d) + sizeof(uint8_t));
     }
 
 

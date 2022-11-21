@@ -36,7 +36,7 @@ size_t stf::sdb::IChunk::sizeOfSelf() const
     size_t size = 0;
     for(auto &c : mArray)
         size += c->sizeOfSelf();
-    return mArray.size() * size + sizeof(uint8_t);
+    return size;
 }
 
 stf::sdb::IChunk &stf::sdb::IChunk::save(FILE *file)
