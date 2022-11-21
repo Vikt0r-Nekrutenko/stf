@@ -5,7 +5,9 @@
 #include <list>
 #include <cstring>
 
-template<class IChunkT> class ChunkedMapT
+namespace stf { namespace sdb {
+
+template<class IChunkT> class STF_EXPORT ChunkedMapT
 {
     std::list<ChunkRecordT<IChunkT>> mCache;
     std::string mChunksFileName;
@@ -50,7 +52,7 @@ public:
     }
 
 
-    IChunkT *put(const stf::Vec2d &pos, ICell *cell)
+    IChunkT *put(const stf::Vec2d &pos, stf::sdb::ICell *cell)
     {
         stf::Vec2d chunkBeginPos = pos / stf::Vec2d(IChunkT().size().x, IChunkT().size().y);
         size_t offset = Size.x * chunkBeginPos.y + chunkBeginPos.x;
@@ -71,7 +73,7 @@ public:
         return preload(chunkBeginPos)->mChunk;
     }
 
-    ICell *at(const stf::Vec2d &pos)
+    stf::sdb::ICell *at(const stf::Vec2d &pos)
     {
         IChunkT *chunk = (*this)[pos];
         if(chunk != nullptr)
@@ -94,4 +96,5 @@ private:
         return &mCache.back().load(mChunksFileName, offset);
     }
 };
+}}
 #endif // CHUNKEDMAP_HPP

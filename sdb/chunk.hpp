@@ -8,7 +8,7 @@
 #include <vector>
 
 namespace stf { namespace sdb {
-struct ICell
+struct STF_EXPORT ICell
 {
     virtual ~ICell() = default;
     virtual size_t sizeOfSelf() const = 0;
@@ -16,7 +16,7 @@ struct ICell
     virtual void load(FILE *file) = 0;
 };
 
-class IChunk {
+class STF_EXPORT IChunk {
 public:
     IChunk(const stf::Vec2d &size);
 

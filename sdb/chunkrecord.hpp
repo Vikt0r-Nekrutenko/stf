@@ -3,7 +3,9 @@
 
 #include "chunk.hpp"
 
-template<class ChunkT> struct ChunkRecordT
+namespace stf { namespace sdb {
+
+template<class ChunkT> struct STF_EXPORT ChunkRecordT
 {
     stf::Vec2d mPos {0,0};
     ChunkT *mChunk {nullptr};
@@ -44,5 +46,5 @@ template<class ChunkT> struct ChunkRecordT
         return *this;
     }
 };
-
+}}
 #endif // CHUNKRECORD_HPP
