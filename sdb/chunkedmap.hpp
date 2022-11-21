@@ -13,6 +13,7 @@ template<class IChunkT> class STF_EXPORT ChunkedMapT
     std::string mChunksFileName;
     const stf::Vec2d Size;
     const size_t CacheSize = 9;
+    size_t mIOCount = 0;
 
 public:
 
@@ -35,8 +36,10 @@ public:
                     std::fwrite(chunkmem, sizeof(chunkmem), 1, file);
                 }
             }
+            ++mIOCount;
             std::fclose(file);
         }
+        ++mIOCount;
         std::fclose(fileIsExist);
     }
 
@@ -59,6 +62,7 @@ public:
             if(i.mPos == chunkBeginPos) {
                 i.mChunk->put(pos, cell);
                 i.save(mChunksFileName, offset);
+                ++mIOCount;
                 return i.mChunk;
         }}
         return nullptr;
@@ -80,6 +84,11 @@ public:
         return nullptr;
     }
 
+    size_t IOCount() const
+    {
+        return mIOCount;
+    }
+
 private:
 
     ChunkRecordT<IChunkT> *preload(const stf::Vec2d &pos)
@@ -89,6 +98,7 @@ private:
         if(mCache.size() >= CacheSize) {
             delete mCache.front().mChunk;
             mCache.pop_front();
+            ++mIOCount;
         }
         mCache.push_back({{0,0}, new IChunkT});
         size_t offset = Size.x * pos.y + pos.x;
