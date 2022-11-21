@@ -98,10 +98,10 @@ private:
         if(mCache.size() >= CacheSize) {
             delete mCache.front().mChunk;
             mCache.pop_front();
-            ++mIOCount;
         }
         mCache.push_back({{0,0}, new IChunkT});
         size_t offset = Size.x * pos.y + pos.x;
+        ++mIOCount;
         return &mCache.back().load(mChunksFileName, offset);
     }
 };
