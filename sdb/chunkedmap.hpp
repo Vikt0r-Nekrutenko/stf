@@ -9,10 +9,20 @@ namespace stf { namespace sdb {
 
 template<class IChunkT> struct CacheT
 {
-    std::list<ChunkRecordT<IChunkT>> mCache;
+    struct CacheRecord
+    {
+        ChunkRecordT<IChunkT> mChunkRec;
+        size_t mCalls = 0;
+        size_t mHits  = 0;
+    };
+
+    std::list<CacheRecord> mL1;
+    std::list<ChunkRecordT<IChunkT>> mL2;
+
     std::string mChunksFileName;
     const stf::Vec2d Size;
-    size_t mCacheSize = 9;
+    size_t mL1Size = 9;
+    size_t mL2Size = 18;
     size_t mIOCount = 0;
     size_t mCacheMisses = 1;
     size_t mCacheHits = 1;
@@ -22,50 +32,65 @@ template<class IChunkT> struct CacheT
           Size {fileSize}
     { }
 
-    ChunkRecordT<IChunkT> &load(const stf::Vec2d &pos)
+    void update(const float deltaTime)
     {
-        for(auto &i : mCache) {
-            if(i.mPos == pos) {
-                ++mCacheHits;
-                return i;
-            }}
+        for(auto i = mL1.begin(); i != mL1.end(); ) {
+            if(i->mHits - i->mCalls > 80) {
+                delete i->mChunkRec.mChunk;
+                i = mL1.erase(i);
+                --mL1Size;
+            } else {
+                ++i;
+                --i->mCalls;
+            }
+        }
+    }
 
-        if(mCache.size() >= mCacheSize) {
-            ++mCacheMisses;
-            delete mCache.front().mChunk;
-            mCache.pop_front();
+    ChunkRecordT<IChunkT> *load(const stf::Vec2d &pos)
+    {
+        for(auto i = mL1.begin(); i != mL1.end(); ++i) {
+            if(i->mChunkRec.mPos == pos) {
+                ++mCacheHits;
+                i->mCalls = i->mHits = mCacheHits;
+                return &i->mChunkRec;
+        }}
+
+        ++mCacheMisses;
+        if(mL1.size() >= mL1Size) {
+            ++mL1Size;
+            delete mL1.front().mChunkRec.mChunk;
+            mL1.pop_front();
         }
 
-        mCache.push_back({{0,0}, new IChunkT});
-        size_t offset = Size.x * pos.y + pos.x;
+        mL1.push_back({{{0,0}, new IChunkT}, cacheCalls()});
+        size_t offset = Size.y * pos.y + pos.x;
 
         ++mIOCount;
-
-        return mCache.back().load(mChunksFileName, offset);
+        return &mL1.back().mChunkRec.load(mChunksFileName, offset);
     }
 
     IChunkT *put(const stf::Vec2d &pos, stf::sdb::ICell *cell)
     {
         stf::Vec2d chunkBeginPos = pos / stf::Vec2d(IChunkT().size().x, IChunkT().size().y);
-        size_t offset = Size.x * chunkBeginPos.y + chunkBeginPos.x;
-        for(ChunkRecordT<IChunkT> &i : mCache) {
-            if(i.mPos == chunkBeginPos) {
-                i.mChunk->put(pos, cell);
-                i.save(mChunksFileName, offset);
+        size_t offset = Size.y * chunkBeginPos.y + chunkBeginPos.x;
+        for(CacheRecord &i : mL1) {
+            if(i.mChunkRec.mPos == chunkBeginPos) {
+                i.mChunkRec.mChunk->put(pos, cell);
+                i.mChunkRec.save(mChunksFileName, offset);
                 ++mIOCount;
-                return i.mChunk;
+                return i.mChunkRec.mChunk;
         }}
         return nullptr;
     }
 
     size_t cacheSize() const
     {
-        return mCache.size();
+        return mL1.size();
     }
 
     size_t memUsage() const
     {
-        return mCache.size() * (IChunkT().sizeOfSelf() + sizeof(stf::Vec2d) + sizeof(uint8_t));
+        return mL1.size() * (IChunkT().sizeOfSelf() + sizeof(stf::Vec2d) + sizeof(uint8_t));
     }
 
     size_t IOCount() const
@@ -82,14 +107,18 @@ template<class IChunkT> struct CacheT
     {
         return mCacheHits;
     }
+
+    size_t cacheCalls() const
+    {
+        return mCacheHits + mCacheMisses;
+    }
 };
 
 template<class IChunkT> class STF_EXPORT ChunkedMapT
 {
-//    std::list<ChunkRecordT<IChunkT>> mCache;
-    std::string mChunksFileName;
+    const std::string mChunksFileName;
     const stf::Vec2d Size;
-    CacheT<IChunkT> mL2{mChunksFileName, Size};
+    CacheT<IChunkT> mCache{mChunksFileName, Size};
     size_t mCacheSize = 9;
     size_t mIOCount = 0;
     size_t mCacheMisses = 1;
@@ -101,8 +130,8 @@ public:
         : mChunksFileName{fileName},
           Size{w,h}
     {
-        FILE *fileIsExist = std::fopen(mChunksFileName.c_str(), "r+b");
-        if(fileIsExist == (FILE*)false) {
+        FILE *fileIsEyist = std::fopen(mChunksFileName.c_str(), "r+b");
+        if(fileIsEyist == (FILE*)false) {
             FILE *file = std::fopen(mChunksFileName.c_str(), "wb");
             for(int y = 0; y < h; ++y) {
                 for(int x = 0; x < w; ++x) {
@@ -120,7 +149,7 @@ public:
             std::fclose(file);
         }
         ++mIOCount;
-        std::fclose(fileIsExist);
+        std::fclose(fileIsEyist);
     }
 
     IChunkT *operator [](const stf::Vec2d &pos)
@@ -133,7 +162,7 @@ public:
 
     CacheT<IChunkT> &cache()
     {
-        return mL2;
+        return mCache;
     }
 
     stf::sdb::ICell *at(const stf::Vec2d &pos)
@@ -148,7 +177,7 @@ private:
 
     ChunkRecordT<IChunkT> *preload(const stf::Vec2d &pos)
     {
-        return &mL2.load(pos);
+        return mCache.load(pos);
     }
 };
 }}
