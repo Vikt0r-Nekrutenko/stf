@@ -4,8 +4,11 @@
 #include "chunkrecord.hpp"
 #include <list>
 #include <cstring>
+#include <chrono>
 
 namespace stf { namespace sdb {
+
+#define CACHE_REC_LIFE_TIME 10'000
 
 template<class IChunkT> struct CacheT
 {
@@ -14,10 +17,11 @@ template<class IChunkT> struct CacheT
         ChunkRecordT<IChunkT> mChunkRec;
         size_t mCalls = 0;
         size_t mHits  = 0;
+        time_t mLifeTime = CACHE_REC_LIFE_TIME;
+        bool   mIsActive = true;
     };
 
     std::list<CacheRecord> mL1;
-    std::list<ChunkRecordT<IChunkT>> mL2;
 
     std::string mChunksFileName;
     const stf::Vec2d Size;
@@ -26,47 +30,72 @@ template<class IChunkT> struct CacheT
     size_t mIOCount = 0;
     size_t mCacheMisses = 1;
     size_t mCacheHits = 1;
+    size_t mNewOp = 0;
+    size_t mDelOp = 0;
+    time_t loadT = 0;
 
     CacheT(const std::string &chunksFileName, const stf::Vec2d &fileSize)
         : mChunksFileName{chunksFileName},
           Size {fileSize}
     { }
 
-    void update(const float deltaTime)
+    void update(const time_t deltaTime)
     {
         for(auto i = mL1.begin(); i != mL1.end(); ) {
-            if(i->mHits - i->mCalls > 80) {
+            if(i->mHits - i->mCalls > 30) {
+                i->mIsActive = false;
+            }
+            if(i->mLifeTime < 0) {
+                ++mDelOp;
                 delete i->mChunkRec.mChunk;
                 i = mL1.erase(i);
                 --mL1Size;
             } else {
-                ++i;
                 --i->mCalls;
+                i->mLifeTime -= deltaTime;
+                ++i;
             }
         }
     }
 
     ChunkRecordT<IChunkT> *load(const stf::Vec2d &pos)
     {
+        using namespace std::chrono;
+        auto t1 = high_resolution_clock::now();
+
         for(auto i = mL1.begin(); i != mL1.end(); ++i) {
             if(i->mChunkRec.mPos == pos) {
                 ++mCacheHits;
                 i->mCalls = i->mHits = mCacheHits;
+                i->mLifeTime = CACHE_REC_LIFE_TIME;
+                i->mIsActive = true;
                 return &i->mChunkRec;
         }}
 
         ++mCacheMisses;
-        if(mL1.size() >= mL1Size) {
-            ++mL1Size;
-            delete mL1.front().mChunkRec.mChunk;
-            mL1.pop_front();
-        }
-
-        mL1.push_back({{{0,0}, new IChunkT}, cacheCalls()});
         size_t offset = Size.y * pos.y + pos.x;
 
+        for(auto i = mL1.begin(); i != mL1.end(); ++i) {
+            if(i->mIsActive == false) {
+                ++mIOCount;
+                i->mIsActive = true;
+                i->mLifeTime = CACHE_REC_LIFE_TIME;
+                return &i->mChunkRec.load(mChunksFileName, offset);
+        }}
+
+        if(mL1.size() >= mL1Size) {
+            ++mL1Size;
+        }
+
+        ++mNewOp;
+        mL1.push_back({{{0,0}, new IChunkT}, cacheCalls(), cacheCalls(), CACHE_REC_LIFE_TIME, true});
+
         ++mIOCount;
-        return &mL1.back().mChunkRec.load(mChunksFileName, offset);
+        ChunkRecordT<IChunkT> *result = &mL1.back().mChunkRec.load(mChunksFileName, offset);
+
+        auto t2 = high_resolution_clock::now();
+        loadT = duration_cast<microseconds>(t2 - t1).count();
+        return result;
     }
 
     IChunkT *put(const stf::Vec2d &pos, stf::sdb::ICell *cell)
