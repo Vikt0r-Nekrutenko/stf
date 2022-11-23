@@ -32,10 +32,10 @@ public:
                     std::fwrite(chunkmem, sizeof(chunkmem), 1, file);
                 }
             }
-            ++mCache.IOCount();
+            ++mCache.saveCount();
             std::fclose(file);
         }
-        ++mCache.IOCount();
+        ++mCache.saveCount();
         std::fclose(fileIsEyist);
     }
 

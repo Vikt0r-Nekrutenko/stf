@@ -11,7 +11,7 @@ namespace stf { namespace sdb {
 #define CACHE_REC_LIFE_TIME 10'000
 #define CACHE_REC_ACTIVE_OP 30
 
-template<class IChunkT, const uint32_t ChunkWitdth, const uint32_t ChunkHeight> class CacheT
+template<class IChunkT, const uint32_t ChunkWitdth, const uint32_t ChunkHeight> class STF_EXPORT CacheT
 {
     struct CacheRecord
     {
@@ -30,6 +30,8 @@ template<class IChunkT, const uint32_t ChunkWitdth, const uint32_t ChunkHeight> 
     size_t mCacheHits   = 0;
     size_t mL1Size  = 9;
     size_t mIOCount = 0;
+    size_t mLoadCount = 0;
+    size_t mSaveCount = 0;
     size_t mNewOp = 0;
     size_t mDelOp = 0;
     time_t mLoadT = 0;
@@ -45,14 +47,16 @@ public:
     {
         for(auto i = mL1.begin(); i != mL1.end(); ) {
             if(i->mHits - i->mCalls > CACHE_REC_ACTIVE_OP) {
+                if(i->mIsActive) {
+                    ++mSaveCount;
+                    i->mChunkRec.save(mChunksFileName, Size.x * i->mChunkRec.mPos.y + i->mChunkRec.mPos.x);
+                }
                 i->mIsActive = false;
-                i->mChunkRec.save(mChunksFileName, Size.x * i->mChunkRec.mPos.y + i->mChunkRec.mPos.x);
-                ++mIOCount;
             }
             if(i->mLifeTime < 0) {
                 ++mDelOp;
+                ++mSaveCount;
                 i->mChunkRec.save(mChunksFileName, Size.x * i->mChunkRec.mPos.y + i->mChunkRec.mPos.x);
-                ++mIOCount;
                 delete i->mChunkRec.mChunk;
                 i = mL1.erase(i);
                 --mL1Size;
@@ -83,7 +87,7 @@ public:
 
         for(auto i = mL1.begin(); i != mL1.end(); ++i) {
             if(i->mIsActive == false) {
-                ++mIOCount;
+                ++mLoadCount;
                 i->mIsActive = true;
                 i->mLifeTime = CACHE_REC_LIFE_TIME;
                 return &i->mChunkRec.load(mChunksFileName, offset);
@@ -96,7 +100,7 @@ public:
         ++mNewOp;
         mL1.push_back({{{0,0}, new IChunkT}, cacheCalls(), cacheCalls(), CACHE_REC_LIFE_TIME, true});
 
-        ++mIOCount;
+        ++mLoadCount;
         ChunkRecordT<IChunkT> *result = &mL1.back().mChunkRec.load(mChunksFileName, offset);
 
         auto t2 = high_resolution_clock::now();
@@ -112,7 +116,7 @@ public:
             if(i.mChunkRec.mPos == chunkBeginPos) {
                 i.mChunkRec.mChunk->put(pos, cell);
                 i.mChunkRec.save(mChunksFileName, offset);
-                ++mIOCount;
+                ++mSaveCount;
                 return i.mChunkRec.mChunk;
         }}
         return nullptr;
@@ -141,6 +145,16 @@ public:
     size_t &IOCount()
     {
         return mIOCount;
+    }
+
+    size_t &loadCount()
+    {
+        return mLoadCount;
+    }
+
+    size_t &saveCount()
+    {
+        return mSaveCount;
     }
 
     size_t cacheMisses() const
