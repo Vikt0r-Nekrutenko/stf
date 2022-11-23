@@ -23,12 +23,12 @@ template<class IChunkT> struct CacheT
 
     std::list<CacheRecord> mL1;
 
-    std::string mChunksFileName;
+    const std::string mChunksFileName;
     const stf::Vec2d Size;
-    size_t mL1Size = 9;
+    size_t mCacheMisses = 0;
+    size_t mCacheHits   = 0;
+    size_t mL1Size  = 9;
     size_t mIOCount = 0;
-    size_t mCacheMisses = 1;
-    size_t mCacheHits = 1;
     size_t mNewOp = 0;
     size_t mDelOp = 0;
     time_t mLoadT = 0;
