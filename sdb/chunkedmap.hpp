@@ -9,6 +9,7 @@
 namespace stf { namespace sdb {
 
 #define CACHE_REC_LIFE_TIME 10'000
+#define CACHE_REC_ACTIVE_OP 30
 
 template<class IChunkT> struct CacheT
 {
@@ -41,7 +42,7 @@ template<class IChunkT> struct CacheT
     void update(const time_t deltaTime)
     {
         for(auto i = mL1.begin(); i != mL1.end(); ) {
-            if(i->mHits - i->mCalls > 30) {
+            if(i->mHits - i->mCalls > CACHE_REC_ACTIVE_OP) {
                 i->mIsActive = false;
             }
             if(i->mLifeTime < 0) {
