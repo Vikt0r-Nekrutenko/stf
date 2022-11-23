@@ -15,7 +15,7 @@ class STF_EXPORT Cache
 {
     struct CacheRecord
     {
-        ChunkRecordT mChunkRec;
+        ChunkRecord mChunkRec;
         size_t mCalls = 0;
         size_t mHits  = 0;
         time_t mLifeTime = CACHE_REC_LIFE_TIME;
@@ -43,8 +43,8 @@ public:
 
     void update(const time_t deltaTime);
 
-    ChunkRecordT *load(const stf::Vec2d &pos);
-    ChunkRecordT *put(const stf::Vec2d &pos, stf::sdb::ICell *cell);
+    ChunkRecord *load(const stf::Vec2d &pos);
+    ChunkRecord *put(const stf::Vec2d &pos, stf::sdb::ICell *cell);
 
     const std::list<CacheRecord> &chunksTable() const;
 

@@ -1,6 +1,6 @@
 #include "chunkrecord.hpp"
 
-stf::sdb::ChunkRecordT &stf::sdb::ChunkRecordT::load(const std::string &fileName, const size_t offset)
+stf::sdb::ChunkRecord &stf::sdb::ChunkRecord::load(const std::string &fileName, const size_t offset)
 {
     FILE *file = std::fopen(fileName.c_str(), "r+b");
     size_t seek = sizeof(uint8_t) + sizeof(stf::Vec2d) + mChunk->sizeOfSelf();
@@ -26,7 +26,7 @@ stf::sdb::ChunkRecordT &stf::sdb::ChunkRecordT::load(const std::string &fileName
     return *this;
 }
 
-stf::sdb::ChunkRecordT &stf::sdb::ChunkRecordT::save(const std::string &fileName, const size_t offset)
+stf::sdb::ChunkRecord &stf::sdb::ChunkRecord::save(const std::string &fileName, const size_t offset)
 {
     FILE *file = std::fopen(fileName.c_str(), "r+b");
     size_t seek = sizeof(uint8_t) + sizeof(stf::Vec2d) + mChunk->sizeOfSelf();

@@ -5,13 +5,13 @@
 
 namespace stf { namespace sdb {
 
-struct ChunkRecordT
+struct ChunkRecord
 {
     stf::Vec2d mPos {0,0};
     IChunk *mChunk {nullptr};
 
-    ChunkRecordT& load(const std::string &fileName, const size_t offset);
-    ChunkRecordT& save(const std::string &fileName, const size_t offset);
+    ChunkRecord& load(const std::string &fileName, const size_t offset);
+    ChunkRecord& save(const std::string &fileName, const size_t offset);
 };
 }}
 #endif // CHUNKRECORD_HPP

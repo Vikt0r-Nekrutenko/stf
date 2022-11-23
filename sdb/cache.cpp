@@ -31,7 +31,7 @@ void stf::sdb::Cache::update(const time_t deltaTime)
     }
 }
 
-stf::sdb::ChunkRecordT *stf::sdb::Cache::load(const Vec2d &pos)
+stf::sdb::ChunkRecord *stf::sdb::Cache::load(const Vec2d &pos)
 {
     using namespace std::chrono;
     auto t1 = high_resolution_clock::now();
@@ -68,14 +68,14 @@ stf::sdb::ChunkRecordT *stf::sdb::Cache::load(const Vec2d &pos)
                     true});
 
     ++mLoadCount;
-    ChunkRecordT *result = &mL1.back().mChunkRec.load(mChunksFileName, offset);
+    ChunkRecord *result = &mL1.back().mChunkRec.load(mChunksFileName, offset);
 
     auto t2 = high_resolution_clock::now();
     mLoadT = duration_cast<microseconds>(t2 - t1).count();
     return result;
 }
 
-stf::sdb::ChunkRecordT *stf::sdb::Cache::put(const Vec2d &pos, ICell *cell)
+stf::sdb::ChunkRecord *stf::sdb::Cache::put(const Vec2d &pos, ICell *cell)
 {
     stf::Vec2d chunkBeginPos = pos / stf::Vec2d(mChunk->size().x, mChunk->size().y);
     size_t offset = Size.y * chunkBeginPos.y + chunkBeginPos.x;
