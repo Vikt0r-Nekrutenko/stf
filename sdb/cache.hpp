@@ -11,11 +11,11 @@ namespace stf { namespace sdb {
 #define CACHE_REC_LIFE_TIME 10'000
 #define CACHE_REC_ACTIVE_OP 30
 
-template<class IChunkT, const uint32_t ChunkWitdth, const uint32_t ChunkHeight> class STF_EXPORT CacheT
+class STF_EXPORT CacheT
 {
     struct CacheRecord
     {
-        ChunkRecordT<IChunkT> mChunkRec;
+        ChunkRecordT mChunkRec;
         size_t mCalls = 0;
         size_t mHits  = 0;
         time_t mLifeTime = CACHE_REC_LIFE_TIME;
@@ -26,6 +26,7 @@ template<class IChunkT, const uint32_t ChunkWitdth, const uint32_t ChunkHeight> 
 
     const std::string mChunksFileName;
     const stf::Vec2d Size;
+    IChunk *mChunk = nullptr;
     size_t mCacheMisses = 0;
     size_t mCacheHits   = 0;
     size_t mL1Size  = 9;
@@ -38,9 +39,10 @@ template<class IChunkT, const uint32_t ChunkWitdth, const uint32_t ChunkHeight> 
 
 public:
 
-    CacheT(const std::string &chunksFileName, const stf::Vec2d &fileSize)
+    CacheT(const std::string &chunksFileName, const stf::Vec2d &fileSize, IChunk *chunk)
         : mChunksFileName{chunksFileName},
-          Size {fileSize}
+          Size {fileSize},
+          mChunk{chunk}
     { }
 
     void update(const time_t deltaTime)
@@ -68,7 +70,7 @@ public:
         }
     }
 
-    ChunkRecordT<IChunkT> *load(const stf::Vec2d &pos)
+    ChunkRecordT *load(const stf::Vec2d &pos)
     {
         using namespace std::chrono;
         auto t1 = high_resolution_clock::now();
@@ -98,19 +100,23 @@ public:
         }
 
         ++mNewOp;
-        mL1.push_back({{{0,0}, new IChunkT}, cacheCalls(), cacheCalls(), CACHE_REC_LIFE_TIME, true});
+        mL1.push_back({ {{0,0}, mChunk->getNew()},
+                        cacheCalls(),
+                        cacheCalls(),
+                        CACHE_REC_LIFE_TIME,
+                        true});
 
         ++mLoadCount;
-        ChunkRecordT<IChunkT> *result = &mL1.back().mChunkRec.load(mChunksFileName, offset);
+        ChunkRecordT *result = &mL1.back().mChunkRec.load(mChunksFileName, offset);
 
         auto t2 = high_resolution_clock::now();
         mLoadT = duration_cast<microseconds>(t2 - t1).count();
         return result;
     }
 
-    IChunkT *put(const stf::Vec2d &pos, stf::sdb::ICell *cell)
+    IChunk *put(const stf::Vec2d &pos, stf::sdb::ICell *cell)
     {
-        stf::Vec2d chunkBeginPos = pos / stf::Vec2d(ChunkWitdth, ChunkHeight);
+        stf::Vec2d chunkBeginPos = pos / stf::Vec2d(mChunk->size().x, mChunk->size().y);
         size_t offset = Size.y * chunkBeginPos.y + chunkBeginPos.x;
         for(CacheRecord &i : mL1) {
             if(i.mChunkRec.mPos == chunkBeginPos) {
@@ -134,7 +140,7 @@ public:
 
     size_t memUsage() const
     {
-        return mL1.size() * (IChunkT().sizeOfSelf() + sizeof(stf::Vec2d) + sizeof(uint8_t));
+        return mL1.size() * (mChunk->sizeOfSelf() + sizeof(stf::Vec2d) + sizeof(uint8_t));
     }
 
     size_t IOCount() const

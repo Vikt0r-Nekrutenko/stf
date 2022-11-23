@@ -5,17 +5,19 @@
 
 namespace stf { namespace sdb {
 
-template<class IChunkT, const uint32_t ChunkWitdth, const uint32_t ChunkHeight> class STF_EXPORT ChunkedMapT
+class STF_EXPORT ChunkedMapT
 {
     const std::string mChunksFileName;
     const stf::Vec2d Size;
-    CacheT<IChunkT, ChunkWitdth, ChunkHeight> mCache{mChunksFileName, Size};
+    IChunk *mChunk = nullptr;
+    CacheT mCache{mChunksFileName, Size, mChunk};
 
 public:
 
-    ChunkedMapT(int w, int h, const std::string &fileName = "chunks.dat")
+    ChunkedMapT(int w, int h, IChunk *chunk, const std::string &fileName = "chunks.dat")
         : mChunksFileName{fileName},
-          Size{w,h}
+          Size{w,h},
+          mChunk{chunk}
     {
         FILE *fileIsEyist = std::fopen(mChunksFileName.c_str(), "r+b");
         if(fileIsEyist == (FILE*)false) {
@@ -24,7 +26,7 @@ public:
                 for(int x = 0; x < w; ++x) {
                     stf::Vec2d chunkPos = stf::Vec2d(x,y);
                     uint8_t isNull = true;
-                    uint8_t chunkmem[IChunkT().sizeOfSelf()];
+                    uint8_t chunkmem[mChunk->sizeOfSelf()];
                     memset(chunkmem, '.', sizeof(chunkmem));
 
                     std::fwrite(&isNull, sizeof(uint8_t), 1, file);
@@ -39,22 +41,22 @@ public:
         std::fclose(fileIsEyist);
     }
 
-    IChunkT *operator [](const stf::Vec2d &pos)
+    IChunk *operator [](const stf::Vec2d &pos)
     {
-        stf::Vec2d chunkBeginPos = pos / stf::Vec2d(ChunkWitdth, ChunkHeight);
-        if(pos.x < 0 || pos.y < 0 || pos.x > Size.x * (int)ChunkWitdth - 1 || pos.y > Size.y * (int)ChunkHeight - 1)
+        stf::Vec2d chunkBeginPos = pos / stf::Vec2d(mChunk->size().x, mChunk->size().y);
+        if(pos.x < 0 || pos.y < 0 || pos.x > Size.x * mChunk->size().x - 1 || pos.y > Size.y * mChunk->size().y - 1)
             return nullptr;
         return preload(chunkBeginPos)->mChunk;
     }
 
-    CacheT<IChunkT, ChunkWitdth, ChunkHeight> &cache()
+    CacheT &cache()
     {
         return mCache;
     }
 
     stf::sdb::ICell *at(const stf::Vec2d &pos)
     {
-        IChunkT *chunk = (*this)[pos];
+        IChunk *chunk = (*this)[pos];
         if(chunk != nullptr)
             return chunk->at({pos});
         return nullptr;
@@ -62,7 +64,7 @@ public:
 
 private:
 
-    ChunkRecordT<IChunkT> *preload(const stf::Vec2d &pos)
+    ChunkRecordT *preload(const stf::Vec2d &pos)
     {
         return mCache.load(pos);
     }

@@ -5,12 +5,12 @@
 
 namespace stf { namespace sdb {
 
-template<class ChunkT> struct ChunkRecordT
+struct ChunkRecordT
 {
     stf::Vec2d mPos {0,0};
-    ChunkT *mChunk {nullptr};
+    IChunk *mChunk {nullptr};
 
-    ChunkRecordT<ChunkT>& load(const std::string &fileName, const size_t offset)
+    ChunkRecordT& load(const std::string &fileName, const size_t offset)
     {
         FILE *file = std::fopen(fileName.c_str(), "r+b");
         size_t seek = sizeof(uint8_t) + sizeof(stf::Vec2d) + mChunk->sizeOfSelf();
@@ -19,8 +19,9 @@ template<class ChunkT> struct ChunkRecordT
         std::fread(&isNull, sizeof(uint8_t), 1, file);
 
         if(isNull) {
+            IChunk *tmp = mChunk->getNew();
             delete mChunk;
-            mChunk = new ChunkT;
+            mChunk = tmp;
             isNull = 0;
 
             fseek(file, -(long)sizeof(uint8_t), SEEK_CUR);
@@ -35,7 +36,7 @@ template<class ChunkT> struct ChunkRecordT
         return *this;
     }
 
-    ChunkRecordT<ChunkT>& save(const std::string &fileName, const size_t offset)
+    ChunkRecordT& save(const std::string &fileName, const size_t offset)
     {
         FILE *file = std::fopen(fileName.c_str(), "r+b");
         size_t seek = sizeof(uint8_t) + sizeof(stf::Vec2d) + mChunk->sizeOfSelf();
