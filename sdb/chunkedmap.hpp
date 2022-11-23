@@ -26,13 +26,12 @@ template<class IChunkT> struct CacheT
     std::string mChunksFileName;
     const stf::Vec2d Size;
     size_t mL1Size = 9;
-    size_t mL2Size = 18;
     size_t mIOCount = 0;
     size_t mCacheMisses = 1;
     size_t mCacheHits = 1;
     size_t mNewOp = 0;
     size_t mDelOp = 0;
-    time_t loadT = 0;
+    time_t mLoadT = 0;
 
     CacheT(const std::string &chunksFileName, const stf::Vec2d &fileSize)
         : mChunksFileName{chunksFileName},
@@ -94,7 +93,7 @@ template<class IChunkT> struct CacheT
         ChunkRecordT<IChunkT> *result = &mL1.back().mChunkRec.load(mChunksFileName, offset);
 
         auto t2 = high_resolution_clock::now();
-        loadT = duration_cast<microseconds>(t2 - t1).count();
+        mLoadT = duration_cast<microseconds>(t2 - t1).count();
         return result;
     }
 
@@ -148,10 +147,6 @@ template<class IChunkT> class STF_EXPORT ChunkedMapT
     const std::string mChunksFileName;
     const stf::Vec2d Size;
     CacheT<IChunkT> mCache{mChunksFileName, Size};
-    size_t mCacheSize = 9;
-    size_t mIOCount = 0;
-    size_t mCacheMisses = 1;
-    size_t mCacheHits = 1;
 
 public:
 
@@ -174,10 +169,10 @@ public:
                     std::fwrite(chunkmem, sizeof(chunkmem), 1, file);
                 }
             }
-            ++mIOCount;
+            ++mCache.mIOCount;
             std::fclose(file);
         }
-        ++mIOCount;
+        ++mCache.mIOCount;
         std::fclose(fileIsEyist);
     }
 
