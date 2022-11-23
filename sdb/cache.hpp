@@ -46,9 +46,13 @@ public:
         for(auto i = mL1.begin(); i != mL1.end(); ) {
             if(i->mHits - i->mCalls > CACHE_REC_ACTIVE_OP) {
                 i->mIsActive = false;
+                i->mChunkRec.save(mChunksFileName, Size.x * i->mChunkRec.mPos.y + i->mChunkRec.mPos.x);
+                ++mIOCount;
             }
             if(i->mLifeTime < 0) {
                 ++mDelOp;
+                i->mChunkRec.save(mChunksFileName, Size.x * i->mChunkRec.mPos.y + i->mChunkRec.mPos.x);
+                ++mIOCount;
                 delete i->mChunkRec.mChunk;
                 i = mL1.erase(i);
                 --mL1Size;

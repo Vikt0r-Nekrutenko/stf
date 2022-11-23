@@ -7,8 +7,9 @@ stf::sdb::IChunk::IChunk(const stf::Vec2d &size)
 
 stf::sdb::IChunk::~IChunk()
 {
-    for(size_t i = 0; i < mArray.size(); ++i)
+    for(size_t i = 0; i < mArray.size(); ++i){
         delete mArray.at(i);
+    }
 }
 
 const stf::Vec2d &stf::sdb::IChunk::size() const
