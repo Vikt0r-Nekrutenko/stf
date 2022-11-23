@@ -1,12 +1,12 @@
 #include "cache.hpp"
 
-stf::sdb::CacheT::CacheT(const std::string &chunksFileName, const Vec2d &fileSize, IChunk *chunk)
+stf::sdb::Cache::Cache(const std::string &chunksFileName, const Vec2d &fileSize, IChunk *chunk)
     : mChunksFileName{chunksFileName},
       Size {fileSize},
       mChunk{chunk}
 { }
 
-void stf::sdb::CacheT::update(const time_t deltaTime)
+void stf::sdb::Cache::update(const time_t deltaTime)
 {
     for(auto i = mL1.begin(); i != mL1.end(); ) {
         if(i->mHits - i->mCalls > CACHE_REC_ACTIVE_OP) {
@@ -31,7 +31,7 @@ void stf::sdb::CacheT::update(const time_t deltaTime)
     }
 }
 
-stf::sdb::ChunkRecordT *stf::sdb::CacheT::load(const Vec2d &pos)
+stf::sdb::ChunkRecordT *stf::sdb::Cache::load(const Vec2d &pos)
 {
     using namespace std::chrono;
     auto t1 = high_resolution_clock::now();
@@ -75,7 +75,7 @@ stf::sdb::ChunkRecordT *stf::sdb::CacheT::load(const Vec2d &pos)
     return result;
 }
 
-stf::sdb::ChunkRecordT *stf::sdb::CacheT::put(const Vec2d &pos, ICell *cell)
+stf::sdb::ChunkRecordT *stf::sdb::Cache::put(const Vec2d &pos, ICell *cell)
 {
     stf::Vec2d chunkBeginPos = pos / stf::Vec2d(mChunk->size().x, mChunk->size().y);
     size_t offset = Size.y * chunkBeginPos.y + chunkBeginPos.x;
@@ -89,67 +89,67 @@ stf::sdb::ChunkRecordT *stf::sdb::CacheT::put(const Vec2d &pos, ICell *cell)
     return nullptr;
 }
 
-const std::list<stf::sdb::CacheT::CacheRecord> &stf::sdb::CacheT::chunksTable() const
+const std::list<stf::sdb::Cache::CacheRecord> &stf::sdb::Cache::chunksTable() const
 {
     return mL1;
 }
 
-size_t stf::sdb::CacheT::cacheSize() const
+size_t stf::sdb::Cache::cacheSize() const
 {
     return mL1.size();
 }
 
-size_t stf::sdb::CacheT::memUsage() const
+size_t stf::sdb::Cache::memUsage() const
 {
     return mL1.size() * (mChunk->sizeOfSelf() + sizeof(stf::Vec2d) + sizeof(uint8_t));
 }
 
-size_t stf::sdb::CacheT::IOCount() const
+size_t stf::sdb::Cache::IOCount() const
 {
     return mIOCount;
 }
 
-size_t &stf::sdb::CacheT::IOCount()
+size_t &stf::sdb::Cache::IOCount()
 {
     return mIOCount;
 }
 
-size_t &stf::sdb::CacheT::loadCount()
+size_t &stf::sdb::Cache::loadCount()
 {
     return mLoadCount;
 }
 
-size_t &stf::sdb::CacheT::saveCount()
+size_t &stf::sdb::Cache::saveCount()
 {
     return mSaveCount;
 }
 
-size_t stf::sdb::CacheT::cacheMisses() const
+size_t stf::sdb::Cache::cacheMisses() const
 {
     return mCacheMisses;
 }
 
-size_t stf::sdb::CacheT::cacheHits() const
+size_t stf::sdb::Cache::cacheHits() const
 {
     return mCacheHits;
 }
 
-size_t stf::sdb::CacheT::cacheCalls() const
+size_t stf::sdb::Cache::cacheCalls() const
 {
     return mCacheHits + mCacheMisses;
 }
 
-size_t stf::sdb::CacheT::newOperationsCount() const
+size_t stf::sdb::Cache::newOperationsCount() const
 {
     return mNewOp;
 }
 
-size_t stf::sdb::CacheT::deleteOperationsCount() const
+size_t stf::sdb::Cache::deleteOperationsCount() const
 {
     return mDelOp;
 }
 
-time_t stf::sdb::CacheT::loadTime() const
+time_t stf::sdb::Cache::loadTime() const
 {
     return mLoadT;
 }

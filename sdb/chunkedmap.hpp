@@ -10,7 +10,7 @@ class STF_EXPORT ChunkedMapT
     const std::string mChunksFileName;
     const stf::Vec2d Size;
     IChunk *mChunk = nullptr;
-    CacheT mCache{mChunksFileName, Size, mChunk};
+    Cache mCache{mChunksFileName, Size, mChunk};
 
 public:
 
@@ -49,7 +49,7 @@ public:
         return preload(chunkBeginPos)->mChunk;
     }
 
-    CacheT &cache()
+    Cache &cache()
     {
         return mCache;
     }

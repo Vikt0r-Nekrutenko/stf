@@ -11,7 +11,7 @@ namespace stf { namespace sdb {
 #define CACHE_REC_LIFE_TIME 10'000
 #define CACHE_REC_ACTIVE_OP 30
 
-class STF_EXPORT CacheT
+class STF_EXPORT Cache
 {
     struct CacheRecord
     {
@@ -39,7 +39,7 @@ class STF_EXPORT CacheT
 
 public:
 
-    CacheT(const std::string &chunksFileName, const stf::Vec2d &fileSize, IChunk *chunk);
+    Cache(const std::string &chunksFileName, const stf::Vec2d &fileSize, IChunk *chunk);
 
     void update(const time_t deltaTime);
 
