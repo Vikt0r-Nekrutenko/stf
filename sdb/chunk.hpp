@@ -30,6 +30,7 @@ public:
     virtual IChunk &save(FILE *file);
     virtual IChunk &load(FILE *file);
 
+    virtual IChunk *getNew();
     const stf::Vec2d &size() const;
 
 protected:

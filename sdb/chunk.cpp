@@ -53,3 +53,8 @@ stf::sdb::IChunk &stf::sdb::IChunk::load(FILE *file)
         c->load(file);
     return *this;
 }
+
+stf::sdb::IChunk *stf::sdb::IChunk::getNew()
+{
+    return this;
+}
