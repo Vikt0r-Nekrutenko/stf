@@ -40,6 +40,7 @@ class STF_EXPORT Cache
 public:
 
     Cache(const std::string &chunksFileName, const stf::Vec2d &fileSize, IChunk *chunk);
+    ~Cache();
 
     void update(const time_t deltaTime);
 

@@ -6,6 +6,13 @@ stf::sdb::Cache::Cache(const std::string &chunksFileName, const Vec2d &fileSize,
       mChunk{chunk}
 { }
 
+stf::sdb::Cache::~Cache()
+{
+    for(auto &rec : mL1) {
+        rec.mChunkRec.save(mChunksFileName, Size.x * rec.mChunkRec.mPos.y + rec.mChunkRec.mPos.x);
+    }
+}
+
 void stf::sdb::Cache::update(const time_t deltaTime)
 {
     for(auto i = mL1.begin(); i != mL1.end(); ) {
