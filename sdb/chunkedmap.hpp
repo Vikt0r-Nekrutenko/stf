@@ -42,7 +42,7 @@ public:
     IChunkT *operator [](const stf::Vec2d &pos)
     {
         stf::Vec2d chunkBeginPos = pos / stf::Vec2d(ChunkWitdth, ChunkHeight);
-        if(pos.x < 0 || pos.y < 0 || pos.x > Size.x * ChunkWitdth - 1 || pos.y > Size.y * ChunkHeight - 1)
+        if(pos.x < 0 || pos.y < 0 || pos.x > Size.x * (int)ChunkWitdth - 1 || pos.y > Size.y * (int)ChunkHeight - 1)
             return nullptr;
         return preload(chunkBeginPos)->mChunk;
     }

@@ -5,7 +5,7 @@
 
 namespace stf { namespace sdb {
 
-template<class ChunkT> struct STF_EXPORT ChunkRecordT
+template<class ChunkT> struct ChunkRecordT
 {
     stf::Vec2d mPos {0,0};
     ChunkT *mChunk {nullptr};
@@ -19,7 +19,6 @@ template<class ChunkT> struct STF_EXPORT ChunkRecordT
         std::fread(&isNull, sizeof(uint8_t), 1, file);
 
         if(isNull) {
-            stf::Vec2d size = mChunk->size();
             delete mChunk;
             mChunk = new ChunkT;
             isNull = 0;
