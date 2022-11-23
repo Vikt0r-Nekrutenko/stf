@@ -11,7 +11,7 @@ namespace stf { namespace sdb {
 #define CACHE_REC_LIFE_TIME 10'000
 #define CACHE_REC_ACTIVE_OP 30
 
-template<class IChunkT> class CacheT
+template<class IChunkT, const uint32_t ChunkWitdth, const uint32_t ChunkHeight> class CacheT
 {
     struct CacheRecord
     {
@@ -102,7 +102,7 @@ public:
 
     IChunkT *put(const stf::Vec2d &pos, stf::sdb::ICell *cell)
     {
-        stf::Vec2d chunkBeginPos = pos / stf::Vec2d(IChunkT().size().x, IChunkT().size().y);
+        stf::Vec2d chunkBeginPos = pos / stf::Vec2d(ChunkWitdth, ChunkHeight);
         size_t offset = Size.y * chunkBeginPos.y + chunkBeginPos.x;
         for(CacheRecord &i : mL1) {
             if(i.mChunkRec.mPos == chunkBeginPos) {

@@ -5,11 +5,11 @@
 
 namespace stf { namespace sdb {
 
-template<class IChunkT> class STF_EXPORT ChunkedMapT
+template<class IChunkT, const uint32_t ChunkWitdth, const uint32_t ChunkHeight> class STF_EXPORT ChunkedMapT
 {
     const std::string mChunksFileName;
     const stf::Vec2d Size;
-    CacheT<IChunkT> mCache{mChunksFileName, Size};
+    CacheT<IChunkT, ChunkWitdth, ChunkHeight> mCache{mChunksFileName, Size};
 
 public:
 
@@ -41,13 +41,13 @@ public:
 
     IChunkT *operator [](const stf::Vec2d &pos)
     {
-        stf::Vec2d chunkBeginPos = pos / stf::Vec2d(IChunkT().size().x, IChunkT().size().y);
-        if(pos.x < 0 || pos.y < 0 || pos.x > Size.x * IChunkT().size().x - 1 || pos.y > Size.y * IChunkT().size().y - 1)
+        stf::Vec2d chunkBeginPos = pos / stf::Vec2d(ChunkWitdth, ChunkHeight);
+        if(pos.x < 0 || pos.y < 0 || pos.x > Size.x * ChunkWitdth - 1 || pos.y > Size.y * ChunkHeight - 1)
             return nullptr;
         return preload(chunkBeginPos)->mChunk;
     }
 
-    CacheT<IChunkT> &cache()
+    CacheT<IChunkT, ChunkWitdth, ChunkHeight> &cache()
     {
         return mCache;
     }
