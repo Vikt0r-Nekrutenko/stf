@@ -1,4 +1,5 @@
 #include "chunkedmap.hpp"
+#include "renderer.hpp"
 
 stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool isRecreate, const std::string &fileName)
     : mChunksFileName{fileName},
@@ -6,7 +7,9 @@ stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool is
       mChunk{chunk}
 {
     FILE *fileIsEyist = std::fopen(mChunksFileName.c_str(), "r+b");
+    stf::Renderer::log << stf::endl << "Chunks file exist!";
     if(fileIsEyist == (FILE*)false || isRecreate) {
+        stf::Renderer::log << stf::endl << "Chunks file created!";
         std::fclose(fileIsEyist);
 
         FILE *file = std::fopen(mChunksFileName.c_str(), "wb");
