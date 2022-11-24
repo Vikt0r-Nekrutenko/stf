@@ -10,6 +10,7 @@ stf::sdb::Cache::~Cache()
 {
     for(auto &rec : mL1) {
         rec.mChunkRec.save(mChunksFileName, Size.x * rec.mChunkRec.mPos.y + rec.mChunkRec.mPos.x);
+        delete rec.mChunkRec.mChunk;
     }
 }
 
