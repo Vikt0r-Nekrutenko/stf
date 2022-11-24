@@ -29,7 +29,7 @@ return { x * vec.x, y * vec.y };
 
 Vec2d Vec2d::operator/(const Vec2d& vec) const
 {
-return { x / vec.x, y / vec.y };
+return { x / (vec.x == 0 ? 1 : vec.x), y / (vec.y == 0 ? 1 : vec.y) };
 }
 
 /*vec2f*/

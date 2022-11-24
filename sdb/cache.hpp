@@ -13,14 +13,14 @@ namespace stf { namespace sdb {
 
 class STF_EXPORT Cache
 {
-    struct CacheRecord
+    typedef struct _CacheRecord
     {
         ChunkRecord mChunkRec;
         size_t mCalls = 0;
         size_t mHits  = 0;
         time_t mLifeTime = CACHE_REC_LIFE_TIME;
         bool   mIsActive = true;
-    };
+    } CacheRecord;
 
     std::list<CacheRecord> mL1;
 
