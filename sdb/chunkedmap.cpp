@@ -1,12 +1,14 @@
 #include "chunkedmap.hpp"
 
-stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const std::string &fileName)
+stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool isRecreate, const std::string &fileName)
     : mChunksFileName{fileName},
       Size{size},
       mChunk{chunk}
 {
     FILE *fileIsEyist = std::fopen(mChunksFileName.c_str(), "r+b");
-    if(fileIsEyist == (FILE*)false) {
+    if(fileIsEyist == (FILE*)false || isRecreate) {
+        std::fclose(fileIsEyist);
+
         FILE *file = std::fopen(mChunksFileName.c_str(), "wb");
         for(int y = 0; y < size.y; ++y) {
             for(int x = 0; x < size.x; ++x) {
@@ -22,6 +24,7 @@ stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const std::st
         }
         ++mCache.saveCount();
         std::fclose(file);
+        return;
     }
     ++mCache.saveCount();
     std::fclose(fileIsEyist);

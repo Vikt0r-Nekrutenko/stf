@@ -14,7 +14,7 @@ class STF_EXPORT ChunkedMap
 
 public:
 
-    ChunkedMap(const stf::Vec2d &size, IChunk *chunk, const std::string &fileName = "chunks.dat");
+    ChunkedMap(const stf::Vec2d &size, IChunk *chunk, const bool isRecreate = false, const std::string &fileName = "chunks.dat");
 
     IChunk *operator [](const stf::Vec2d &pos);
     stf::sdb::ICell *at(const stf::Vec2d &pos);
