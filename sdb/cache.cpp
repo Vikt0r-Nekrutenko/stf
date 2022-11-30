@@ -7,7 +7,6 @@ stf::sdb::Cache::~Cache()
         delete rec.mChunkRec.mChunk;
     }
     std::fclose(mChunksFile);
-    std::printf("Cache destroyed.File saved!\n");
 }
 
 void stf::sdb::Cache::init(FILE *chunksFile, const Vec2d &fileSize, IChunk *chunk)
