@@ -2,15 +2,15 @@
 #include "renderer.hpp"
 
 stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool isRecreate, const std::string &fileName)
-    : mChunksFileName{fileName},
-      Size{size},
+    : mCache{},
       mChunk{chunk},
-      mChunksFile{std::fopen(fileName.c_str(), "r+b")}
+      mChunksFile{std::fopen(fileName.c_str(), "r+b")},
+      Size{size}
 {
-    if(mChunksFile == nullptr || isRecreate) {
+    if(mChunksFile == 0 || isRecreate) {
         stf::Renderer::log << stf::endl << "Chunks file created!";
 
-        mChunksFile = std::fopen(mChunksFileName.c_str(), "w+b");
+        mChunksFile = std::fopen(fileName.c_str(), "w+b");
         for(int y = 0; y < size.y; ++y) {
             for(int x = 0; x < size.x; ++x) {
                 stf::Vec2d chunkPos = stf::Vec2d(x,y);
@@ -34,7 +34,7 @@ stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool is
 
 stf::sdb::ChunkedMap::~ChunkedMap()
 {
-    fclose(mChunksFile);
+    std::printf("Map destroyed. File closed!\n");
 }
 
 stf::sdb::IChunk *stf::sdb::ChunkedMap::operator [](const Vec2d &pos)

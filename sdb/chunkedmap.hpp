@@ -7,13 +7,13 @@ namespace stf { namespace sdb {
 
 class STF_EXPORT ChunkedMap
 {
-    const std::string mChunksFileName;
-    const stf::Vec2d Size;
+    Cache mCache;
     IChunk *mChunk = nullptr;
     FILE *mChunksFile = nullptr;
-    Cache mCache;
 
 public:
+
+    const stf::Vec2d Size;
 
     ChunkedMap(const stf::Vec2d &size, IChunk *chunk, const bool isRecreate = false, const std::string &fileName = "chunks.dat");
     ~ChunkedMap();
