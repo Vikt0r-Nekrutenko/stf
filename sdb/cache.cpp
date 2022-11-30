@@ -1,17 +1,18 @@
 #include "cache.hpp"
 
-stf::sdb::Cache::Cache(const std::string &chunksFileName, const Vec2d &fileSize, IChunk *chunk)
-    : mChunksFileName{chunksFileName},
-      Size {fileSize},
-      mChunk{chunk}
-{ }
-
 stf::sdb::Cache::~Cache()
 {
     for(auto &rec : mL1) {
-        rec.mChunkRec.save(mChunksFileName, Size.x * rec.mChunkRec.mPos.y + rec.mChunkRec.mPos.x);
+        rec.mChunkRec.save(mChunksFile, mSize.x * rec.mChunkRec.mPos.y + rec.mChunkRec.mPos.x);
         delete rec.mChunkRec.mChunk;
     }
+}
+
+void stf::sdb::Cache::init(FILE *chunksFile, const Vec2d &fileSize, IChunk *chunk)
+{
+    mChunksFile = chunksFile;
+    mSize = fileSize;
+    mChunk = chunk;
 }
 
 void stf::sdb::Cache::update(const time_t deltaTime)
@@ -20,14 +21,14 @@ void stf::sdb::Cache::update(const time_t deltaTime)
         if(i->mHits - i->mCalls > CACHE_REC_ACTIVE_OP) {
             if(i->mIsActive) {
                 ++mSaveCount;
-                i->mChunkRec.save(mChunksFileName, Size.x * i->mChunkRec.mPos.y + i->mChunkRec.mPos.x);
+                i->mChunkRec.save(mChunksFile, mSize.x * i->mChunkRec.mPos.y + i->mChunkRec.mPos.x);
             }
             i->mIsActive = false;
         }
         if(i->mLifeTime < 0) {
             ++mDelOp;
             ++mSaveCount;
-            i->mChunkRec.save(mChunksFileName, Size.x * i->mChunkRec.mPos.y + i->mChunkRec.mPos.x);
+            i->mChunkRec.save(mChunksFile, mSize.x * i->mChunkRec.mPos.y + i->mChunkRec.mPos.x);
             delete i->mChunkRec.mChunk;
             i = mL1.erase(i);
             --mL1Size;
@@ -54,14 +55,14 @@ stf::sdb::ChunkRecord *stf::sdb::Cache::load(const Vec2d &pos)
         }}
 
     ++mCacheMisses;
-    size_t offset = Size.y * pos.y + pos.x;
+    size_t offset = mSize.y * pos.y + pos.x;
 
     for(auto i = mL1.begin(); i != mL1.end(); ++i) {
         if(i->mIsActive == false) {
             ++mLoadCount;
             i->mIsActive = true;
             i->mLifeTime = CACHE_REC_LIFE_TIME;
-            return &i->mChunkRec.load(mChunksFileName, offset);
+            return &i->mChunkRec.load(mChunksFile, offset);
         }}
 
     if(mL1.size() >= mL1Size) {
@@ -76,7 +77,7 @@ stf::sdb::ChunkRecord *stf::sdb::Cache::load(const Vec2d &pos)
                     true});
 
     ++mLoadCount;
-    ChunkRecord *result = &mL1.back().mChunkRec.load(mChunksFileName, offset);
+    ChunkRecord *result = &mL1.back().mChunkRec.load(mChunksFile, offset);
 
     auto t2 = high_resolution_clock::now();
     mLoadT = duration_cast<microseconds>(t2 - t1).count();
@@ -86,11 +87,11 @@ stf::sdb::ChunkRecord *stf::sdb::Cache::load(const Vec2d &pos)
 stf::sdb::ChunkRecord *stf::sdb::Cache::put(const Vec2d &pos, ICell *cell)
 {
     stf::Vec2d chunkBeginPos = pos / stf::Vec2d(mChunk->size().x, mChunk->size().y);
-    size_t offset = Size.y * chunkBeginPos.y + chunkBeginPos.x;
+    size_t offset = mSize.y * chunkBeginPos.y + chunkBeginPos.x;
     for(CacheRecord &i : mL1) {
         if(i.mChunkRec.mPos == chunkBeginPos) {
             i.mChunkRec.mChunk->put(pos, cell);
-            i.mChunkRec.save(mChunksFileName, offset);
+            i.mChunkRec.save(mChunksFile, offset);
             ++mSaveCount;
             return &i.mChunkRec;
         }}

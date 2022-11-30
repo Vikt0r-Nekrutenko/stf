@@ -1,8 +1,7 @@
 #include "chunkrecord.hpp"
 
-stf::sdb::ChunkRecord &stf::sdb::ChunkRecord::load(const std::string &fileName, const size_t offset)
+stf::sdb::ChunkRecord &stf::sdb::ChunkRecord::load(FILE *file, const size_t offset)
 {
-    FILE *file = std::fopen(fileName.c_str(), "r+b");
     size_t seek = sizeof(uint8_t) + sizeof(stf::Vec2d) + mChunk->sizeOfSelf();
     std::fseek(file, offset * seek, SEEK_SET);
     uint8_t isNull = 1;
@@ -22,16 +21,13 @@ stf::sdb::ChunkRecord &stf::sdb::ChunkRecord::load(const std::string &fileName, 
     std::fseek(file, offset * seek + sizeof(uint8_t), SEEK_SET);
     std::fread(&mPos, sizeof(stf::Vec2d), 1, file);
     mChunk->load(file);
-    std::fclose(file);
     return *this;
 }
 
-stf::sdb::ChunkRecord &stf::sdb::ChunkRecord::save(const std::string &fileName, const size_t offset)
+stf::sdb::ChunkRecord &stf::sdb::ChunkRecord::save(FILE *file, const size_t offset)
 {
-    FILE *file = std::fopen(fileName.c_str(), "r+b");
     size_t seek = sizeof(uint8_t) + sizeof(stf::Vec2d) + mChunk->sizeOfSelf();
     std::fseek(file, offset * seek + sizeof(uint8_t) + sizeof(stf::Vec2d), SEEK_SET);
     mChunk->save(file);
-    std::fclose(file);
     return *this;
 }

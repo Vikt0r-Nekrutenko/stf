@@ -24,8 +24,8 @@ class STF_EXPORT Cache
 
     std::list<CacheRecord> mL1;
 
-    const std::string mChunksFileName;
-    const stf::Vec2d Size;
+    FILE *mChunksFile;
+    stf::Vec2d mSize {0,0};
     IChunk *mChunk = nullptr;
     size_t mCacheMisses = 0;
     size_t mCacheHits   = 0;
@@ -39,9 +39,9 @@ class STF_EXPORT Cache
 
 public:
 
-    Cache(const std::string &chunksFileName, const stf::Vec2d &fileSize, IChunk *chunk);
     ~Cache();
 
+    void init(FILE *chunksFile, const stf::Vec2d &fileSize, IChunk *chunk);
     void update(const time_t deltaTime);
 
     ChunkRecord *load(const stf::Vec2d &pos);

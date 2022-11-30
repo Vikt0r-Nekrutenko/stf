@@ -4,14 +4,13 @@
 stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool isRecreate, const std::string &fileName)
     : mChunksFileName{fileName},
       Size{size},
-      mChunk{chunk}
+      mChunk{chunk},
+      mChunksFile{std::fopen(fileName.c_str(), "r+b")}
 {
-    FILE *fileIsEyist = std::fopen(mChunksFileName.c_str(), "r+b");
-    if(fileIsEyist == (FILE*)false || isRecreate) {
+    if(mChunksFile == nullptr || isRecreate) {
         stf::Renderer::log << stf::endl << "Chunks file created!";
-        std::fclose(fileIsEyist);
 
-        FILE *file = std::fopen(mChunksFileName.c_str(), "wb");
+        mChunksFile = std::fopen(mChunksFileName.c_str(), "w+b");
         for(int y = 0; y < size.y; ++y) {
             for(int x = 0; x < size.x; ++x) {
                 stf::Vec2d chunkPos = stf::Vec2d(x,y);
@@ -19,18 +18,23 @@ stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool is
                 uint8_t chunkmem[mChunk->sizeOfSelf()];
                 memset(chunkmem, '.', sizeof(chunkmem));
 
-                std::fwrite(&isNull, sizeof(uint8_t), 1, file);
-                std::fwrite(&chunkPos, sizeof(stf::Vec2d), 1, file);
-                std::fwrite(chunkmem, sizeof(chunkmem), 1, file);
+                std::fwrite(&isNull, sizeof(uint8_t), 1, mChunksFile);
+                std::fwrite(&chunkPos, sizeof(stf::Vec2d), 1, mChunksFile);
+                std::fwrite(chunkmem, sizeof(chunkmem), 1, mChunksFile);
             }
         }
+        mCache.init(mChunksFile, size, chunk);
         ++mCache.saveCount();
-        std::fclose(file);
         return;
     }
     stf::Renderer::log << stf::endl << "Chunks file exist!";
+    mCache.init(mChunksFile, size, chunk);
     ++mCache.saveCount();
-    std::fclose(fileIsEyist);
+}
+
+stf::sdb::ChunkedMap::~ChunkedMap()
+{
+    fclose(mChunksFile);
 }
 
 stf::sdb::IChunk *stf::sdb::ChunkedMap::operator [](const Vec2d &pos)
