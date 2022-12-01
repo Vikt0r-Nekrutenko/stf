@@ -32,6 +32,8 @@ stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool is
     ++mCache.saveCount();
 }
 
+stf::sdb::ChunkedMap::~ChunkedMap() {}
+
 stf::sdb::IChunk *stf::sdb::ChunkedMap::operator [](const Vec2d &pos)
 {
     stf::Vec2d chunkBeginPos = pos / stf::Vec2d(mChunk->size().x, mChunk->size().y);

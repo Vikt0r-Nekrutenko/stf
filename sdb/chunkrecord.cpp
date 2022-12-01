@@ -8,9 +8,9 @@ stf::sdb::ChunkRecord &stf::sdb::ChunkRecord::load(FILE *file, const size_t offs
     std::fread(&isNull, sizeof(uint8_t), 1, file);
 
     if(isNull) {
-//        IChunk *tmp = mChunk->getNew();
-//        delete mChunk;
-//        mChunk = tmp;
+        IChunk *tmp = mChunk->getNew();
+        delete mChunk;
+        mChunk = tmp;
         isNull = 0;
 
         fseek(file, -(long)sizeof(uint8_t), SEEK_CUR);
