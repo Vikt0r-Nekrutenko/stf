@@ -80,12 +80,14 @@ void stf::IRenderer::drawText(const Vec2d& pos, const char *txt)
 
 void stf::IRenderer::drawNumber(const Vec2d& pos, const int n)
 {
-  drawText(pos, std::to_string(n).c_str());
+  char buff[32]; stf::tostr(n, buff);
+  drawText(pos, buff);
 }
 
 void stf::IRenderer::drawNumber(const Vec2d& pos, const double n)
 {
-  drawText(pos, std::to_string(n).c_str());
+  char buff[32]; stf::tostr(n, buff);
+  drawText(pos, buff);
 }
 
 void stf::IRenderer::draw(const Vec2d& pos, const char *format, ...)
