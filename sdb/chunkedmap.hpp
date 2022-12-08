@@ -10,13 +10,16 @@ class STF_EXPORT ChunkedMap
     Cache mCache;
     IChunk *mChunk = nullptr;
     FILE *mChunksFile = nullptr;
+    std::string mFileName;
 
 public:
 
-    const stf::Vec2d Size;
+    stf::Vec2d Size;
 
     ChunkedMap(const stf::Vec2d &size, IChunk *chunk, const bool isRecreate = false, const std::string &fileName = "chunks.dat");
     ~ChunkedMap();
+
+    void dropFile();
 
     IChunk *operator [](const stf::Vec2d &pos);
     stf::sdb::ICell *at(const stf::Vec2d &pos);

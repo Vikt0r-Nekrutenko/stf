@@ -6,6 +6,7 @@ stf::sdb::Cache::~Cache()
         rec.mChunkRec.save(mChunksFile, mSize.x * rec.mChunkRec.mPos.y + rec.mChunkRec.mPos.x);
         delete rec.mChunkRec.mChunk;
     }
+    mL1.clear();
     std::fclose(mChunksFile);
 }
 
@@ -39,6 +40,15 @@ void stf::sdb::Cache::update(const time_t deltaTime)
             ++i;
         }
     }
+}
+
+void stf::sdb::Cache::drop()
+{
+    for(auto &rec : mL1) {
+        delete rec.mChunkRec.mChunk;
+    }
+    mL1.clear();
+    std::fclose(mChunksFile);
 }
 
 stf::sdb::ChunkRecord *stf::sdb::Cache::load(const Vec2d &pos)

@@ -5,6 +5,7 @@ stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool is
     : mCache{},
       mChunk{chunk},
       mChunksFile{std::fopen(fileName.c_str(), "r+b")},
+      mFileName{fileName},
       Size{size}
 {
     if(mChunksFile == 0 || isRecreate) {
@@ -33,6 +34,26 @@ stf::sdb::ChunkedMap::ChunkedMap(const Vec2d &size, IChunk *chunk, const bool is
 }
 
 stf::sdb::ChunkedMap::~ChunkedMap() {}
+
+void stf::sdb::ChunkedMap::dropFile()
+{
+    mCache.drop();
+    mChunksFile = std::fopen(mFileName.c_str(), "w+b");
+    for(int y = 0; y < Size.y; ++y) {
+        for(int x = 0; x < Size.x; ++x) {
+            stf::Vec2d chunkPos = stf::Vec2d(x,y);
+            uint8_t isNull = true;
+            uint8_t chunkmem[mChunk->sizeOfSelf()];
+            memset(chunkmem, '.', sizeof(chunkmem));
+
+            std::fwrite(&isNull, sizeof(uint8_t), 1, mChunksFile);
+            std::fwrite(&chunkPos, sizeof(stf::Vec2d), 1, mChunksFile);
+            std::fwrite(chunkmem, sizeof(chunkmem), 1, mChunksFile);
+        }
+    }
+    mCache.init(mChunksFile, Size, mChunk);
+    ++mCache.saveCount();
+}
 
 stf::sdb::IChunk *stf::sdb::ChunkedMap::operator [](const Vec2d &pos)
 {

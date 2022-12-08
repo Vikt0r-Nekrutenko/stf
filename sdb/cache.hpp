@@ -43,6 +43,7 @@ public:
 
     void init(FILE *chunksFile, const stf::Vec2d &fileSize, IChunk *chunk);
     void update(const time_t deltaTime);
+    void drop();
 
     ChunkRecord *load(const stf::Vec2d &pos);
     ChunkRecord *put(const stf::Vec2d &pos, stf::sdb::ICell *cell);
