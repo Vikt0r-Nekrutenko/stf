@@ -14,10 +14,10 @@ public:
     int getNum(const int min, const int max);
     stf::Vec2d getVecD(const Vec2d& limX, const Vec2d& limY);
     stf::Vec2f getVecF(const Vec2f& limX, const Vec2f& limY);
-    static void setSeed(const uint32_t seed);
+    void setSeed(const uint32_t seed);
 private:
-    static std::random_device rd;
-    static std::default_random_engine eng;
+    std::random_device rd;
+    std::default_random_engine eng = std::default_random_engine(rd());
 };
 }
 #endif // RANDOM_HPP

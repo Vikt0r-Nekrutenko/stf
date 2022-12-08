@@ -1,8 +1,5 @@
 #include "random.hpp"
 
-std::random_device stf::Random::rd;
-std::default_random_engine stf::Random::eng(rd());
-
 float stf::Random::getNum(const float min, const float max)
 {
     std::uniform_real_distribution<float> distr(min, max);

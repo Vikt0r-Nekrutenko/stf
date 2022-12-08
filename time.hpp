@@ -17,6 +17,8 @@ public:
 
     time_t asRaw() const;
 
+    Time& getTimeFromClock(const clock_t &clock);
+
     std::string dateAsString() const;
 
     std::string timeAsString() const;

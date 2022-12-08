@@ -34,6 +34,14 @@ time_t stf::Time::asRaw() const
     return rawdt;
 }
 
+stf::Time &stf::Time::getTimeFromClock(const clock_t &clock)
+{
+    m_hours = (time_t)(clock / 3'600'000);
+    m_minutes = (clock / 60'000) % 60;
+    m_seconds = (clock / 1000) % 60;
+    return *this;
+}
+
 std::string stf::Time::dateAsString() const {
     return std::string(std::to_string(m_year) + "-" +
                        twoDigitsConvert(m_month) + "-" +
