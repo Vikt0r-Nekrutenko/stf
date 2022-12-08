@@ -94,8 +94,6 @@ void stf::SpriteFromBMP::readParams(std::ifstream &file)
     memset(m_rect, '@', m_size.x * m_size.y + 1);
 
     file.seekg(off, std::ios_base::beg);
-
-    std::printf("%d %d %d\n", off, m_size.x, m_size.y);
 }
 
 void stf::SpriteFromBMP::readRect(std::ifstream &file)
@@ -120,7 +118,37 @@ static const char AsciiGradient[] = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\
 static const uint32_t GradientLength = sizeof AsciiGradient;
 static const uint32_t PixPerGrad = 256 / GradientLength;
 
+stf::SpriteFromBMP24AsciiGrad::SpriteFromBMP24AsciiGrad(const char *path) : SpriteFromBMP()
+{
+    std::ifstream file(path, std::ios_base::binary);
+
+    if(file.is_open()) {
+        readParams(file);
+
+        if(m_size != stf::Vec2d(0,0)) {
+            readRect(file);
+        }
+    }
+    file.close();
+}
+
 void stf::SpriteFromBMP24AsciiGrad::readRect(std::ifstream &file)
 {
+    for(int y = m_size.y - 1; y >= 0; --y) {
+        for(int x = 0; x < m_size.x; ++x) {
+            uint8_t r = 0u, g = 0u, b = 0u;
+            file.read((char *)&r, 1);
+            file.read((char *)&g, 1);
+            file.read((char *)&b, 1);
 
+            uint8_t averrgb = (r + g + b) / 3;
+            const uint32_t indx = averrgb / PixPerGrad;
+
+            if(indx < GradientLength) {
+                m_rect[m_size.x * y + x] = AsciiGradient[indx];
+            } else
+                m_rect[m_size.x * y + x] = ' ';
+        }
+        file.seekg(m_size.x % 4, std::ios_base::cur);
+    }
 }

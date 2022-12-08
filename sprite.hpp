@@ -31,6 +31,7 @@ protected:
 class STF_EXPORT SpriteFromBMP : public Sprite
 {
 public:
+    SpriteFromBMP() = default;
     SpriteFromBMP(const char *path);
 
 protected:
@@ -41,6 +42,9 @@ protected:
 
 class STF_EXPORT SpriteFromBMP24AsciiGrad : public SpriteFromBMP
 {
+public:
+    SpriteFromBMP24AsciiGrad(const char *path);
+
 protected:
 
     void readRect(std::ifstream &file);
