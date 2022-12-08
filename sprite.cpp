@@ -113,3 +113,14 @@ void stf::SpriteFromBMP::readRect(std::ifstream &file)
         file.seekg(m_size.x % 4, std::ios_base::cur);
     }
 }
+
+//static const char AsciiShortGradient[] = "@%#*+=-:\"'`. ";
+//static const uint32_t ShortGradienLength = sizeof AsciiShortGradient;
+static const char AsciiGradient[] = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. ";
+static const uint32_t GradientLength = sizeof AsciiGradient;
+static const uint32_t PixPerGrad = 256 / GradientLength;
+
+void stf::SpriteFromBMP24AsciiGrad::readRect(std::ifstream &file)
+{
+
+}

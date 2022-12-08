@@ -13,6 +13,8 @@ class STF_EXPORT Window
     Window();
 
     Window(const Vec2d& size);
+
+    virtual ~Window() = default;
     
     virtual bool onUpdate(const float dt) = 0;
     

@@ -39,6 +39,13 @@ protected:
     void readRect(std::ifstream &file) override;
 };
 
+class STF_EXPORT SpriteFromBMP24AsciiGrad : public SpriteFromBMP
+{
+protected:
+
+    void readRect(std::ifstream &file);
+};
+
 }
 
 #endif // SPRITE_HPP
