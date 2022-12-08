@@ -1,13 +1,7 @@
 #include "random.hpp"
-#include "renderer.hpp"
 
 std::random_device stf::Random::rd;
 std::default_random_engine stf::Random::eng(rd());
-
-stf::Random::Random(const int seed)
-{
-    eng.seed(seed);
-}
 
 float stf::Random::getNum(const float min, const float max)
 {
@@ -33,4 +27,9 @@ stf::Vec2f stf::Random::getVecF(const Vec2f& limX, const Vec2f& limY)
     std::uniform_real_distribution<float> distrX(limX.x, limX.y);
     std::uniform_real_distribution<float> distrY(limY.x, limY.y);
     return Vec2f(distrX(eng), distrY(eng));
+}
+
+void stf::Random::setSeed(const uint32_t seed)
+{
+    eng.seed(seed);
 }
