@@ -205,7 +205,9 @@ void STF_RendererDrawSprite(const STF_Sprite *sprite, const int x, const int y)
             STF_RendererDrawPixel(px + x, py + y, sprite->mPixels[sprite->mWidth * py + px]);
 }
 
-void STF_RendererDrawClippedSprite(STF_Renderer *renderer, const STF_Sprite *sprite, const int px, const int py, const int x1, const int y1, const int x2, const int y2)
+void STF_RendererDrawClippedSprite(const STF_Sprite *sprite, const int px, const int py, const int x1, const int y1, const int x2, const int y2)
 {
-
+    for(int dy = y1; (int)dy < y2 && dy < sprite->mHeight; ++dy)
+        for(int dx = x1; (int)dx < x2 && dx < sprite->mWidth; ++dx)
+            STF_RendererDrawPixel(dx + px, dy + py, sprite->mPixels[sprite->mWidth * dy + dx]);
 }

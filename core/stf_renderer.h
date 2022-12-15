@@ -57,7 +57,7 @@ void STF_EXPORT STF_RendererDrawFloat(const int x, const int y, const float n);
 void STF_EXPORT STF_RendererDraw(const int x, const int y, const char *format, ...);
 
 void STF_EXPORT STF_RendererDrawSprite(const STF_Sprite *sprite, const int x, const int y);
-void STF_EXPORT STF_RendererDrawClippedSprite(STF_Renderer *renderer, const STF_Sprite *sprite, const int px, const int py, const int x1, const int y1, const int x2, const int y2);
+void STF_EXPORT STF_RendererDrawClippedSprite(const STF_Sprite *sprite, const int px, const int py, const int x1, const int y1, const int x2, const int y2);
 
 #ifdef __cplusplus
 }
