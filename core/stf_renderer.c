@@ -4,6 +4,7 @@ static STF_Renderer mRenderer;
 
 void  STF_RendererCreate()
 {
+#ifdef WIN_SYS
     CONSOLE_SCREEN_BUFFER_INFO csbi;
     GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
     mRenderer.mWidth = csbi.srWindow.Right + 1;
@@ -15,6 +16,27 @@ void  STF_RendererCreate()
     GetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
     cursorInfo.bVisible = 0;
     SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
+#else
+    struct winsize ws;
+    int fd;
+
+    fd = open("/dev/tty", O_RDWR);
+    if(fd < 0) err(1, "/dev/tty");
+    if(ioctl(fd,TIOCGWINSZ, &ws) < 0) err(1, "/dev/tty");
+    close(fd);
+
+    mRenderer.mWidth = ws.ws_col;
+    mRenderer.mHeight = ws.ws_row;
+
+    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight * cellRecSize + 1, sizeof(pixel_t));
+
+    for(int i = 0; i < mRenderer.mWidth * mRenderer.mHeight * cellRecSize; i += cellRecSize) {
+        for(int j = 0; j < cellRecSize; ++j)
+            mRenderer.mArray[i + j] = cellRec[j];
+    }
+
+    setCursorVisibility(0);
+#endif
 }
 
 void  STF_RendererDestroy()
