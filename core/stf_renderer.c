@@ -1,4 +1,17 @@
 #include "stf_renderer.h"
+
+#ifndef WIN_SYS
+#include <sys/ioctl.h>
+#include <err.h>
+#endif
+
+#include <stdarg.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
 #include <stdio.h>
 
 static STF_Renderer mRenderer;
