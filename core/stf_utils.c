@@ -16,6 +16,7 @@ void setMode(int want_key);
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 #include <time.h>
 
 void STF_itoa(int n, char *b)
