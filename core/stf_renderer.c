@@ -1,4 +1,5 @@
 #include "stf_renderer.h"
+#include "stf_utils.h"
 
 #ifndef WIN_SYS
 #include <sys/ioctl.h>
@@ -135,6 +136,12 @@ void  STF_RendererDrawText(const int x, const int y, const char *str)
     }
 }
 
-void  STF_RendererDrawInt(const int x, const int y, const int n){}
+void  STF_RendererDrawInt(const int x, const int y, const int n)
+{
+    char buffer[STR_BUFF_SIZE];
+    STF_itoa(n, buffer);
+    STF_RendererDrawText(x, y, buffer);
+}
+
 void  STF_RendererDrawFloat(const int x, const int y, const float n){}
 void  STF_RendererDraw(const int x, const int y, const char *format, ...){}
