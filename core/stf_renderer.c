@@ -83,11 +83,12 @@ void  STF_RendererClear(const char sym)
 
 #ifdef WIN_SYS
     for(int i = 0; i < l; ++i) {
-        mRenderer.mArray[i].Attributes     = STF_Default;
-        mRenderer.mArray[i].Char.AsciiChar = sym;
+        mRenderer.mArray[i].Attributes      = STF_Default;
+        mRenderer.mArray[i].Char.AsciiChar  = sym;
     }
 #else
     int pcol = 3, psym = 8;
+
     for(int i = 0; i < l; ++i) {
         mRenderer.mArray[pcol + (i * cellRecSize)] = STF_Default;
         mRenderer.mArray[psym + (i * cellRecSize)] = sym;
