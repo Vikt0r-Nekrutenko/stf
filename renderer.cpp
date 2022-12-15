@@ -139,3 +139,11 @@ void stf::Renderer::drawFrame(const Vec2d &pos, const Vec2d &size)
     drawPixel({pos.x, pos.y + size.y - 1}, '+');
     drawPixel({pos.x + size.x - 1, pos.y + size.y - 1}, '+');
 }
+
+void stf::Renderer::drawSprite(const Sprite &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
+{
+    if(isOnCenter && pos == Vec2d{0,0}) {
+        pos += Size / 2 - sprite.size() / 2 + offset;
+    }
+    STF_RendererDrawSprite(&sprite.sprite(), pos.x, pos.y);
+}

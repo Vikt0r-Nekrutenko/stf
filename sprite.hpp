@@ -2,7 +2,8 @@
 #define SPRITE_HPP
 
 #include <fstream>
-#include "renderer.hpp"
+#include "vec2d.hpp"
+#include "core/stf_sprites.h"
 
 namespace stf {
 
@@ -12,9 +13,8 @@ public:
     Sprite(const char *path);
     virtual ~Sprite();
 
-    virtual void show(stf::Renderer &renderer, bool isOnCenter = false, Vec2d pos = {0,0}, const stf::Vec2d& offset = {0,0}) const;
-
-    inline const stf::Vec2d Size() const { return { mSprite.mWidth, mSprite.mHeight }; }
+    inline const stf::Vec2d size() const { return { mSprite.mWidth, mSprite.mHeight }; }
+    inline const STF_Sprite& sprite() const { return mSprite; }
 
 protected:
     
