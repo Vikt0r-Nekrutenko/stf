@@ -1,7 +1,5 @@
 #include "renderer.hpp"
 #include <cstdarg>
-#include <cstring>
-#include <string>
 #include "core/stf_renderer.h"
 #include "core/stf_utils.h"
 

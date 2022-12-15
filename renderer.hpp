@@ -2,12 +2,7 @@
 #include <cstdint>
 #include <vector>
 #include "logger.hpp"
-#include "vec2f.hpp"
 #include "vec2d.hpp"
-
-#ifdef WIN_SYS
-#include <windows.h>
-#endif
 
 namespace stf {
 
@@ -60,18 +55,10 @@ class STF_EXPORT Renderer : public IRenderer
 {
   public:
   
-  static Logger log;
+      static Logger log;
 
-  void display() final;
-  void clear(const char sym = ' ') final;
-  void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::Default) final;
-
-  private:
-
-#ifndef WIN_SYS
-  std::vector<uint8_t> m_pixs;
-#else
-  std::vector<CHAR_INFO> m_pixs;
-#endif
+      void display() final;
+      void clear(const char sym = ' ') final;
+      void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::Default) final;
 };
 }
