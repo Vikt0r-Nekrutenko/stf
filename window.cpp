@@ -78,8 +78,6 @@ int stf::Window::run(const int FPS)
 
         renderer.clear();
 
-        renderer.draw({0u, 0u}, "FPS: %f", fps);
-
         if(logIsEnable) {
             uint32_t y = 0;
             for(auto &vec : stf::Renderer::log.stream()) {
@@ -92,6 +90,7 @@ int stf::Window::run(const int FPS)
             }
         }
         if(!onUpdate(dt)) break;
+        renderer.draw({0u, 0u}, "FPS: %f", fps);
 
         renderer.display();
     }

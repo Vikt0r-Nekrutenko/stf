@@ -201,7 +201,7 @@ float STF_Delay(const int framesPerSecond)
     if(dt < 1.0 / ((double)framesPerSecond))
     {
         double sleepTime = (1.0 / ((double)framesPerSecond) - dt) * 1000000.0;
-        usleep(sleepTime * 2);
+        usleep(sleepTime);
     }
 
     if (elpsdTime > 1.0)

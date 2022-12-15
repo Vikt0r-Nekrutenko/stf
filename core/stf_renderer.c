@@ -197,3 +197,22 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
     }
     va_end(vl);
 }
+
+void STF_RendererDrawSprite(const STF_Sprite *sprite, const int x, const int y)
+{
+    for(int py = 0; py < sprite->mHeight; ++py)
+        for(int px = 0; px < sprite->mWidth; ++px)
+            STF_RendererDrawPixel(px + x, py + y, sprite->mPixels[sprite->mWidth * py + px]);
+}
+
+void STF_RendererDrawClippedSprite(const STF_Sprite *sprite, const int px, const int py, const int x1, const int y1, const int x2, const int y2)
+{
+    for(int dy = y1; (int)dy < y2 && dy < sprite->mHeight; ++dy)
+        for(int dx = x1; (int)dx < x2 && dx < sprite->mWidth; ++dx)
+            STF_RendererDrawPixel(dx + px, dy + py, sprite->mPixels[sprite->mWidth * dy + dx]);
+}
+
+STF_Renderer *STF_GetRenderer()
+{
+    return &mRenderer;
+}

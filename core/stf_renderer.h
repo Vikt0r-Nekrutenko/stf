@@ -1,7 +1,7 @@
 #ifndef STF_RENDERER_H
 #define STF_RENDERER_H
 
-#include "global.hpp"
+#include "stf_sprites.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -44,6 +44,7 @@ typedef struct {
     int mHeight;
 } STF_Renderer;
 
+STF_Renderer* STF_EXPORT STF_GetRenderer();
 void STF_EXPORT STF_RendererCreate();
 void STF_EXPORT STF_RendererDestroy();
 void STF_EXPORT STF_RendererDisplay();
@@ -56,8 +57,8 @@ void STF_EXPORT STF_RendererDrawInt(const int x, const int y, const int n);
 void STF_EXPORT STF_RendererDrawFloat(const int x, const int y, const float n);
 void STF_EXPORT STF_RendererDraw(const int x, const int y, const char *format, ...);
 
-//void STF_EXPORT STF_RendererDrawSprite(STF_Renderer *renderer, const STF_Sprite *sprite, const int x, const int y);
-//void STF_EXPORT STF_RendererDrawClippedSprite(STF_Renderer *renderer, const STF_Sprite *sprite, const int px, const int py, const int x1, const int y1, const int x2, const int y2);
+void STF_EXPORT STF_RendererDrawSprite(const STF_Sprite *sprite, const int x, const int y);
+void STF_EXPORT STF_RendererDrawClippedSprite(const STF_Sprite *sprite, const int px, const int py, const int x1, const int y1, const int x2, const int y2);
 
 #ifdef __cplusplus
 }
