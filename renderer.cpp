@@ -4,6 +4,7 @@
 #include <cstring>
 #include <string>
 #include "core/stf_renderer.h"
+#include "core/stf_utils.h"
 
 stf::Logger stf::Renderer::log = stf::Logger();
 
@@ -49,50 +50,50 @@ void stf::IRenderer::drawNumber(const Vec2d& pos, const float n)
 
 void stf::IRenderer::draw(const Vec2d& pos, const char *format, ...)
 {
-  {
-  va_list vl;
-  va_start(vl, format);
-  
-  uint16_t it = 0;
-  for (const char *ptr = format; *ptr != '\0'; ptr++)
-  {
-    if (*ptr == '%')
+    va_list vl;
+    va_start(vl, format);
+
+    uint16_t it = 0;
+    for (const char *ptr = format; *ptr != '\0'; ptr++)
     {
-      ptr++;
-      if (*ptr == 's') 
-      {
-        const char *str = va_arg(vl, const char *);
-        drawText({pos.x + it, pos.y}, str);
-        it += strlen(str);
-      }
-      else if(*ptr == 'd')
-      {
-        int n = va_arg(vl, int);
-        char buff[str_buff_size];
-        drawText({pos.x+it, pos.y}, tostr(n, buff));
-        it += strlen(buff);
-      }
-      else if(*ptr == 'f')
-      {
-        double n = va_arg(vl, double);
-        char buff[str_buff_size];
-        drawText({pos.x+it, pos.y}, tostr(n, buff));
-        it += strlen(buff);
-      }
-      else if(*ptr == 'c')
-      {
-        char sym = (char)va_arg(vl, int);
-        drawPixel({pos.x+it++, pos.y}, sym);
-      }
+        if (*ptr == '%')
+        {
+            ptr++;
+            if (*ptr == 's')
+            {
+                const char *str = va_arg(vl, const char *);
+                drawText({pos.x + it, pos.y}, str);
+                it += strlen(str);
+            }
+            else if(*ptr == 'd')
+            {
+                int n = va_arg(vl, int);
+                char buff[STR_BUFF_SIZE];
+                STF_itoa(n, buff);
+                drawText({pos.x + it, pos.y}, buff);
+                it += strlen(buff);
+            }
+            else if(*ptr == 'f')
+            {
+                double n = va_arg(vl, double);
+                char buff[STR_BUFF_SIZE];
+                STF_ftoa(n, buff);
+                drawText({pos.x + it, pos.y}, buff);
+                it += strlen(buff);
+            }
+            else if(*ptr == 'c')
+            {
+                char sym = (char)va_arg(vl, int);
+                drawPixel({pos.x + it++, pos.y}, sym);
+            }
+        }
+        else
+        {
+            drawPixel({pos.x+it, pos.y}, *ptr);
+            it++;
+        }
     }
-    else
-    {
-      drawPixel({pos.x+it, pos.y}, *ptr);
-      it++;
-    }
-  }
-  va_end(vl);
-}
+    va_end(vl);
 }
 
 void stf::IRenderer::drawLine(Vec2d p1, Vec2d p2, uint8_t sym)
