@@ -64,7 +64,22 @@ void loadBMP24(FILE *file, STF_Sprite *sprite, int *offToPixels)
 
 STF_Sprite  STF_SpriteLoadFromBMP24(const char *fileName)
 {
+    FILE *file = fopen(fileName, "rb");
+    STF_Sprite sprite;
 
+    int offToPixels = 0;
+    loadBMP24(file, &sprite, &offToPixels);
+
+    for(int y = sprite.mHeight - 1; y >= 0; --y) {
+        for(int x = 0; x < sprite.mWidth; ++x) {
+            int pixel = 0u;
+            fread(&pixel, 3, 1, file);
+            sprite.mPixels[sprite.mWidth * y + x] = pixel ? ' ' : '#';
+        }
+        fseek(file, sprite.mWidth % 4, SEEK_CUR);
+    }
+    fclose(file);
+    return sprite;
 }
 
 STF_Sprite  STF_SpriteLoadFromBMP24WB(const char *fileName){}
