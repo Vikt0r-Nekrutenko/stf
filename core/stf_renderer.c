@@ -150,4 +150,50 @@ void  STF_RendererDrawFloat(const int x, const int y, const float n)
     STF_RendererDrawText(x, y, buffer);
 }
 
-void  STF_RendererDraw(const int x, const int y, const char *format, ...){}
+void  STF_RendererDraw(const int x, const int y, const char *format, ...)
+{
+    va_list vl;
+    va_start(vl, format);
+
+    int it = 0;
+    for (const char *ptr = format; *ptr != '\0'; ptr++)
+    {
+        if (*ptr == '%')
+        {
+            ptr++;
+            if (*ptr == 's')
+            {
+                const char *str = va_arg(vl, const char *);
+                STF_RendererDrawText(x + it, y, str);
+                it += strlen(str);
+            }
+            else if(*ptr == 'd')
+            {
+                int n = va_arg(vl, int);
+                char buff[STR_BUFF_SIZE];
+                STF_itoa(n, buff);
+                STF_RendererDrawText(x + it, y, buff);
+                it += strlen(buff);
+            }
+            else if(*ptr == 'f')
+            {
+                double n = va_arg(vl, double);
+                char buff[STR_BUFF_SIZE];
+                STF_ftoa(n, buff);
+                STF_RendererDrawText(x + it, y, buff);
+                it += strlen(buff);
+            }
+            else if(*ptr == 'c')
+            {
+                char sym = (char)va_arg(vl, int);
+                STF_RendererDrawPixel(x + it++, y, sym);
+            }
+        }
+        else
+        {
+            STF_RendererDrawPixel(x + it, y, *ptr);
+            it++;
+        }
+    }
+    va_end(vl);
+}
