@@ -12,9 +12,13 @@ stf::Sprite::~Sprite()
 }
 
 stf::SpriteFromBMP::SpriteFromBMP(const char *path)
-    : Sprite()
 {
     mSprite = STF_SpriteLoadFromBMP24WB(path);
+}
+
+stf::SpriteFromBMP::~SpriteFromBMP()
+{
+    STF_SpriteDestroy(&mSprite);
 }
 
 stf::AnimSpriteFromBMP::AnimSpriteFromBMP(const char *path, const int &clipWidth)

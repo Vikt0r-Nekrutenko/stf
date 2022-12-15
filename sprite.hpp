@@ -22,10 +22,18 @@ protected:
     STF_Sprite mSprite;
 };
 
-class STF_EXPORT SpriteFromBMP : public Sprite
+class STF_EXPORT SpriteFromBMP
 {
 public:
     SpriteFromBMP(const char *path);
+    ~SpriteFromBMP();
+
+    inline const stf::Vec2d size() const { return { mSprite.mWidth, mSprite.mHeight }; }
+    inline const STF_Sprite& sprite() const { return mSprite; }
+
+protected:
+    
+    STF_Sprite mSprite; 
 };
 
 class STF_EXPORT AnimSpriteFromBMP : public SpriteFromBMP
