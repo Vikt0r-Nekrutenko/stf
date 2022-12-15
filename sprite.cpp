@@ -14,14 +14,9 @@ stf::Sprite::~Sprite()
 void stf::Sprite::show(stf::Renderer &renderer, bool isOnCenter, stf::Vec2d pos, const Vec2d &offset) const
 {
     if(isOnCenter && pos == Vec2d{0,0}) {
-        pos += renderer.Size / 2 - m_size / 2 + offset;
+        pos += renderer.Size / 2 - Size() / 2 + offset;
     }
-    for(int y = 0; y < m_size.y; ++y) {
-        for(int x = 0; x < m_size.x; ++x) {
-            renderer.drawPixel(stf::Vec2d(x,y) + pos,
-                               m_rect[m_size.x * y + x] == ',' ? ' ' : m_rect[m_size.x * y + x]);
-        }
-    }
+    STF_RendererDrawSprite(&mSprite, pos.x, pos.y);
 }
 
 void stf::Sprite::readParams(std::ifstream &file)
