@@ -183,3 +183,39 @@ struct timespec diff(struct timespec start, struct timespec end)
     return temp;
 }
 
+double elpsdTime = 0.0, dt = 0.0;
+float fps = 0.f;
+int cntdFrms = 0;
+struct timespec t1, t2;
+
+#define nsecPerSec 1000000000.0
+
+float STF_Delay(const int framesPerSecond)
+{
+    clock_gettime(CLOCK_REALTIME, &t2);
+    dt = diff(t1, t2).tv_nsec / nsecPerSec;
+    clock_gettime(CLOCK_REALTIME, &t1);
+    cntdFrms++;
+    elpsdTime += dt;
+
+    if(dt < 1.0 / ((double)framesPerSecond))
+    {
+        double sleepTime = (1.0 / ((double)framesPerSecond) - dt) * 1000000.0;
+        usleep(sleepTime * 2);
+    }
+
+    if (elpsdTime > 1.0)
+    {
+      fps = (float)cntdFrms * 0.5f + fps * 0.5f;
+      elpsdTime -= 1.0;
+      cntdFrms = 0;
+    }
+
+    return fps;
+}
+
+double STF_GetDeltaTime()
+{
+    return dt;
+}
+
