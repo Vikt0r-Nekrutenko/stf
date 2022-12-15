@@ -17,7 +17,7 @@ stf::SpriteFromBMP::SpriteFromBMP(const char *path)
     mSprite = STF_SpriteLoadFromBMP24WB(path);
 }
 
-stf::AnimSprite::AnimSprite(const char *path, const int &clipWidth)
+stf::AnimSpriteFromBMP::AnimSpriteFromBMP(const char *path, const int &clipWidth)
     : SpriteFromBMP(path)
 {
     m_frames = mSprite.mWidth / clipWidth;

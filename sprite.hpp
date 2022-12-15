@@ -28,10 +28,10 @@ public:
     SpriteFromBMP(const char *path);
 };
 
-class STF_EXPORT AnimSprite : public SpriteFromBMP
+class STF_EXPORT AnimSpriteFromBMP : public SpriteFromBMP
 {
 public:
-    AnimSprite(const char *path, const int &clipWidth);
+    AnimSpriteFromBMP(const char *path, const int &clipWidth);
 
     inline void next() { if(m_curfrm < m_frames - 1u) ++m_curfrm; else m_curfrm = 0u; }
     inline void prev() { if(m_curfrm == 0) m_curfrm = m_frames - 1u; else --m_curfrm; }
@@ -40,6 +40,7 @@ public:
     inline unsigned int clipWidth() const { return m_realWidth; }
 
 private:
+
     unsigned int m_realWidth = 0u;
     unsigned int m_frames = 0u;
     unsigned int m_curfrm = 0u;

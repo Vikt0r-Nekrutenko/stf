@@ -149,7 +149,7 @@ void stf::Renderer::drawSprite(const Sprite &sprite, bool isOnCenter, Vec2d pos,
     STF_RendererDrawSprite(&sprite.sprite(), pos.x, pos.y);
 }
 
-void stf::Renderer::drawAnimatedSprite(const AnimSprite &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
+void stf::Renderer::drawAnimatedSprite(const AnimSpriteFromBMP &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
 {
     if(isOnCenter && pos == Vec2d{0,0}) {
         pos += Size / 2 - Vec2d{sprite.clipWidth(), sprite.size().y} / 2 + offset;
