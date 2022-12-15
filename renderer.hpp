@@ -39,10 +39,10 @@ enum class ColorTable : uint8_t
 class STF_EXPORT IRenderer
 {
 public:
-    const Vec2d Size;
+    Vec2d Size { 0, 0 };
 
-    IRenderer(const Vec2d& size);
-    virtual~IRenderer() = default;
+    IRenderer();
+    virtual~IRenderer();
 
     virtual void display() = 0;
     virtual void clear(const char sym = ' ') = 0;
@@ -61,8 +61,6 @@ class STF_EXPORT Renderer : public IRenderer
   public:
   
   static Logger log;
-
-  Renderer(const Vec2d& size);
 
   void display() final;
   void clear(const char sym = ' ') final;

@@ -3,27 +3,9 @@
 #include <cstdarg>
 #include <cstring>
 #include <string>
+#include "core/stf_renderer.h"
 
 stf::Logger stf::Renderer::log = stf::Logger();
-
-stf::Renderer::Renderer(const Vec2d &size)
-    : IRenderer(size)
-{
-#ifdef WIN_SYS
-    m_pixs = std::vector<CHAR_INFO>(size.x * size.y);
-#else
-    std::string cellRec = "\033[30;40m#";
-    m_pixs = std::vector<uint8_t>(size.x * size.y * cellRec.length());
-    
-    std::string::iterator it = cellRec.begin();
-    for(auto &i : m_pixs) {
-      if(*it == '\0') {
-        it = cellRec.begin();
-      } 
-      i = *it++; 
-    }
-#endif
-}
 
 void stf::Renderer::display()
 {
@@ -66,8 +48,15 @@ void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const ColorTable
 #endif
 }
 
-stf::IRenderer::IRenderer(const Vec2d &size)
-    : Size(size) { }
+stf::IRenderer::IRenderer()
+{
+    STF_RendererCreate();
+}
+
+stf::IRenderer::~IRenderer()
+{
+    STF_RendererDestroy();
+}
 
 void stf::IRenderer::drawText(const Vec2d& pos, const char *txt)
 {
