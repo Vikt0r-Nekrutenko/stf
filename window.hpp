@@ -2,11 +2,18 @@
 #include <unistd.h>
 
 #include "vec2f.hpp"
-#include "input.hpp"
 #include "renderer.hpp"
  
 namespace stf
 {
+
+typedef struct _MouseRecord
+{
+    int type;
+    int x;
+    int y;
+} MouseRecord;
+
 class STF_EXPORT Window
 {
 public:

@@ -21,14 +21,6 @@ enum class MouseInputType
     wheelDown       = 97,
 };
 
-typedef struct _MouseRecord
-{
-    int             unused;
-    MouseInputType  type;
-    int             x;
-    int             y;
-} MouseRecord;
-
 typedef struct _InputRecord
 {
     InputType type;

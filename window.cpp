@@ -72,7 +72,7 @@ int stf::Window::run(const int FPS)
             break;
 
         case STF_INPUTTYPE_MOUSE:
-            mouseEvents(MouseRecord{0, (MouseInputType)rec.stfMouseEvent, rec.cursorX, rec.cursorY});
+            mouseEvents(MouseRecord{rec.stfMouseEvent, rec.cursorX, rec.cursorY});
             break;
         }
 
