@@ -143,5 +143,11 @@ void  STF_RendererDrawInt(const int x, const int y, const int n)
     STF_RendererDrawText(x, y, buffer);
 }
 
-void  STF_RendererDrawFloat(const int x, const int y, const float n){}
+void  STF_RendererDrawFloat(const int x, const int y, const float n)
+{
+    char buffer[STR_BUFF_SIZE];
+    STF_ftoa(n, buffer);
+    STF_RendererDrawText(x, y, buffer);
+}
+
 void  STF_RendererDraw(const int x, const int y, const char *format, ...){}
