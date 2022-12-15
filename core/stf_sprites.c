@@ -82,4 +82,13 @@ STF_Sprite  STF_SpriteLoadFromBMP24(const char *fileName)
     return sprite;
 }
 
-STF_Sprite  STF_SpriteLoadFromBMP24WB(const char *fileName){}
+//static const char AsciiShortGradient[] = "@%#*+=-:\"'`. ";
+//static const uint32_t ShortGradienLength = sizeof AsciiShortGradient;
+static const char AsciiGradient[] = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. ";
+static const int GradientLength = sizeof AsciiGradient;
+static const int PixPerGrad = 256 / GradientLength;
+
+STF_Sprite  STF_SpriteLoadFromBMP24WB(const char *fileName)
+{
+
+}
