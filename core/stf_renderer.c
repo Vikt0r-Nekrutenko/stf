@@ -77,9 +77,22 @@ void  STF_RendererDisplay()
 
 }
 
-void  STF_RendererClear(const pixel_t sym)
+void  STF_RendererClear(const char sym)
 {
+    const int l = mRenderer.mWidth * mRenderer.mHeight;
 
+#ifdef WIN_SYS
+    for(int i = 0; i < l; ++i) {
+        mRenderer.mArray[i].Attributes     = 7;
+        mRenderer.mArray[i].Char.AsciiChar = sym;
+    }
+#else
+    int pcol = 3, psym = 8;
+    for(int i = 0; i < l; ++i) {
+        mRenderer.mArray[pcol + (i * cellRecSize)] = '9';
+        mRenderer.mArray[psym + (i * cellRecSize)] = sym;
+    }
+#endif
 }
 
 void  STF_RendererDrawPixel(const int x, const int y, const pixel_t sym){}

@@ -23,7 +23,7 @@ typedef struct {
 void STF_EXPORT STF_RendererCreate();
 void STF_EXPORT STF_RendererDestroy();
 void STF_EXPORT STF_RendererDisplay();
-void STF_EXPORT STF_RendererClear(const pixel_t sym);
+void STF_EXPORT STF_RendererClear(const char sym);
 
 void STF_EXPORT STF_RendererDrawPixel(const int x, const int y, const pixel_t sym);
 void STF_EXPORT STF_RendererDrawColoredPixel(const int x, const int y, const pixel_t sym, const pixel_t col);
