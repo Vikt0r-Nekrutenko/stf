@@ -30,9 +30,9 @@ public:
     Renderer();
     ~Renderer();
 
-    virtual void display() = 0;
-    virtual void clear(const char sym = ' ') = 0;
-    virtual void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::Default) = 0;
+    virtual void display();
+    virtual void clear(const char sym = ' ');
+    virtual void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::Default);
 
     void drawText(const Vec2d& pos, const char *txt);
     void drawNumber(const Vec2d& pos, const int n);
