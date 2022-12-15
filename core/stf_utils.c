@@ -10,6 +10,8 @@
 #include <unistd.h>
 #include <err.h>
 
+void setMode(int want_key);
+
 #endif
 
 #include <stdlib.h>
@@ -150,3 +152,19 @@ void STF_PollInput(STF_InputRecord *input)
     }
 #endif
 }
+
+#ifndef WIN_SYS
+void setMode(int want_key)
+{
+  static struct termios old, newt;
+    if (!want_key) {
+        tcsetattr(STDIN_FILENO, TCSANOW, &old);
+        return;
+    }
+
+    tcgetattr(STDIN_FILENO, &old);
+    newt = old;
+    newt.c_lflag &= ~(ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+}
+#endif
