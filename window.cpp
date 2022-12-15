@@ -68,7 +68,8 @@ int stf::Window::run(const int FPS)
         case STF_INPUTTYPE_NONE:
             break;
 
-        case STF_INPUTTYPE_KEYBOARD: keyEvents(rec.key);
+        case STF_INPUTTYPE_KEYBOARD: 
+        	keyEvents(rec.key);
             break;
 
         case STF_INPUTTYPE_MOUSE:

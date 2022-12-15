@@ -57,7 +57,7 @@ void  STF_RendererCreate()
     mRenderer.mWidth = ws.ws_col;
     mRenderer.mHeight = ws.ws_row;
 
-    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight * cellRecSize + 1, sizeof(pixel_t));
+    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight * cellRecSize, sizeof(pixel_t));
 
     for(int i = 0; i < mRenderer.mWidth * mRenderer.mHeight * cellRecSize; i += cellRecSize) {
         for(int j = 0; j < cellRecSize; ++j)
@@ -97,7 +97,7 @@ void  STF_RendererClear(const char sym)
     }
 #else
     for(int i = 0; i < l; ++i) {
-        mRenderer.mArray[3 + (i * cellRecSize)] = STF_Default;
+        mRenderer.mArray[3 + (i * cellRecSize)] = '0' + STF_Default;
         mRenderer.mArray[8 + (i * cellRecSize)] = sym;
     }
 #endif
