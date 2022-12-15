@@ -8,10 +8,34 @@ extern "C" {
 #endif
 
 #ifdef WIN_SYS
+
 #include <windows.h>
 #define pixel_t CHAR_INFO
+
+#define STF_Black     0
+#define STF_Red	      12
+#define STF_Green	  10
+#define STF_Yellow    14
+#define STF_Blue      9
+#define STF_Magenta	  13
+#define STF_Cyan      11
+#define STF_White     15
+#define STF_Default	  7
+
 #else
+
 #define pixel_t unsigned char
+
+#define STF_Black     0
+#define STF_Red	      1
+#define STF_Green     2
+#define STF_Yellow    3
+#define STF_Blue      4
+#define STF_Magenta	  5
+#define STF_Cyan      6
+#define STF_White     7
+#define STF_Default	  9
+
 #endif
 
 typedef struct {
