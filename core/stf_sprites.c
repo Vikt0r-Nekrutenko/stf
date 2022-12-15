@@ -15,24 +15,22 @@ void  STF_SpriteSaveAsText(STF_Sprite *sprite, const char *fileName)
     fclose(file);
 }
 
-STF_Sprite  STF_SpriteLoad(const char *fileName)
+void  STF_SpriteLoad(STF_Sprite *sprite, const char *fileName)
 {
     FILE *file = fopen(fileName, "r");
-    STF_Sprite sprite;
     char buff[32];
 
     fgets(buff, sizeof(buff), file);
-    sprite.mWidth = atoi(buff);
+    sprite->mWidth = atoi(buff);
 
     fgets(buff, sizeof(buff), file);
-    sprite.mHeight = atoi(buff);
+    sprite->mHeight = atoi(buff);
 
-    const int spriteLenght = sprite.mWidth * sprite.mHeight;
-    sprite.mPixels = (char*)calloc(spriteLenght, sizeof(char));
-    fread(sprite.mPixels, sizeof(char) * spriteLenght, 1, file);
+    const int spriteLenght = sprite->mWidth * sprite->mHeight;
+    sprite->mPixels = (char*)calloc(spriteLenght, sizeof(char));
+    fread(sprite->mPixels, sizeof(char) * spriteLenght, 1, file);
 
     fclose(file);
-    return sprite;
 }
 
 void loadBMP24(FILE *file, STF_Sprite *sprite, int *offToPixels)
@@ -62,24 +60,22 @@ void loadBMP24(FILE *file, STF_Sprite *sprite, int *offToPixels)
     fseek(file, *offToPixels, SEEK_SET);
 }
 
-STF_Sprite  STF_SpriteLoadFromBMP24(const char *fileName)
+void  STF_SpriteLoadFromBMP24(STF_Sprite *sprite, const char *fileName)
 {
     FILE *file = fopen(fileName, "rb");
-    STF_Sprite sprite;
 
     int offToPixels = 0;
-    loadBMP24(file, &sprite, &offToPixels);
+    loadBMP24(file, sprite, &offToPixels);
 
-    for(int y = sprite.mHeight - 1; y >= 0; --y) {
-        for(int x = 0; x < sprite.mWidth; ++x) {
+    for(int y = sprite->mHeight - 1; y >= 0; --y) {
+        for(int x = 0; x < sprite->mWidth; ++x) {
             int pixel = 0u;
             fread(&pixel, 3, 1, file);
-            sprite.mPixels[sprite.mWidth * y + x] = pixel ? ' ' : '#';
+            sprite->mPixels[sprite->mWidth * y + x] = pixel ? ' ' : '#';
         }
-        fseek(file, sprite.mWidth % 4, SEEK_CUR);
+        fseek(file, sprite->mWidth % 4, SEEK_CUR);
     }
     fclose(file);
-    return sprite;
 }
 
 //static const char AsciiShortGradient[] = "@%#*+=-:\"'`. ";
@@ -88,16 +84,15 @@ static const char AsciiGradient[] = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\
 static const int GradientLength = sizeof AsciiGradient;
 static const int PixPerGrad = 256 / GradientLength;
 
-STF_Sprite  STF_SpriteLoadFromBMP24WB(const char *fileName)
+void STF_SpriteLoadFromBMP24WB(STF_Sprite *sprite, const char *fileName)
 {
     FILE *file = fopen(fileName, "rb");
-    STF_Sprite sprite;
 
     int offToPixels = 0;
-    loadBMP24(file, &sprite, &offToPixels);
+    loadBMP24(file, sprite, &offToPixels);
 
-    for(int y = sprite.mHeight - 1; y >= 0; --y) {
-        for(int x = 0; x < sprite.mWidth; ++x) {
+    for(int y = sprite->mHeight - 1; y >= 0; --y) {
+        for(int x = 0; x < sprite->mWidth; ++x) {
             unsigned char r = 0u, g = 0u, b = 0u;
             fread(&r, 1, 1, file);
             fread(&g, 1, 1, file);
@@ -107,12 +102,11 @@ STF_Sprite  STF_SpriteLoadFromBMP24WB(const char *fileName)
             const int indx = averrgb / PixPerGrad;
 
             if(indx < GradientLength) {
-                sprite.mPixels[sprite.mWidth * y + x] = AsciiGradient[indx];
+                sprite->mPixels[sprite->mWidth * y + x] = AsciiGradient[indx];
             } else
-                sprite.mPixels[sprite.mWidth * y + x] = ' ';
+                sprite->mPixels[sprite->mWidth * y + x] = ' ';
         }
-        fseek(file, sprite.mWidth % 4, SEEK_CUR);
+        fseek(file, sprite->mWidth % 4, SEEK_CUR);
     }
     fclose(file);
-    return sprite;
 }

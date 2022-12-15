@@ -15,9 +15,9 @@ typedef struct {
 
 void STF_EXPORT STF_SpriteDestroy(STF_Sprite *sprite);
 void STF_EXPORT STF_SpriteSaveAsText(STF_Sprite *sprite, const char *fileName);
-STF_Sprite STF_EXPORT STF_SpriteLoad(const char *fileName);
-STF_Sprite STF_EXPORT STF_SpriteLoadFromBMP24(const char *fileName);
-STF_Sprite STF_EXPORT STF_SpriteLoadFromBMP24WB(const char *fileName);
+void STF_EXPORT STF_SpriteLoad(STF_Sprite *sprite, const char *fileName);
+void STF_EXPORT STF_SpriteLoadFromBMP24(STF_Sprite *sprite, const char *fileName);
+void STF_EXPORT STF_SpriteLoadFromBMP24WB(STF_Sprite *sprite, const char *fileName);
 
 #ifdef __cplusplus
 }
