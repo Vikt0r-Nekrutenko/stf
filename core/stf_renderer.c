@@ -104,7 +104,12 @@ void  STF_RendererClear(const char sym)
 #endif
 }
 
-void  STF_RendererDrawPixel(const int x, const int y, const pixel_t sym){}
+void  STF_RendererDrawPixel(const int x, const int y, const char sym)
+{
+    if(x < 0 || y < 0 || x >= mRenderer.mWidth || y >= mRenderer.mHeight)
+        return;
+    mRenderer.mArray[mRenderer.mWidth * y + x].Char.AsciiChar = sym;
+}
 void  STF_RendererDrawColoredPixel(const int x, const int y, const pixel_t sym, const pixel_t col){}
 void  STF_RendererDrawText(const int x, const int y, const char *str){}
 void  STF_RendererDrawInt(const int x, const int y, const int n){}
