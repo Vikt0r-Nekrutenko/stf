@@ -3,32 +3,21 @@
 #include <vector>
 #include "logger.hpp"
 #include "vec2d.hpp"
+#include "core/stf_renderer.h"
 
 namespace stf {
 
 enum class ColorTable : uint8_t
 {
-#ifdef WIN_SYS
-  Black   = 0,
-  Red	    = 12,
-  Green	  = 10,
-  Yellow  = 14,
-  Blue    = 9,
-  Magenta	= 13,
-  Cyan    = 11,
-  White   = 15,
-  Default	= 7
-#else
-  Black   = 0,
-  Red	    = 1,
-  Green	  = 2,
-  Yellow  = 3,
-  Blue    = 4,
-  Magenta	= 5,
-  Cyan    = 6,
-  White   = 7,
-  Default	= 9
-#endif
+  Black     = STF_Black,
+  Red	    = STF_Red,
+  Green     = STF_Green,
+  Yellow    = STF_Yellow,
+  Blue      = STF_Blue,
+  Magenta	= STF_Magenta,
+  Cyan      = STF_Cyan,
+  White     = STF_White,
+  Default	= STF_Default
 };
         
 class STF_EXPORT Renderer
