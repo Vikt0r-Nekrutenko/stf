@@ -1,0 +1,17 @@
+#ifndef STF_UTILS_H
+#define STF_UTILS_H
+
+#include "global.hpp"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+char STF_EXPORT *STF_itoa(int n, char *b);
+char STF_EXPORT *STF_ftoa(float n, char *b);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // STF_UTILS_H
