@@ -90,5 +90,29 @@ static const int PixPerGrad = 256 / GradientLength;
 
 STF_Sprite  STF_SpriteLoadFromBMP24WB(const char *fileName)
 {
+    FILE *file = fopen(fileName, "rb");
+    STF_Sprite sprite;
 
+    int offToPixels = 0;
+    loadBMP24(file, &sprite, &offToPixels);
+
+    for(int y = sprite.mHeight - 1; y >= 0; --y) {
+        for(int x = 0; x < sprite.mWidth; ++x) {
+            unsigned char r = 0u, g = 0u, b = 0u;
+            fread(&r, 1, 1, file);
+            fread(&g, 1, 1, file);
+            fread(&b, 1, 1, file);
+
+            int averrgb = (r + g + b) / 3;
+            const int indx = averrgb / PixPerGrad;
+
+            if(indx < GradientLength) {
+                sprite.mPixels[sprite.mWidth * y + x] = AsciiGradient[indx];
+            } else
+                sprite.mPixels[sprite.mWidth * y + x] = ' ';
+        }
+        fseek(file, sprite.mWidth % 4, SEEK_CUR);
+    }
+    fclose(file);
+    return sprite;
 }
