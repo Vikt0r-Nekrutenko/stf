@@ -95,11 +95,9 @@ void  STF_RendererClear(const char sym)
         mRenderer.mArray[i].Char.AsciiChar  = sym;
     }
 #else
-    int pcol = 3, psym = 8;
-
     for(int i = 0; i < l; ++i) {
-        mRenderer.mArray[pcol + (i * cellRecSize)] = STF_Default;
-        mRenderer.mArray[psym + (i * cellRecSize)] = sym;
+        mRenderer.mArray[3 + (i * cellRecSize)] = STF_Default;
+        mRenderer.mArray[8 + (i * cellRecSize)] = sym;
     }
 #endif
 }
@@ -108,15 +106,24 @@ void  STF_RendererDrawPixel(const int x, const int y, const char sym)
 {
     if(x < 0 || y < 0 || x >= mRenderer.mWidth || y >= mRenderer.mHeight)
         return;
+#ifdef WIN_SYS
     mRenderer.mArray[mRenderer.mWidth * y + x].Char.AsciiChar = sym;
+#else
+    mRenderer.mArray[(mRenderer.mWidth * y + x) * cellRecSize + 8] = sym;
+#endif
 }
 
 void  STF_RendererDrawColoredPixel(const int x, const int y, const char sym, const unsigned char col)
 {
     if(x < 0 || y < 0 || x >= mRenderer.mWidth || y >= mRenderer.mHeight)
         return;
+#ifdef WIN_SYS
     mRenderer.mArray[mRenderer.mWidth * y + x].Char.AsciiChar = sym;
     mRenderer.mArray[mRenderer.mWidth * y + x].Attributes = col;
+#else
+    mRenderer.mArray[(mRenderer.mWidth * y + x) * cellRecSize + 3] = '0' + col;
+    mRenderer.mArray[(mRenderer.mWidth * y + x) * cellRecSize + 8] = sym;
+#endif
 }
 
 void  STF_RendererDrawText(const int x, const int y, const char *str){}
