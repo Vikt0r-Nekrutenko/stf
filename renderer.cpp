@@ -1,5 +1,4 @@
 #include "renderer.hpp"
-#include "utils.hpp"
 #include <cstdarg>
 #include <cstring>
 #include <string>
@@ -89,7 +88,7 @@ void stf::IRenderer::draw(const Vec2d& pos, const char *format, ...)
         }
         else
         {
-            drawPixel({pos.x+it, pos.y}, *ptr);
+            drawPixel({pos.x + it, pos.y}, *ptr);
             it++;
         }
     }
