@@ -74,7 +74,15 @@ void  STF_RendererDestroy()
 
 void  STF_RendererDisplay()
 {
-
+#ifdef WIN_SYS
+    COORD       pos  = { (SHORT)mRenderer.mWidth,(SHORT)mRenderer.mHeight};
+    COORD       zero = { 0,0 };
+    SMALL_RECT  rect = { 0,0, (SHORT)mRenderer.mWidth, (SHORT)mRenderer.mHeight};
+    WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), mRenderer.mArray, pos, zero, &rect);
+#else
+    printf("\033[H");
+    fwrite(mRenderer.mArray, mRenderer.mWidth * mRenderer.mHeight * cellRecSize, 1, stdout);
+#endif
 }
 
 void  STF_RendererClear(const char sym)
