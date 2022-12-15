@@ -26,8 +26,6 @@ void  STF_RendererCreate()
     mRenderer.mHeight = csbi.srWindow.Bottom + 1;
 
     mRenderer.mArray = (pixel_t*)calloc((mRenderer.mWidth * mRenderer.mHeight), sizeof(CHAR_INFO));
-
-
 #else
     struct winsize ws;
     int fd;
@@ -46,9 +44,8 @@ void  STF_RendererCreate()
         for(int j = 0; j < cellRecSize; ++j)
             mRenderer.mArray[i + j] = cellRec[j];
     }
-
-    setCursorVisibility(0);
 #endif
+    setCursorVisibility(0);
 }
 
 void  STF_RendererDestroy()
