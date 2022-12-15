@@ -9,8 +9,8 @@ extern "C" {
 
 #define STR_BUFF_SIZE 32
 
-void STF_EXPORT *STF_itoa(int n, char *b);
-void STF_EXPORT *STF_ftoa(float n, char *b);
+void STF_EXPORT STF_itoa(int n, char *b);
+void STF_EXPORT STF_ftoa(float n, char *b);
 
 #ifdef __cplusplus
 }

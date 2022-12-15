@@ -2,14 +2,13 @@
 #include <stdlib.h>
 #include <string.h>
 
-void STF_EXPORT *STF_itoa(int n, char *b)
+void STF_itoa(int n, char *b)
 {
     int i = 10, t = n, g = 0;
     if (n == 0)
     {
         b[0] = '0';
         b[1] = 0;
-        return b;
     }
     while(t)
     {
@@ -30,7 +29,7 @@ void STF_EXPORT *STF_itoa(int n, char *b)
     }
 }
 
-void STF_EXPORT *STF_ftoa(float n, char *b)
+void STF_ftoa(float n, char *b)
 {
     memset(b, 0, STR_BUFF_SIZE);
     long long inum;
