@@ -20,32 +20,32 @@ void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const ColorTable
     STF_RendererDrawColoredPixel(pos.x, pos.y, sym, (unsigned char)col);
 }
 
-stf::IRenderer::IRenderer()
+stf::Renderer::Renderer()
 {
     STF_RendererCreate();
 }
 
-stf::IRenderer::~IRenderer()
+stf::Renderer::~Renderer()
 {
     STF_RendererDestroy();
 }
 
-void stf::IRenderer::drawText(const Vec2d& pos, const char *txt)
+void stf::Renderer::drawText(const Vec2d& pos, const char *txt)
 {
     STF_RendererDrawText(pos.x, pos.y, txt);
 }
 
-void stf::IRenderer::drawNumber(const Vec2d& pos, const int n)
+void stf::Renderer::drawNumber(const Vec2d& pos, const int n)
 {
     STF_RendererDrawInt(pos.x, pos.y, n);
 }
 
-void stf::IRenderer::drawNumber(const Vec2d& pos, const float n)
+void stf::Renderer::drawNumber(const Vec2d& pos, const float n)
 {
     STF_RendererDrawFloat(pos.x, pos.y, n);
 }
 
-void stf::IRenderer::draw(const Vec2d& pos, const char *format, ...)
+void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
 {
     va_list vl;
     va_start(vl, format);
@@ -93,7 +93,7 @@ void stf::IRenderer::draw(const Vec2d& pos, const char *format, ...)
     va_end(vl);
 }
 
-void stf::IRenderer::drawLine(Vec2d p1, Vec2d p2, uint8_t sym)
+void stf::Renderer::drawLine(Vec2d p1, Vec2d p2, uint8_t sym)
 {
   int steep = std::abs(p2.y - p1.y) > std::abs(p2.x - p1.x);
   if (steep)
@@ -123,7 +123,7 @@ void stf::IRenderer::drawLine(Vec2d p1, Vec2d p2, uint8_t sym)
   }
 }
 
-void stf::IRenderer::drawFrame(const Vec2d &pos, const Vec2d &size)
+void stf::Renderer::drawFrame(const Vec2d &pos, const Vec2d &size)
 {
     for(int y = pos.y; y < pos.y + size.y; ++y) {
         for(int x = pos.x; x < pos.x + size.x; ++x) {

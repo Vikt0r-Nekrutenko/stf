@@ -31,13 +31,15 @@ enum class ColorTable : uint8_t
 #endif
 };
         
-class STF_EXPORT IRenderer
+class STF_EXPORT Renderer
 {
 public:
+
+    static Logger log;
     Vec2d Size { 0, 0 };
 
-    IRenderer();
-    virtual~IRenderer();
+    Renderer();
+    ~Renderer();
 
     virtual void display() = 0;
     virtual void clear(const char sym = ' ') = 0;
@@ -51,14 +53,4 @@ public:
     void drawFrame(const Vec2d& pos, const Vec2d& size);
 };
 
-class STF_EXPORT Renderer : public IRenderer
-{
-  public:
-  
-      static Logger log;
-
-      void display() final;
-      void clear(const char sym = ' ') final;
-      void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::Default) final;
-};
 }
