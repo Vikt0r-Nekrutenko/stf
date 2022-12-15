@@ -27,13 +27,5 @@ protected:
     stf::Renderer renderer;
     stf::Vec2f camera { 0.f, 0.f };
     bool logIsEnable = false;
-    
-private:
-
-    InputRecord getInput() const;
-    #ifndef WIN_SYS
-    void setMode(int want_key) const;
-    int getKey() const;
-    #endif
 };
 }

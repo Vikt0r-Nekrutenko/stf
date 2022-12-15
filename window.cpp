@@ -1,4 +1,5 @@
 #include "window.hpp"
+#include "core/stf_utils.h"
 #include <chrono>
 #include <thread>
 #include <ctime>
@@ -51,43 +52,28 @@ void stf::Window::disableLog()
 
 int stf::Window::run(const int FPS)
 {
-    time_t tE = clock();
-
-    time_t elpsdTime = 0, dt = 0;
     float fps = FPS;
-    size_t cntdFrms = 0ull;
+    double dt = 0.0;
 
     while(true)
     {
-        dt = clock() - tE;
-        tE = clock();
-        cntdFrms++;
-        elpsdTime += dt;
+        fps = STF_Delay(FPS);
+        dt = STF_GetDeltaTime();
 
-        if(dt < 1000 / FPS) {
-            this_thread::sleep_for(milliseconds(1000 / FPS - dt));
-        }
+        STF_InputRecord rec;
+        STF_PollInput(&rec);
 
-        if (elpsdTime / (double) CLOCKS_PER_SEC * 1000.0 > 1000.0)
+        switch (rec.stfInputType)
         {
-            fps = (double)cntdFrms * 0.5 + fps * 0.5;
-            elpsdTime -= CLOCKS_PER_SEC;
-            cntdFrms = 0;
-        }
+        case STF_INPUTTYPE_NONE:
+            break;
 
-        #ifndef WIN_SYS
+        case STF_INPUTTYPE_KEYBOARD: keyEvents(rec.key);
+            break;
 
-        setMode(1);
-
-        #endif
-
-        InputRecord inp = getInput();
-
-        switch (inp.type)
-        {
-        case InputType::none:                                       break;
-        case InputType::keyboard:   keyEvents(inp.keyRecord);       break;
-        case InputType::mouse:      mouseEvents(inp.mouseRecord);   break;
+        case STF_INPUTTYPE_MOUSE:
+            mouseEvents(MouseRecord{0, (MouseInputType)rec.stfMouseEvent, rec.cursorX, rec.cursorY});
+            break;
         }
 
         renderer.clear();
@@ -112,108 +98,3 @@ int stf::Window::run(const int FPS)
 
     return 0;
 }
-
-stf::InputRecord stf::Window::getInput() const
-{
-  InputRecord new_inp;
-  memset(&new_inp, 0, sizeof(new_inp));
-    
-    #ifndef WIN_SYS
-    
-    struct timeval tv;
-    fd_set fs;
-    tv.tv_usec = tv.tv_sec = 0;
-    FD_ZERO(&fs);
-    FD_SET(STDIN_FILENO, &fs);
-    select(STDIN_FILENO + 1, &fs, 0, 0, &tv);
-
-    int key = 0;
-    
-    if (FD_ISSET(STDIN_FILENO, &fs)) {
-        key = getchar();
-        if (key == 27 && getchar() == 91)
-        {
-            new_inp.type = InputType::mouse;
-            new_inp.mouseRecord.unused  = getchar();
-            new_inp.mouseRecord.type    = (MouseInputType)getchar();
-            new_inp.mouseRecord.x       = getchar() - 33;
-            new_inp.mouseRecord.y       = getchar() - 33;
-        }
-        else {
-            new_inp.type      = InputType::keyboard;
-            new_inp.keyRecord = key;
-        }
-        setMode(0);
-    }
-    
-    #else
-
-    HANDLE in = GetStdHandle(STD_INPUT_HANDLE);
-    INPUT_RECORD ir[32];
-    DWORD n;
-
-    GetNumberOfConsoleInputEvents(in, &n);
-    if (n > 0)
-    {
-      ReadConsoleInputA(in, ir, n, &n);
-
-      for (DWORD i = 0; i < n; i++)
-      {
-        switch (ir[i].EventType)
-        {
-        case MOUSE_EVENT:
-        new_inp.type = InputType::mouse;
-        new_inp.mouseRecord.unused = 0;
-        new_inp.mouseRecord.x = ir[i].Event.MouseEvent.dwMousePosition.X;
-        new_inp.mouseRecord.y = ir[i].Event.MouseEvent.dwMousePosition.Y;
-        if (ir[i].Event.MouseEvent.dwButtonState == FROM_LEFT_1ST_BUTTON_PRESSED) new_inp.mouseRecord.type = MouseInputType::leftPressed;
-        else if(ir[i].Event.MouseEvent.dwButtonState == RIGHTMOST_BUTTON_PRESSED) new_inp.mouseRecord.type = MouseInputType::rightPressed;
-        break;
-
-        case KEY_EVENT:
-            if(ir[i].Event.KeyEvent.bKeyDown){
-                new_inp.type = InputType::keyboard;
-                new_inp.keyRecord = ir[i].Event.KeyEvent.uChar.AsciiChar;
-            }
-        break;
-        }
-      }
-    }
-
-    #endif
-    
-    return new_inp;
-}
-
-#ifndef WIN_SYS
-void stf::Window::setMode(int want_key) const
-{
-  static struct termios old, newt;
-	if (!want_key) {
-		tcsetattr(STDIN_FILENO, TCSANOW, &old);
-		return;
-	}
-    
-	tcgetattr(STDIN_FILENO, &old);
-	newt = old;
-	newt.c_lflag &= ~(ICANON | ECHO);
-	tcsetattr(STDIN_FILENO, TCSANOW, &newt);
-}
-
-int stf::Window::getKey() const
-{
-  int c = 0;
-	struct timeval tv;
-	fd_set fs;
-	tv.tv_usec = tv.tv_sec = 0;
-	FD_ZERO(&fs);
-	FD_SET(STDIN_FILENO, &fs);
-	select(STDIN_FILENO + 1, &fs, 0, 0, &tv);
-    
-	if (FD_ISSET(STDIN_FILENO, &fs)) {
-		c = getchar();
-		setMode(0);
-	}
-	return c;
-}
-#endif
