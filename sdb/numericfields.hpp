@@ -2,6 +2,7 @@
 #define NUMERICFIELDS_HPP
 
 #include "basefields.hpp"
+#include "time.hpp"
 
 namespace stf { namespace sdb {
 

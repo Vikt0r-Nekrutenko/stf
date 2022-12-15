@@ -17,7 +17,7 @@ stf::smv::IView* stf::smv::Event::operator ()(IView *sender, const MouseRecord &
     } else throw std::bad_function_call();
 }
 
-stf::smv::IView* stf::smv::Event::operator()(IView *sender, const InputRecord &mr)
+stf::smv::IView* stf::smv::Event::operator()(IView *sender, const char &mr)
 {
     if(m_keyHandler != nullptr) {
         return (sender->*m_keyHandler)(sender, mr);

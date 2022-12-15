@@ -3,6 +3,7 @@
 
 #include "model.hpp"
 #include "basefields.hpp"
+#include "vec2d.hpp"
 #include <stdexcept>
 
 namespace stf { namespace sdb {

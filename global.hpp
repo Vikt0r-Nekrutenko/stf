@@ -14,3 +14,17 @@
 #else
 #  define STF_EXPORT Q_DECL_IMPORT
 #endif
+
+#ifdef __cplusplus
+namespace stf {
+#endif
+
+typedef struct {
+    int type;
+    int x;
+    int y;
+} MouseRecord;
+
+#ifdef __cplusplus
+}
+#endif

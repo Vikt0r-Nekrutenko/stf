@@ -7,13 +7,6 @@
 namespace stf
 {
 
-typedef struct _MouseRecord
-{
-    int type;
-    int x;
-    int y;
-} MouseRecord;
-
 class STF_EXPORT Window
 {
 public:
