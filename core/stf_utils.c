@@ -1,6 +1,22 @@
 #include "stf_utils.h"
+
+#ifdef WIN_SYS
+
+#include <windows.h>
+
+#else
+#include <sys/ioctl.h>
+#include <termios.h>
+#include <err.h>
+
+void setMode(int want_key);
+
+#endif
+
+#include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 void STF_itoa(int n, char *b)
 {
@@ -68,3 +84,138 @@ void STF_ftoa(float n, char *b)
         rpart *= 10.f;
     }
 }
+
+void STF_PollInput(STF_InputRecord *input)
+{
+#ifdef WIN_SYS
+    HANDLE in = GetStdHandle(STD_INPUT_HANDLE);
+    INPUT_RECORD ir[32];
+    memset(input, 0, sizeof(*input));
+    DWORD n;
+
+    GetNumberOfConsoleInputEvents(in, &n);
+    if (n > 0)
+    {
+        ReadConsoleInputA(in, ir, n, &n);
+
+        for (DWORD i = 0; i < n; i++)
+        {
+            switch (ir[i].EventType)
+            {
+            case MOUSE_EVENT:
+                input->stfInputType = STF_INPUTTYPE_MOUSE;
+                input->cursorX = ir[i].Event.MouseEvent.dwMousePosition.X;
+                input->cursorY = ir[i].Event.MouseEvent.dwMousePosition.Y;
+
+                if(ir[i].Event.MouseEvent.dwButtonState == FROM_LEFT_1ST_BUTTON_PRESSED)
+                    input->stfMouseEvent = STF_MOUSE_EVENT_leftPressed;
+                else if(ir[i].Event.MouseEvent.dwButtonState == RIGHTMOST_BUTTON_PRESSED)
+                    input->stfMouseEvent = STF_MOUSE_EVENT_rightPressed;
+            break;
+
+            case KEY_EVENT:
+                if(ir[i].Event.KeyEvent.bKeyDown){
+                    input->stfInputType = STF_INPUTTYPE_KEYBOARD;
+                    input->key = ir[i].Event.KeyEvent.uChar.AsciiChar;
+                }
+            break;
+            }
+        }
+    }
+#else
+    setMode(1);
+    struct timeval tv;
+    fd_set fs;
+    tv.tv_usec = tv.tv_sec = 0;
+    FD_ZERO(&fs);
+    FD_SET(STDIN_FILENO, &fs);
+    select(STDIN_FILENO + 1, &fs, 0, 0, &tv);
+
+    int key = 0;
+
+    if (FD_ISSET(STDIN_FILENO, &fs))
+    {
+        key = getchar();
+        if (key == 27 && getchar() == 91)
+        {
+            input->stfInputType  = STF_INPUTTYPE_MOUSE;
+            int input_unused     = getchar();
+            input->stfMouseEvent = getchar();
+            input->cursorX       = getchar() - 33;
+            input->cursorY       = getchar() - 33;
+        }
+        else
+        {
+            input->stfInputType = STF_INPUTTYPE_KEYBOARD;
+            input->key          = key;
+        }
+        setMode(0);
+    }
+#endif
+}
+
+#ifndef WIN_SYS
+void setMode(int want_key)
+{
+  static struct termios old, newt;
+    if (!want_key) {
+        tcsetattr(STDIN_FILENO, TCSANOW, &old);
+        return;
+    }
+
+    tcgetattr(STDIN_FILENO, &old);
+    newt = old;
+    newt.c_lflag &= ~(ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &newt);
+}
+#endif
+
+struct timespec diff(struct timespec start, struct timespec end)
+{
+    struct timespec temp;
+    if ((end.tv_nsec - start.tv_nsec) < 0) {
+        temp.tv_sec = end.tv_sec - start.tv_sec - 1;
+        temp.tv_nsec = 1000000000 + end.tv_nsec - start.tv_nsec;
+    } else {
+        temp.tv_sec = end.tv_sec - start.tv_sec;
+        temp.tv_nsec = end.tv_nsec - start.tv_nsec;
+    }
+    return temp;
+}
+
+double elpsdTime = 0.0, dt = 0.0;
+float fps = 0.f;
+int cntdFrms = 0;
+struct timespec t1, t2;
+
+#define nsecPerSec 1000000000.0
+
+float STF_Delay(const int framesPerSecond)
+{
+    clock_gettime(CLOCK_REALTIME, &t2);
+    dt = diff(t1, t2).tv_nsec / nsecPerSec;
+    clock_gettime(CLOCK_REALTIME, &t1);
+    cntdFrms++;
+    elpsdTime += dt;
+
+    if(dt < 1.0 / ((double)framesPerSecond))
+    {
+        double sleepTime = (1.0 / ((double)framesPerSecond) - dt) * 1000000.0;
+        usleep(sleepTime * 2);
+    }
+
+    if (elpsdTime > 1.0)
+    {
+      fps = (float)cntdFrms * 0.5f + fps * 0.5f;
+      elpsdTime -= 1.0;
+      cntdFrms = 0;
+    }
+
+    return fps;
+}
+
+double STF_GetDeltaTime()
+{
+    return dt;
+}
+
