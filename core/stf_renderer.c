@@ -68,7 +68,8 @@ void  STF_RendererCreate()
 
 void  STF_RendererDestroy()
 {
-
+    setCursorVisibility(1);
+    free(mRenderer.mArray);
 }
 
 void  STF_RendererDisplay()
