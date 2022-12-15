@@ -9,43 +9,17 @@ stf::Logger stf::Renderer::log = stf::Logger();
 
 void stf::Renderer::display()
 {
-#ifdef WIN_SYS
-    SMALL_RECT rect = {0,0, (SHORT)Size.x, (SHORT)Size.y};
-    WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), m_pixs.data(), {(SHORT)Size.x,(SHORT)Size.y}, {0,0}, &rect);
-#else
-    printf("\033[H");
-    fwrite(m_pixs.data(), m_pixs.size(), 1, stdout);
-#endif
+    STF_RendererDisplay();
 }
 
 void stf::Renderer::clear(const char sym)
 {
-#ifdef WIN_SYS
-    for(auto& p : m_pixs) {
-        p.Attributes = 7;
-        p.Char.AsciiChar = sym;
-    }
-#else
-    uint32_t pcol = 3, psym = 8;
-    for(uint32_t i = 0; i < Size.x*Size.y; ++i) {
-      m_pixs.at(pcol + (i*9)) = '0';
-      m_pixs.at(psym + (i*9)) = sym;
-    }
-    //memset(m_pixs.data(), sym, m_pixs.size());
-#endif
+    STF_RendererClear(sym);
 }
 
 void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const ColorTable& col)
 {
-#ifdef WIN_SYS
-    if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
-    m_pixs.at(Size.x * pos.y + pos.x).Char.AsciiChar = sym;
-    m_pixs.at(Size.x * pos.y + pos.x).Attributes = WORD(col);
-#else
-    if(pos.x < 0 || pos.y < 0 || pos.x >= Size.x || pos.y >= Size.y) return;
-    m_pixs.at((Size.x * pos.y + pos.x)*9 + 3) = char('0'+(uint8_t)col);
-    m_pixs.at((Size.x * pos.y + pos.x)*9 + 8) = sym;
-#endif
+    STF_RendererDrawColoredPixel(pos.x, pos.y, sym, (unsigned char)col);
 }
 
 stf::IRenderer::IRenderer()
@@ -60,23 +34,17 @@ stf::IRenderer::~IRenderer()
 
 void stf::IRenderer::drawText(const Vec2d& pos, const char *txt)
 {
-  int len = strlen(txt);
-  for(int i = 0; i < len; i++)
-  {
-    drawPixel({pos.x + i, pos.y}, txt[i]);
-  }
+    STF_RendererDrawText(pos.x, pos.y, txt);
 }
 
 void stf::IRenderer::drawNumber(const Vec2d& pos, const int n)
 {
-  char buff[32]; stf::tostr(n, buff);
-  drawText(pos, buff);
+    STF_RendererDrawInt(pos.x, pos.y, n);
 }
 
-void stf::IRenderer::drawNumber(const Vec2d& pos, const double n)
+void stf::IRenderer::drawNumber(const Vec2d& pos, const float n)
 {
-  char buff[32]; stf::tostr(n, buff);
-  drawText(pos, buff);
+    STF_RendererDrawFloat(pos.x, pos.y, n);
 }
 
 void stf::IRenderer::draw(const Vec2d& pos, const char *format, ...)
