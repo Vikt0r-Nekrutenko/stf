@@ -17,7 +17,6 @@
 
 #ifdef __cplusplus
 namespace stf {
-#endif
 
 typedef struct {
     int type;
@@ -25,6 +24,5 @@ typedef struct {
     int y;
 } MouseRecord;
 
-#ifdef __cplusplus
 }
 #endif
