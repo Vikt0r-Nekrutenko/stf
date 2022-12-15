@@ -1,4 +1,17 @@
 #include "stf_utils.h"
+
+#ifdef WIN_SYS
+
+#include <windows.h>
+
+#else
+#include <sys/ioctl.h>
+#include <termios.h>
+#include <unistd.h>
+#include <err.h>
+
+#endif
+
 #include <stdlib.h>
 #include <string.h>
 
@@ -67,4 +80,73 @@ void STF_ftoa(float n, char *b)
         b[++pointpos] = (int)(rpart * 10.f) % 10 + '0';
         rpart *= 10.f;
     }
+}
+
+void STF_PollInput(STF_InputRecord *input)
+{
+#ifdef WIN_SYS
+    HANDLE in = GetStdHandle(STD_INPUT_HANDLE);
+    INPUT_RECORD ir[32];
+    memset(input, 0, sizeof(*input));
+    DWORD n;
+
+    GetNumberOfConsoleInputEvents(in, &n);
+    if (n > 0)
+    {
+        ReadConsoleInputA(in, ir, n, &n);
+
+        for (DWORD i = 0; i < n; i++)
+        {
+            switch (ir[i].EventType)
+            {
+            case MOUSE_EVENT:
+                input->stfInputType = STF_INPUTTYPE_MOUSE;
+                input->cursorX = ir[i].Event.MouseEvent.dwMousePosition.X;
+                input->cursorY = ir[i].Event.MouseEvent.dwMousePosition.Y;
+
+                if(ir[i].Event.MouseEvent.dwButtonState == FROM_LEFT_1ST_BUTTON_PRESSED)
+                    input->stfMouseEvent = STF_MOUSE_EVENT_leftPressed;
+                else if(ir[i].Event.MouseEvent.dwButtonState == RIGHTMOST_BUTTON_PRESSED)
+                    input->stfMouseEvent = STF_MOUSE_EVENT_rightPressed;
+            break;
+
+            case KEY_EVENT:
+                if(ir[i].Event.KeyEvent.bKeyDown){
+                    input->stfInputType = STF_INPUTTYPE_KEYBOARD;
+                    input->key = ir[i].Event.KeyEvent.uChar.AsciiChar;
+                }
+            break;
+            }
+        }
+    }
+#else
+    setMode(1);
+    struct timeval tv;
+    fd_set fs;
+    tv.tv_usec = tv.tv_sec = 0;
+    FD_ZERO(&fs);
+    FD_SET(STDIN_FILENO, &fs);
+    select(STDIN_FILENO + 1, &fs, 0, 0, &tv);
+
+    int key = 0;
+
+    if (FD_ISSET(STDIN_FILENO, &fs))
+    {
+        key = getchar();
+        if (key == 27 && getchar() == 91)
+        {
+            input->stfInputType  = STF_INPUTTYPE_MOUSE;
+            int input_unused     = getchar();
+            input->stfMouseEvent = getchar();
+            input->cursorX       = getchar() - 33;
+            input->cursorY       = getchar() - 33;
+        }
+        else
+        {
+            input->stfInputType = STF_INPUTTYPE_KEYBOARD;
+            input->key          = key;
+        }
+        setMode(0);
+    }
+#endif
 }
