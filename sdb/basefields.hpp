@@ -2,7 +2,6 @@
 #define BASEFIELDS_H
 
 #include "model.hpp"
-#include "utils.hpp"
 #include <cstring>
 
 

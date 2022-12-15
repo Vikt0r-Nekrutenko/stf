@@ -1,9 +1,7 @@
 #ifndef IVIEW_HPP
 #define IVIEW_HPP
 
-#include "fieldsallocator.hpp"
 #include "renderer.hpp"
-#include "input.hpp"
 #include "box.hpp"
 
 namespace stf { namespace smv {
