@@ -1,6 +1,18 @@
 #include "stf_renderer.h"
+#include <stdio.h>
 
 static STF_Renderer mRenderer;
+
+void setCursorVisibility(char visibility)
+{
+#ifdef WIN_SYS
+
+#else
+    if(visibility)
+        system("stty echo");
+    printf("\33[?25%c\33[?1000%c", (!visibility ? 'l' : 'h'), (!visibility ? 'h' : 'l'));
+#endif
+}
 
 void  STF_RendererCreate()
 {
