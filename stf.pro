@@ -12,6 +12,7 @@ INCLUDEPATH += sdb
 
 SOURCES += \
     core/stf_renderer.c \
+    core/stf_sprites.c \
     core/stf_utils.c \
     smv/*.cpp \
     sdb/*.cpp \
@@ -19,6 +20,7 @@ SOURCES += \
 
 HEADERS += \
     core/stf_renderer.h \
+    core/stf_sprites.h \
     core/stf_utils.h \
     smv/*.hpp \
     sdb/*.hpp \
