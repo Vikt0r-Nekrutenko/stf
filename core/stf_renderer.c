@@ -4,7 +4,17 @@ static STF_Renderer mRenderer;
 
 void  STF_RendererCreate()
 {
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
+    mRenderer.mWidth = csbi.srWindow.Right + 1;
+    mRenderer.mHeight = csbi.srWindow.Bottom + 1;
 
+    mRenderer.mArray = (pixel_t*)calloc((mRenderer.mWidth * mRenderer.mHeight), sizeof(CHAR_INFO));
+
+    CONSOLE_CURSOR_INFO cursorInfo;
+    GetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
+    cursorInfo.bVisible = 0;
+    SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
 }
 
 void  STF_RendererDestroy()
