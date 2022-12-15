@@ -1,5 +1,6 @@
 #include "renderer.hpp"
 #include <cstdarg>
+#include <cstring>
 #include "core/stf_utils.h"
 
 stf::Logger stf::Renderer::log = stf::Logger();
