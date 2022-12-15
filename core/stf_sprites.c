@@ -1,6 +1,7 @@
 #include "stf_sprites.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include <assert.h>
 
 void  STF_SpriteDestroy(STF_Sprite *sprite)
 {
@@ -34,5 +35,36 @@ STF_Sprite  STF_SpriteLoad(const char *fileName)
     return sprite;
 }
 
-STF_Sprite  STF_SpriteLoadFromBMP24(const char *fileName){}
+void loadBMP24(FILE *file, STF_Sprite *sprite, int *offToPixels)
+{
+    int bitCount = 0;
+    fseek(file, 0xa, SEEK_SET);
+    fread(offToPixels, 4, 1, file);
+
+    fseek(file, 0x12, SEEK_SET);
+    int w = 0, h = 0;
+    fread(&w, 4, 1, file);
+    fread(&h, 4, 1, file);
+
+    fseek(file, 0x1c, SEEK_SET);
+    fread(&bitCount, 2, 1, file);
+
+    assert(bitCount == 24);
+
+    if(sprite->mWidth != w && sprite->mHeight != h)
+    {
+        sprite->mWidth = w;
+        sprite->mHeight = h;
+
+        const int spriteLenght = sprite->mWidth * sprite->mHeight + 1;
+        sprite->mPixels = (char*)calloc(spriteLenght, sizeof(char));
+    }
+    fseek(file, *offToPixels, SEEK_SET);
+}
+
+STF_Sprite  STF_SpriteLoadFromBMP24(const char *fileName)
+{
+
+}
+
 STF_Sprite  STF_SpriteLoadFromBMP24WB(const char *fileName){}
