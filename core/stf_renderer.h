@@ -1,0 +1,67 @@
+#ifndef STF_RENDERER_H
+#define STF_RENDERER_H
+
+#include "global.hpp"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifdef WIN_SYS
+
+#include <windows.h>
+#define pixel_t CHAR_INFO
+
+#define STF_Black     0
+#define STF_Red	      12
+#define STF_Green	  10
+#define STF_Yellow    14
+#define STF_Blue      9
+#define STF_Magenta	  13
+#define STF_Cyan      11
+#define STF_White     15
+#define STF_Default	  7
+
+#else
+
+#define pixel_t unsigned char
+
+#define STF_Black     0
+#define STF_Red	      1
+#define STF_Green     2
+#define STF_Yellow    3
+#define STF_Blue      4
+#define STF_Magenta	  5
+#define STF_Cyan      6
+#define STF_White     7
+#define STF_Default	  9
+
+#endif
+
+typedef struct {
+    pixel_t *mArray;
+    int mWidth;
+    int mHeight;
+} STF_Renderer;
+
+void STF_EXPORT STF_RendererCreate();
+void STF_EXPORT STF_RendererDestroy();
+void STF_EXPORT STF_RendererDisplay();
+void STF_EXPORT STF_RendererClear(const char sym);
+
+void STF_EXPORT STF_RendererDrawPixel(const int x, const int y, const char sym);
+void STF_EXPORT STF_RendererDrawColoredPixel(const int x, const int y, const char sym, const unsigned char col);
+void STF_EXPORT STF_RendererDrawText(const int x, const int y, const char *str);
+void STF_EXPORT STF_RendererDrawInt(const int x, const int y, const int n);
+void STF_EXPORT STF_RendererDrawFloat(const int x, const int y, const float n);
+void STF_EXPORT STF_RendererDraw(const int x, const int y, const char *format, ...);
+
+//void STF_EXPORT STF_RendererDrawSprite(STF_Renderer *renderer, const STF_Sprite *sprite, const int x, const int y);
+//void STF_EXPORT STF_RendererDrawClippedSprite(STF_Renderer *renderer, const STF_Sprite *sprite, const int px, const int py, const int x1, const int y1, const int x2, const int y2);
+
+#ifdef __cplusplus
+}
+#endif
+
+
+#endif // STF_RENDERER_H

@@ -11,11 +11,15 @@ INCLUDEPATH += sdb
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    core/stf_renderer.c \
+    core/stf_utils.c \
     smv/*.cpp \
     sdb/*.cpp \
     *.cpp \
 
 HEADERS += \
+    core/stf_renderer.h \
+    core/stf_utils.h \
     smv/*.hpp \
     sdb/*.hpp \
     *.hpp \

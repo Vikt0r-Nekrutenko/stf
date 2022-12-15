@@ -2,7 +2,6 @@
 #define IMODEL_H
 
 #include "global.hpp"
-#include "input.hpp"
 
 namespace stf { namespace smv {
 

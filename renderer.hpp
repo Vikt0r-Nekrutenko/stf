@@ -2,78 +2,44 @@
 #include <cstdint>
 #include <vector>
 #include "logger.hpp"
-#include "vec2f.hpp"
 #include "vec2d.hpp"
-
-#ifdef WIN_SYS
-#include <windows.h>
-#endif
+#include "core/stf_renderer.h"
 
 namespace stf {
 
 enum class ColorTable : uint8_t
 {
-#ifdef WIN_SYS
-  Black   = 0,
-  Red	    = 12,
-  Green	  = 10,
-  Yellow  = 14,
-  Blue    = 9,
-  Magenta	= 13,
-  Cyan    = 11,
-  White   = 15,
-  Default	= 7
-#else
-  Black   = 0,
-  Red	    = 1,
-  Green	  = 2,
-  Yellow  = 3,
-  Blue    = 4,
-  Magenta	= 5,
-  Cyan    = 6,
-  White   = 7,
-  Default	= 9
-#endif
+  Black     = STF_Black,
+  Red	    = STF_Red,
+  Green     = STF_Green,
+  Yellow    = STF_Yellow,
+  Blue      = STF_Blue,
+  Magenta	= STF_Magenta,
+  Cyan      = STF_Cyan,
+  White     = STF_White,
+  Default	= STF_Default
 };
         
-class STF_EXPORT IRenderer
+class STF_EXPORT Renderer
 {
 public:
-    const Vec2d Size;
 
-    IRenderer(const Vec2d& size);
-    virtual~IRenderer() = default;
+    static Logger log;
+    Vec2d Size { 0, 0 };
 
-    virtual void display() = 0;
-    virtual void clear(const char sym = ' ') = 0;
-    virtual void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::Default) = 0;
+    Renderer();
+    ~Renderer();
+
+    virtual void display();
+    virtual void clear(const char sym = ' ');
+    virtual void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::Default);
 
     void drawText(const Vec2d& pos, const char *txt);
     void drawNumber(const Vec2d& pos, const int n);
-    void drawNumber(const Vec2d& pos, const double n);
+    void drawNumber(const Vec2d& pos, const float n);
     void draw(const Vec2d& pos, const char *format, ...);
     void drawLine(Vec2d p1, Vec2d p2, uint8_t sym);
     void drawFrame(const Vec2d& pos, const Vec2d& size);
 };
 
-class STF_EXPORT Renderer : public IRenderer
-{
-  public:
-  
-  static Logger log;
-
-  Renderer(const Vec2d& size);
-
-  void display() final;
-  void clear(const char sym = ' ') final;
-  void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::Default) final;
-
-  private:
-
-#ifndef WIN_SYS
-  std::vector<uint8_t> m_pixs;
-#else
-  std::vector<CHAR_INFO> m_pixs;
-#endif
-};
 }

@@ -2,14 +2,13 @@
 #define EVENT_HPP
 
 #include "global.hpp"
-#include "input.hpp"
 
 namespace stf { namespace smv {
 
 class IView;
 
 typedef IView*(IView::*TMouseEventHandler)(IView* sender, const MouseRecord&);
-typedef IView*(IView::*TKeyEventHandler)(IView* sender, const InputRecord&);
+typedef IView*(IView::*TKeyEventHandler)(IView* sender, const char&);
 
 class STF_EXPORT Event
 {
@@ -21,7 +20,7 @@ public:
     inline void operator =(const TKeyEventHandler handler) { m_keyHandler = handler; }
 
     IView* operator()(IView* sender, const MouseRecord& mr);
-    IView* operator()(IView* sender, const InputRecord& mr);
+    IView* operator()(IView* sender, const char& mr);
 
 private:
     TMouseEventHandler m_mouseHandler = nullptr;

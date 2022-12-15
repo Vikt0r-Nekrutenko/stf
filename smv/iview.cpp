@@ -1,6 +1,8 @@
 #include "iview.hpp"
+#include "core/stf_utils.h"
 #include "imodel.hpp"
 #include <functional>
+#include "fieldsallocator.hpp"
 
 uint32_t stf::smv::IView::m_offset = 0xffffffff;
 stf::sdb::DynamicFieldsAllocator _viewAllocator;
@@ -38,17 +40,17 @@ stf::smv::IView* stf::smv::IView::mouseEventsHandler(const stf::MouseRecord& mr)
     if(control->isOverlapped({mr.x, mr.y})) {
       try {
         switch(mr.type) {
-        case MouseInputType::leftPressed:
+        case STF_MOUSE_EVENT_leftPressed:
             return control->onClickHandler(this, mr);
-        case MouseInputType::rightPressed:
+        case STF_MOUSE_EVENT_rightPressed:
             return control->onClickHandler(this, mr);
-        case MouseInputType::wheelPressed:
+        case STF_MOUSE_EVENT_wheelPressed:
             return control->onClickHandler(this, mr);
-        case MouseInputType::buttonReleased:
+        case STF_MOUSE_EVENT_buttonReleased:
             break;
-        case MouseInputType::wheelUp:
+        case STF_MOUSE_EVENT_wheelUp:
             break;
-        case MouseInputType::wheelDown:
+        case STF_MOUSE_EVENT_wheelDown:
             break;
         }
       } catch (const std::bad_function_call& ex) { }

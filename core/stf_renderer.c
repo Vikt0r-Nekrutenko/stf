@@ -1,0 +1,199 @@
+#include "stf_renderer.h"
+#include "stf_utils.h"
+
+#ifndef WIN_SYS
+#include <sys/ioctl.h>
+#include <err.h>
+#endif
+
+#include <stdarg.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+#include <stdio.h>
+
+#ifndef WIN_SYS
+char cellRec[] = "\33[30;40m#";
+int cellRecSize = sizeof(cellRec);
+#endif
+
+static STF_Renderer mRenderer;
+
+void setCursorVisibility(char visibility)
+{
+#ifdef WIN_SYS
+    CONSOLE_CURSOR_INFO cursorInfo;
+    GetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
+    cursorInfo.bVisible = visibility;
+    SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &cursorInfo);
+#else
+    if(visibility)
+        system("stty echo");
+    printf("\33[?25%c\33[?1000%c", (!visibility ? 'l' : 'h'), (!visibility ? 'h' : 'l'));
+#endif
+}
+
+void  STF_RendererCreate()
+{
+#ifdef WIN_SYS
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
+    mRenderer.mWidth = csbi.srWindow.Right + 1;
+    mRenderer.mHeight = csbi.srWindow.Bottom + 1;
+
+    mRenderer.mArray = (pixel_t*)calloc((mRenderer.mWidth * mRenderer.mHeight), sizeof(CHAR_INFO));
+#else
+    struct winsize ws;
+    int fd;
+
+    fd = open("/dev/tty", O_RDWR);
+    if(fd < 0) err(1, "/dev/tty");
+    if(ioctl(fd,TIOCGWINSZ, &ws) < 0) err(1, "/dev/tty");
+    close(fd);
+
+    mRenderer.mWidth = ws.ws_col;
+    mRenderer.mHeight = ws.ws_row;
+
+    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight * cellRecSize + 1, sizeof(pixel_t));
+
+    for(int i = 0; i < mRenderer.mWidth * mRenderer.mHeight * cellRecSize; i += cellRecSize) {
+        for(int j = 0; j < cellRecSize; ++j)
+            mRenderer.mArray[i + j] = cellRec[j];
+    }
+#endif
+    setCursorVisibility(0);
+}
+
+void  STF_RendererDestroy()
+{
+    setCursorVisibility(1);
+    free(mRenderer.mArray);
+}
+
+void  STF_RendererDisplay()
+{
+#ifdef WIN_SYS
+    COORD       pos  = { (SHORT)mRenderer.mWidth,(SHORT)mRenderer.mHeight};
+    COORD       zero = { 0,0 };
+    SMALL_RECT  rect = { 0,0, (SHORT)mRenderer.mWidth, (SHORT)mRenderer.mHeight};
+    WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), mRenderer.mArray, pos, zero, &rect);
+#else
+    printf("\033[H");
+    fwrite(mRenderer.mArray, mRenderer.mWidth * mRenderer.mHeight * cellRecSize, 1, stdout);
+#endif
+}
+
+void  STF_RendererClear(const char sym)
+{
+    const int l = mRenderer.mWidth * mRenderer.mHeight;
+
+#ifdef WIN_SYS
+    for(int i = 0; i < l; ++i) {
+        mRenderer.mArray[i].Attributes      = STF_Default;
+        mRenderer.mArray[i].Char.AsciiChar  = sym;
+    }
+#else
+    for(int i = 0; i < l; ++i) {
+        mRenderer.mArray[3 + (i * cellRecSize)] = STF_Default;
+        mRenderer.mArray[8 + (i * cellRecSize)] = sym;
+    }
+#endif
+}
+
+void  STF_RendererDrawPixel(const int x, const int y, const char sym)
+{
+    if(x < 0 || y < 0 || x >= mRenderer.mWidth || y >= mRenderer.mHeight)
+        return;
+#ifdef WIN_SYS
+    mRenderer.mArray[mRenderer.mWidth * y + x].Char.AsciiChar = sym;
+#else
+    mRenderer.mArray[(mRenderer.mWidth * y + x) * cellRecSize + 8] = sym;
+#endif
+}
+
+void  STF_RendererDrawColoredPixel(const int x, const int y, const char sym, const unsigned char col)
+{
+    if(x < 0 || y < 0 || x >= mRenderer.mWidth || y >= mRenderer.mHeight)
+        return;
+#ifdef WIN_SYS
+    mRenderer.mArray[mRenderer.mWidth * y + x].Char.AsciiChar = sym;
+    mRenderer.mArray[mRenderer.mWidth * y + x].Attributes = col;
+#else
+    mRenderer.mArray[(mRenderer.mWidth * y + x) * cellRecSize + 3] = '0' + col;
+    mRenderer.mArray[(mRenderer.mWidth * y + x) * cellRecSize + 8] = sym;
+#endif
+}
+
+void  STF_RendererDrawText(const int x, const int y, const char *str)
+{
+    int n = 0;
+    const char *ptr = str;
+    while(*ptr != 0) {
+        STF_RendererDrawPixel(x + n++, y, *ptr++);
+    }
+}
+
+void  STF_RendererDrawInt(const int x, const int y, const int n)
+{
+    char buffer[STR_BUFF_SIZE];
+    STF_itoa(n, buffer);
+    STF_RendererDrawText(x, y, buffer);
+}
+
+void  STF_RendererDrawFloat(const int x, const int y, const float n)
+{
+    char buffer[STR_BUFF_SIZE];
+    STF_ftoa(n, buffer);
+    STF_RendererDrawText(x, y, buffer);
+}
+
+void  STF_RendererDraw(const int x, const int y, const char *format, ...)
+{
+    va_list vl;
+    va_start(vl, format);
+
+    int it = 0;
+    for (const char *ptr = format; *ptr != '\0'; ptr++)
+    {
+        if (*ptr == '%')
+        {
+            ptr++;
+            if (*ptr == 's')
+            {
+                const char *str = va_arg(vl, const char *);
+                STF_RendererDrawText(x + it, y, str);
+                it += strlen(str);
+            }
+            else if(*ptr == 'd')
+            {
+                int n = va_arg(vl, int);
+                char buff[STR_BUFF_SIZE];
+                STF_itoa(n, buff);
+                STF_RendererDrawText(x + it, y, buff);
+                it += strlen(buff);
+            }
+            else if(*ptr == 'f')
+            {
+                double n = va_arg(vl, double);
+                char buff[STR_BUFF_SIZE];
+                STF_ftoa(n, buff);
+                STF_RendererDrawText(x + it, y, buff);
+                it += strlen(buff);
+            }
+            else if(*ptr == 'c')
+            {
+                char sym = (char)va_arg(vl, int);
+                STF_RendererDrawPixel(x + it++, y, sym);
+            }
+        }
+        else
+        {
+            STF_RendererDrawPixel(x + it, y, *ptr);
+            it++;
+        }
+    }
+    va_end(vl);
+}
