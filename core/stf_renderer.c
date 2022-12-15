@@ -126,7 +126,15 @@ void  STF_RendererDrawColoredPixel(const int x, const int y, const char sym, con
 #endif
 }
 
-void  STF_RendererDrawText(const int x, const int y, const char *str){}
+void  STF_RendererDrawText(const int x, const int y, const char *str)
+{
+    int n = 0;
+    const char *ptr = str;
+    while(*ptr != 0) {
+        STF_RendererDrawPixel(x + n++, y, *ptr++);
+    }
+}
+
 void  STF_RendererDrawInt(const int x, const int y, const int n){}
 void  STF_RendererDrawFloat(const int x, const int y, const float n){}
 void  STF_RendererDraw(const int x, const int y, const char *format, ...){}
