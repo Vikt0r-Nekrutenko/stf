@@ -14,6 +14,11 @@
 #include <time.h>
 #include <stdio.h>
 
+#ifndef WIN_SYS
+char cellRec[] = "\33[30;40m#";
+int cellRecSize = sizeof(cellRec);
+#endif
+
 static STF_Renderer mRenderer;
 
 void setCursorVisibility(char visibility)
