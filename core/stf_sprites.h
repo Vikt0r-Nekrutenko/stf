@@ -7,7 +7,11 @@
 extern "C" {
 #endif
 
-// code
+typedef struct {
+    int  mWidth;
+    int  mHeight;
+    char *mPixels;
+} STF_Sprite;
 
 #ifdef __cplusplus
 }
