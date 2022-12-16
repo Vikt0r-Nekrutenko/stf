@@ -198,7 +198,7 @@ typedef struct
         BOOL mIsInit;
     };
 #else
-    struct timespec t;
+    struct timespec perfTime;
 #endif
 } Time;
 
@@ -215,7 +215,7 @@ void start()
     }
     QueryPerformanceCounter(&perfClock.mStart);
 #else
-    clock_gettime(CLOCK_REALTIME, &perfClock.t);
+    clock_gettime(CLOCK_REALTIME, &perfClock.perfTime);
 #endif
 }
 
@@ -229,8 +229,8 @@ double now()
     return (double)(now.QuadPart - perfClock.mStart.QuadPart) / (double)perfClock.mFreq.QuadPart;
 #else
     Time t;
-    clock_gettime(CLOCK_REALTIME, &t.t);
-    return diff(perfClock.t, t.t).tv_nsec / nsecPerSec;
+    clock_gettime(CLOCK_REALTIME, &t.perfTime);
+    return diff(perfClock.t, t.perfTime).tv_nsec / nsecPerSec;
 #endif
 }
 
