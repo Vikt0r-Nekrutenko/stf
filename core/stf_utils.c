@@ -230,14 +230,14 @@ double now()
 #else
     Time t;
     clock_gettime(CLOCK_REALTIME, &t.t);
-    return diff(perfClock.t, t).tv_nsec / nsecPerSec;
+    return diff(perfClock.t, t.t).tv_nsec / nsecPerSec;
 #endif
 }
 
 Time t1;
 float STF_Delay(const int framesPerSecond)
 {
-    while(TRUE)
+    while(1)
     {
         dt = now();
         if(dt > 1.0 / ((double)framesPerSecond))
