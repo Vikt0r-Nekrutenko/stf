@@ -64,7 +64,7 @@ void STF_ftoa(float n, char *b)
 
     while(inum / l) { symcount++; l *= 10; }
 
-    int pointpos = symcount;
+    long long pointpos = symcount;
 
     while(inum || symcount)
     {
