@@ -234,7 +234,6 @@ double now()
 #endif
 }
 
-Time t1;
 float STF_Delay(const int framesPerSecond)
 {
     while(1)
