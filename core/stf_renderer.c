@@ -165,7 +165,7 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
             {
                 const char *str = va_arg(vl, const char *);
                 STF_RendererDrawText(x + it, y, str);
-                it += strlen(str);
+                it += (int)strlen(str);
             }
             else if(*ptr == 'd')
             {
@@ -173,15 +173,15 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
                 char buff[STR_BUFF_SIZE];
                 STF_itoa(n, buff);
                 STF_RendererDrawText(x + it, y, buff);
-                it += strlen(buff);
+                it += (int)strlen(buff);
             }
             else if(*ptr == 'f')
             {
                 double n = va_arg(vl, double);
                 char buff[STR_BUFF_SIZE];
-                STF_ftoa(n, buff);
+                STF_ftoa((float)n, buff);
                 STF_RendererDrawText(x + it, y, buff);
-                it += strlen(buff);
+                it += (int)strlen(buff);
             }
             else if(*ptr == 'c')
             {
