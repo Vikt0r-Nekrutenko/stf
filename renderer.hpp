@@ -41,8 +41,8 @@ public:
     void draw(const Vec2d& pos, const char *format, ...);
     void drawLine(Vec2d p1, Vec2d p2, uint8_t sym);
     void drawFrame(const Vec2d& pos, const Vec2d& size);
-    void drawSprite(const STF_Sprite& sprite, bool isOnCenter = false, Vec2d pos = {0,0}, const stf::Vec2d& offset = {0,0});
-    void drawAnimatedSprite(const AnimSpriteFromBMP& sprite, bool isOnCenter = false, Vec2d pos = {0,0}, const stf::Vec2d& offset = {0,0});
+    void drawSprite(const Sprite& sprite, bool isOnCenter = false, Vec2d pos = {0,0}, const stf::Vec2d& offset = {0,0});
+    void drawAnimatedSprite(const AnimSpriteFromBMP24& sprite, bool isOnCenter = false, Vec2d pos = {0,0}, const stf::Vec2d& offset = {0,0});
 };
 
 }

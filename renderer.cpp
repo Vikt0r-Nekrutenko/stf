@@ -142,15 +142,15 @@ void stf::Renderer::drawFrame(const Vec2d &pos, const Vec2d &size)
     drawPixel({pos.x + size.x - 1, pos.y + size.y - 1}, '+');
 }
 
-void stf::Renderer::drawSprite(const STF_Sprite &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
+void stf::Renderer::drawSprite(const Sprite &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
 {
     if(isOnCenter && pos == Vec2d{0,0}) {
-        pos += Size / 2 - stf::Vec2d{sprite.mWidth, sprite.mHeight} / 2 + offset;
+        pos += Size / 2 - sprite.size() / 2 + offset;
     }
-    STF_RendererDrawSprite(&sprite, pos.x, pos.y);
+    STF_RendererDrawSprite(&sprite.sprite(), pos.x, pos.y);
 }
 
-void stf::Renderer::drawAnimatedSprite(const AnimSpriteFromBMP &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
+void stf::Renderer::drawAnimatedSprite(const AnimSpriteFromBMP24 &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
 {
     if(isOnCenter && pos == Vec2d{0,0}) {
         pos += Size / 2 - Vec2d{sprite.clipWidth(), sprite.size().y} / 2 + offset;
