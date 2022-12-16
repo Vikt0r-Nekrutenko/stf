@@ -187,7 +187,7 @@ struct timespec diff(struct timespec start, struct timespec end)
 double elpsdTime = 0.0, dt = 0.0;
 float fps = 0.f;
 int cntdFrms = 0;
-//struct timespec t1, t2;
+
 typedef struct
 {
 #ifdef WIN_SYS
