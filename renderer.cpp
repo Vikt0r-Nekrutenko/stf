@@ -23,7 +23,7 @@ void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const ColorTable
 stf::Renderer::Renderer()
 {
     STF_RendererCreate();
-    Size = { STF_GetRenderer()->mWidth, STF_GetRenderer()->mHeight };
+    Size = { STF_GetRendererWidth(), STF_GetRendererHeight() };
 }
 
 stf::Renderer::~Renderer()
@@ -153,7 +153,7 @@ void stf::Renderer::drawSprite(const Sprite &sprite, bool isOnCenter, Vec2d pos,
 void stf::Renderer::drawAnimatedSprite(const AnimSpriteFromBMP24 &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
 {
     if(isOnCenter && pos == Vec2d{0,0}) {
-        pos += Size / 2 - Vec2d{sprite.clipWidth(), sprite.size().y} / 2 + offset;
+        pos += Size / 2 - Vec2d{(int)sprite.clipWidth(), sprite.size().y} / 2 + offset;
     }
     int x1 = sprite.currentFrame() * sprite.clipWidth();
     int y1 = 0;

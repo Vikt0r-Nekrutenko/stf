@@ -212,7 +212,13 @@ void STF_RendererDrawClippedSprite(const STF_Sprite *sprite, const int px, const
             STF_RendererDrawPixel(dx + px, dy + py, sprite->mPixels[sprite->mWidth * dy + dx]);
 }
 
-STF_Renderer *STF_GetRenderer()
+int STF_GetRendererWidth()
 {
-    return &mRenderer;
+    return mRenderer.mWidth;
 }
+
+int STF_GetRendererHeight()
+{
+    return mRenderer.mHeight;
+}
+

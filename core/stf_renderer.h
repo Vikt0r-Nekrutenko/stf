@@ -44,7 +44,8 @@ typedef struct {
     int mHeight;
 } STF_Renderer;
 
-//STF_Renderer* STF_EXPORT STF_GetRenderer();
+int STF_EXPORT STF_GetRendererWidth();
+int STF_EXPORT STF_GetRendererHeight();
 void STF_EXPORT STF_RendererCreate();
 void STF_EXPORT STF_RendererDestroy();
 void STF_EXPORT STF_RendererDisplay();
