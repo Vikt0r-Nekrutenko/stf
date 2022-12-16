@@ -26,6 +26,9 @@ HEADERS += \
     sdb/*.hpp \
     *.hpp \
 
+DISTFILES += \
+    core/py/*
+
 # Default rules for deployment.
 unix {
     target.path = /usr/lib
