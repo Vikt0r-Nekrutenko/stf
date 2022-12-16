@@ -230,7 +230,7 @@ double now()
 #else
     Time t;
     clock_gettime(CLOCK_REALTIME, &t.perfTime);
-    return diff(perfClock.t, t.perfTime).tv_nsec / nsecPerSec;
+    return diff(perfClock.perfTime, t.perfTime).tv_nsec / nsecPerSec;
 #endif
 }
 

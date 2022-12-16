@@ -9,7 +9,9 @@ module = Extension("stf_py_module",
     sources=
     [
         "../stf_renderer.c",
-        "stf_py_renderer.c"
+        "../stf_utils.c",
+        "stf_py_renderer.c",
+        "stf_py.c",
     ],
     extra_compile_args=
     [
