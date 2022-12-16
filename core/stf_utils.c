@@ -8,12 +8,12 @@
 #include <sys/ioctl.h>
 #include <termios.h>
 #include <err.h>
+#include <unistd.h>
 
 void setMode(int want_key);
 
 #endif
 
-#include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>

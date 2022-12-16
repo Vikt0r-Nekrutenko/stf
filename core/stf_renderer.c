@@ -4,11 +4,11 @@
 #ifndef WIN_SYS
 #include <sys/ioctl.h>
 #include <err.h>
+#include <fcntl.h>
+#include <unistd.h>
 #endif
 
 #include <stdarg.h>
-#include <fcntl.h>
-#include <unistd.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
