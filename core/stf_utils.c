@@ -187,23 +187,65 @@ struct timespec diff(struct timespec start, struct timespec end)
 double elpsdTime = 0.0, dt = 0.0;
 float fps = 0.f;
 int cntdFrms = 0;
-struct timespec t1, t2;
+//struct timespec t1, t2;
+typedef struct
+{
+#ifdef WIN_SYS
+    struct
+    {
+        LARGE_INTEGER mFreq;
+        LARGE_INTEGER mStart;
+        BOOL mIsInit;
+    };
+#else
+    struct timespec t;
+#endif
+} Time;
 
 #define nsecPerSec 1000000000.0
 
+Time perfClock;
+void start()
+{
+#ifdef WIN_SYS
+    if(perfClock.mIsInit == FALSE)
+    {
+        QueryPerformanceFrequency(&perfClock.mFreq);
+        perfClock.mIsInit = TRUE;
+    }
+    QueryPerformanceCounter(&perfClock.mStart);
+#else
+    clock_gettime(CLOCK_REALTIME, &perfClock.t);
+#endif
+}
+
+double now()
+{
+#ifdef WIN_SYS
+    if(perfClock.mFreq.QuadPart == 0)
+        return 1.0;
+    LARGE_INTEGER now;
+    QueryPerformanceCounter(&now);
+    return (double)(now.QuadPart - perfClock.mStart.QuadPart) / (double)perfClock.mFreq.QuadPart;
+#else
+    Time t;
+    clock_gettime(CLOCK_REALTIME, &t.t);
+    return diff(perfClock.t, t).tv_nsec / nsecPerSec;
+#endif
+}
+
+Time t1;
 float STF_Delay(const int framesPerSecond)
 {
-    clock_gettime(CLOCK_REALTIME, &t2);
-    dt = diff(t1, t2).tv_nsec / nsecPerSec;
-    clock_gettime(CLOCK_REALTIME, &t1);
+    while(TRUE)
+    {
+        dt = now();
+        if(dt > 1.0 / ((double)framesPerSecond))
+            break;
+    }
+    start();
     cntdFrms++;
     elpsdTime += dt;
-
-    if(dt < 1.0 / ((double)framesPerSecond))
-    {
-        double sleepTime = (1.0 / ((double)framesPerSecond) - dt) * 1000000.0;
-        usleep(sleepTime);
-    }
 
     if (elpsdTime > 1.0)
     {
