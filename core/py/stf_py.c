@@ -1,0 +1,25 @@
+#include "stf_py_renderer.c"
+
+static PyMethodDef stf_py_def[] =
+{
+    {"renderer_create", 			renderer_create, 	 			METH_NOARGS, "create the singletone renderer"},
+    {"renderer_display", 			renderer_display, 	 			METH_NOARGS, "display the renderer"},
+    {"renderer_destroy", 			renderer_destroy, 	 			METH_NOARGS, "destroy the renderer"},
+    {"renderer_clear", 				renderer_clear, 	 			METH_VARARGS, "clear the renderer"},
+    {NULL, NULL, 0, NULL}
+};
+
+static struct PyModuleDef stf_py_module =
+{
+    PyModuleDef_HEAD_INIT,
+    "stf_py",
+    NULL,
+    -1,
+    stf_py_def
+};
+
+PyMODINIT_FUNC PyInit_stf_py_module()
+{
+    PyObject* m = PyModule_Create(&stf_py_module);
+    return m;
+}
