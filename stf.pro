@@ -4,7 +4,9 @@ TEMPLATE = lib
 DEFINES += STF_LIB
 
 CONFIG += c++11
-INCLUDEPATH += sdb
+INCLUDEPATH += \
+    sdb \
+    C:/Users/NOTEBOOK/AppData/Local/Programs/Python/Python311/include \
 
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
