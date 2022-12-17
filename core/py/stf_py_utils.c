@@ -30,13 +30,27 @@ static void InputRecord_dealloc(InputRecord *self)
 static int InputRecord_init(InputRecord *self, PyObject *args, PyObject *kwds)
 {
     static char *kwlist[] = {"type", "key", "mouse_event", "cursor_x", "cursor_y", NULL};
-    PyArg_ParseTupleAndKeywords(args, kwds, "i", kwlist, &self->mRecord.stfInputType);
+    PyArg_ParseTupleAndKeywords(args, kwds, "i|iiii", kwlist, &self->mRecord.stfInputType);
     if(self->mRecord.stfInputType == STF_INPUTTYPE_KEYBOARD)
         PyArg_ParseTupleAndKeywords(args, kwds, "i", kwlist, &self->mRecord.key);
     else if(self->mRecord.stfInputType == STF_INPUTTYPE_MOUSE)
         PyArg_ParseTupleAndKeywords(args, kwds, "iii", kwlist, &self->mRecord.stfMouseEvent, &self->mRecord.cursorX, &self->mRecord.cursorY);
     return 0;
 }
+
+static PyObject* InputRecord_get_type(PyObject *self, PyObject *args)
+{
+    InputRecord *inprec;
+    PyArg_ParseTuple(args, "O", &inprec);
+
+    return Py_BuildValue("i", inprec->mRecord.stfInputType);
+}
+
+static PyMethodDef InputRecord_methods[] =
+{
+    {"get_type", InputRecord_get_type, METH_VARARGS, "get type of input"},
+    {NULL}
+};
 
 static PyMemberDef InputRecord_members[] =
 {
@@ -55,6 +69,7 @@ static PyTypeObject InputRecord_type = {
     .tp_init  = (initproc)InputRecord_init,
     .tp_dealloc = (destructor)InputRecord_dealloc,
     .tp_members = InputRecord_members,
+    .tp_methods = InputRecord_methods
 };
 
 PyObject* poll_input(PyObject* self, PyObject* args)

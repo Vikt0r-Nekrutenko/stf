@@ -6,13 +6,13 @@ sys.path.insert(1, 'build/lib.win-amd64-cpython-311')
 import stf_py_module as rm
 rm.renderer_create()
 
-inp = rm.InputRecord()
+inp = rm.InputRecord(0)
 n = 0
 
 while 1:
     fps = rm.get_delay(20)
     inp = rm.poll_input(inp)
-    if chr(inp.key) == 'q':
+    if chr(inp.record.key) == 'q':
         break
 
     rm.renderer_clear(b'*')
