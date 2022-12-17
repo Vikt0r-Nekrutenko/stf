@@ -237,16 +237,16 @@ double now()
 float STF_Delay(const int framesPerSecond)
 {
 #ifdef WIN_SYS
-        Sleep(1);
+//        Sleep(1);
 #else
         usleep(1000);
 #endif
-    while(1)
-    {
+//    while(1)
+//    {
         dt = now();
-        if(dt > 1.0 / ((double)framesPerSecond))
-            break;
-    }
+//        if(dt > 1.0 / ((double)framesPerSecond))
+//            break;
+//    }
     start();
     cntdFrms++;
     elpsdTime += dt;
