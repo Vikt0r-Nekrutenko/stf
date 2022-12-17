@@ -46,9 +46,18 @@ static PyObject* InputRecord_get_type(PyObject *self, PyObject *args)
     return Py_BuildValue("i", inprec->mRecord.stfInputType);
 }
 
+static PyObject* InputRecord_get_key(PyObject *self, PyObject *args)
+{
+    InputRecord *inprec;
+    PyArg_ParseTuple(args, "O", &inprec);
+
+    return Py_BuildValue("i", inprec->mRecord.key);
+}
+
 static PyMethodDef InputRecord_methods[] =
 {
     {"get_type", InputRecord_get_type, METH_VARARGS, "get type of input"},
+    {"get_key",  InputRecord_get_key,  METH_VARARGS, "get pressed key"},
     {NULL}
 };
 
