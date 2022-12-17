@@ -12,7 +12,7 @@ PyObject* get_delay(PyObject* self, PyObject* args)
 }
 
 // InputRecord constructor
-static PyObject* input_record_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
+static PyObject* InputRecord_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
 {
     InputRecord *self;
     self = (InputRecord*)type->tp_alloc(type, 0);
@@ -40,5 +40,18 @@ static PyMemberDef InputRecord_members[] =
     {"type", T_INT, offsetof(InputRecord, type), 0, "type"},
     {"key",  T_INT, offsetof(InputRecord, key),  0, "key" },
     {NULL}
+};
+
+static PyTypeObject InputRecord_type = {
+    PyVarObject_HEAD_INIT(NULL, 0)
+    .tp_name = "stf_py.InputRecord",
+    .tp_doc	 = PyDoc_STR("input object"),
+    .tp_basicsize = sizeof(InputRecord),
+    .tp_itemsize  = 0,
+    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
+    .tp_new	  = InputRecord_new,
+    .tp_init  = (initproc)InputRecord_init,
+    .tp_dealloc = (destructor)InputRecord_dealloc,
+    .tp_members = InputRecord_members,
 };
 
