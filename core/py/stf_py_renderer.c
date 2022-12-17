@@ -127,3 +127,14 @@ static PyObject* renderer_draw_colored_pixel(PyObject* self, PyObject* args)
     Py_INCREF(Py_None);
     return Py_None;
 }
+
+PyObject* renderer_draw_text(PyObject* self, PyObject* args)
+{
+    long x, y;
+    char *str;
+    if(!PyArg_ParseTuple(args, "lls", &x, &y, &str))
+        return NULL;
+    STF_RendererDrawText(x, y, str);
+    Py_INCREF(Py_None);
+    return Py_None;
+}
