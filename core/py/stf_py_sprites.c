@@ -49,6 +49,7 @@ PyObject* Sprite_loadFromBMP24(PyObject *self, PyObject *args)
     char *path;
     PyArg_ParseTuple(args, "Os", &sprite, &path);
 
+    STF_SpriteDestroy(&sprite->mSprite);
     STF_SpriteLoadFromBMP24WB(&sprite->mSprite, path);
     return (PyObject*)sprite;
 }
