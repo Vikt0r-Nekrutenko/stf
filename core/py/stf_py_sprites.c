@@ -1,0 +1,65 @@
+#include "stf_py_sprites.h"
+
+// Sprite constructor
+PyObject* Sprite_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
+{
+    Sprite *self;
+    self = (Sprite*)type->tp_alloc(type, 0);
+    self->mSprite.mWidth = 0;
+    self->mSprite.mHeight = 0;
+    self->mSprite.mPixels = 0;
+    return (PyObject*)self;
+}
+
+// Sprite destructor
+void Sprite_dealloc(Sprite *self)
+{
+    STF_SpriteDestroy(&self->mSprite);
+    Py_TYPE(self)->tp_free((PyObject *) self);
+}
+
+PyObject* Sprite_get_width(PyObject *self, PyObject *args)
+{
+    Sprite *sprite;
+    PyArg_ParseTuple(args, "O", &sprite);
+
+    return Py_BuildValue("i", sprite->mSprite.mWidth);
+}
+
+PyObject* Sprite_get_height(PyObject *self, PyObject *args)
+{
+    Sprite *sprite;
+    PyArg_ParseTuple(args, "O", &sprite);
+
+    return Py_BuildValue("i", sprite->mSprite.mHeight);
+}
+
+static PyMethodDef InputRecord_methods[] =
+{
+    {"get_width",   Sprite_get_width,   METH_VARARGS, "get sprite width"},
+    {"get_height",  Sprite_get_height,  METH_VARARGS, "get sprite height"},
+    {NULL}
+};
+
+static PyTypeObject InputRecord_type = {
+    PyVarObject_HEAD_INIT(NULL, 0)
+    .tp_name = "stf_py.InputRecord",
+    .tp_doc	 = PyDoc_STR("input object"),
+    .tp_basicsize = sizeof(Sprite),
+    .tp_itemsize  = 0,
+    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
+    .tp_new	  = Sprite_new,
+//    .tp_init  = (initproc)InputRecord_init,
+    .tp_dealloc = (destructor)Sprite_dealloc,
+    .tp_methods = InputRecord_methods
+};
+
+PyObject *Sprite_loadFromBMP24(PyObject *self, PyObject *args)
+{
+    Sprite *sprite;
+    char *path;
+    PyArg_ParseTuple(args, "Os", &sprite, &path);
+
+    STF_SpriteLoadFromBMP24WB(&sprite->mSprite, path);
+    return Py_BuildValue("O", sprite);
+}

@@ -13,6 +13,7 @@ INCLUDEPATH += \
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    core/py/stf_py_sprites.c \
     core/py/stf_py_utils.c \
     core/stf_renderer.c \
     core/stf_sprites.c \
@@ -22,6 +23,7 @@ SOURCES += \
     *.cpp \
 
 HEADERS += \
+    core/py/stf_py_sprites.h \
     core/py/stf_py_utils.h \
     core/stf_renderer.h \
     core/stf_sprites.h \
