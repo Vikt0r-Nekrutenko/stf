@@ -9,13 +9,13 @@ rm.renderer_create()
 n = 0
 
 while 1:
-#    fps = rm.get_delay(20)
+    fps = 0.732#rm.get_delay(20)
 #    inp = rm.poll_input(inp)
 #    if chr(inp.key) == 'q':
 #        break
 
     rm.renderer_clear(b'*')
-#    rm.renderer_draw(1,1,"FPS: %f", fps)
+    rm.renderer_draw(1,1,"FPS: %f N: %d TEXT[%s] SYM[%c]", fps, n, "hello", '#')
 #    rm.renderer_draw(1,1,"FPS: %f SYM: %d", fps, inp.key)
     rm.renderer_display()
     n = n + 1

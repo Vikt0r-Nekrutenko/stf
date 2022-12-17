@@ -6,6 +6,7 @@ static PyMethodDef stf_py_def[] =
     {"renderer_display", 			renderer_display, 	 			METH_NOARGS, "display the renderer"},
     {"renderer_destroy", 			renderer_destroy, 	 			METH_NOARGS, "destroy the renderer"},
     {"renderer_clear", 				renderer_clear, 	 			METH_VARARGS, "clear the renderer"},
+    {"renderer_draw", 				renderer_draw,		 			METH_VARARGS, "draw something"},
     {"renderer_draw_pixel", 		renderer_draw_pixel, 			METH_VARARGS, "draw a pixel"},
     {"renderer_draw_colored_pixel", renderer_draw_colored_pixel, 	METH_VARARGS, "draw a colored pixel"},
     {"renderer_draw_text", 			renderer_draw_text,  		 	METH_VARARGS, "draw a text"},
