@@ -8,14 +8,15 @@
 #include <sys/ioctl.h>
 #include <termios.h>
 #include <err.h>
+#include <unistd.h>
 
 void setMode(int want_key);
 
 #endif
 
-#include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 #include <time.h>
 
 void STF_itoa(int n, char *b)
@@ -63,7 +64,7 @@ void STF_ftoa(float n, char *b)
 
     while(inum / l) { symcount++; l *= 10; }
 
-    int pointpos = symcount;
+    long long pointpos = symcount;
 
     while(inum || symcount)
     {
@@ -186,23 +187,69 @@ struct timespec diff(struct timespec start, struct timespec end)
 double elpsdTime = 0.0, dt = 0.0;
 float fps = 0.f;
 int cntdFrms = 0;
-struct timespec t1, t2;
+
+typedef struct
+{
+#ifdef WIN_SYS
+    struct
+    {
+        LARGE_INTEGER mFreq;
+        LARGE_INTEGER mStart;
+        BOOL mIsInit;
+    };
+#else
+    struct timespec perfTime;
+#endif
+} Time;
 
 #define nsecPerSec 1000000000.0
 
+Time perfClock;
+void start()
+{
+#ifdef WIN_SYS
+    if(perfClock.mIsInit == FALSE)
+    {
+        QueryPerformanceFrequency(&perfClock.mFreq);
+        perfClock.mIsInit = TRUE;
+    }
+    QueryPerformanceCounter(&perfClock.mStart);
+#else
+    clock_gettime(CLOCK_REALTIME, &perfClock.perfTime);
+#endif
+}
+
+double now()
+{
+#ifdef WIN_SYS
+    if(perfClock.mFreq.QuadPart == 0)
+        return 1.0;
+    LARGE_INTEGER now;
+    QueryPerformanceCounter(&now);
+    return (double)(now.QuadPart - perfClock.mStart.QuadPart) / (double)perfClock.mFreq.QuadPart;
+#else
+    Time t;
+    clock_gettime(CLOCK_REALTIME, &t.perfTime);
+    return diff(perfClock.perfTime, t.perfTime).tv_nsec / nsecPerSec;
+#endif
+}
+
 float STF_Delay(const int framesPerSecond)
 {
-    clock_gettime(CLOCK_REALTIME, &t2);
-    dt = diff(t1, t2).tv_nsec / nsecPerSec;
-    clock_gettime(CLOCK_REALTIME, &t1);
+#ifdef WIN_SYS
+        Sleep(1);
+#else
+        usleep(1000);
+#endif
+    while(1)
+    {
+        dt = now();
+        if(dt > 1.0 / ((double)framesPerSecond))
+            break;
+    }
+    start();
     cntdFrms++;
     elpsdTime += dt;
-
-    if(dt < 1.0 / ((double)framesPerSecond))
-    {
-        double sleepTime = (1.0 / ((double)framesPerSecond) - dt) * 1000000.0;
-        usleep(sleepTime * 2);
-    }
 
     if (elpsdTime > 1.0)
     {

@@ -4,11 +4,11 @@
 #ifndef WIN_SYS
 #include <sys/ioctl.h>
 #include <err.h>
+#include <fcntl.h>
+#include <unistd.h>
 #endif
 
 #include <stdarg.h>
-#include <fcntl.h>
-#include <unistd.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -82,7 +82,7 @@ void  STF_RendererDisplay()
     WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), mRenderer.mArray, pos, zero, &rect);
 #else
     printf("\033[H");
-    fwrite(mRenderer.mArray, mRenderer.mWidth * mRenderer.mHeight * cellRecSize, 1, stdout);
+    fwrite(mRenderer.mArray, mRenderer.mWidth * mRenderer.mHeight * cellRecSize + 1, 1, stdout);
 #endif
 }
 
@@ -97,7 +97,7 @@ void  STF_RendererClear(const char sym)
     }
 #else
     for(int i = 0; i < l; ++i) {
-        mRenderer.mArray[3 + (i * cellRecSize)] = STF_Default;
+        mRenderer.mArray[3 + (i * cellRecSize)] = '0' + STF_Default;
         mRenderer.mArray[8 + (i * cellRecSize)] = sym;
     }
 #endif
@@ -165,7 +165,7 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
             {
                 const char *str = va_arg(vl, const char *);
                 STF_RendererDrawText(x + it, y, str);
-                it += strlen(str);
+                it += (int)strlen(str);
             }
             else if(*ptr == 'd')
             {
@@ -173,15 +173,15 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
                 char buff[STR_BUFF_SIZE];
                 STF_itoa(n, buff);
                 STF_RendererDrawText(x + it, y, buff);
-                it += strlen(buff);
+                it += (int)strlen(buff);
             }
             else if(*ptr == 'f')
             {
                 double n = va_arg(vl, double);
                 char buff[STR_BUFF_SIZE];
-                STF_ftoa(n, buff);
+                STF_ftoa((float)n, buff);
                 STF_RendererDrawText(x + it, y, buff);
-                it += strlen(buff);
+                it += (int)strlen(buff);
             }
             else if(*ptr == 'c')
             {
@@ -211,3 +211,14 @@ void STF_RendererDrawClippedSprite(const STF_Sprite *sprite, const int px, const
         for(int dx = x1; (int)dx < x2 && dx < sprite->mWidth; ++dx)
             STF_RendererDrawPixel(dx + px, dy + py, sprite->mPixels[sprite->mWidth * dy + dx]);
 }
+
+int STF_GetRendererWidth()
+{
+    return mRenderer.mWidth;
+}
+
+int STF_GetRendererHeight()
+{
+    return mRenderer.mHeight;
+}
+

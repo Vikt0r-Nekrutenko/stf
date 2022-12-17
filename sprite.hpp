@@ -2,7 +2,8 @@
 #define SPRITE_HPP
 
 #include <fstream>
-#include "renderer.hpp"
+#include "vec2d.hpp"
+#include "core/stf_sprites.h"
 
 namespace stf {
 
@@ -13,41 +14,33 @@ public:
     Sprite(const char *path);
     virtual ~Sprite();
 
-    virtual void show(stf::Renderer &renderer, bool isOnCenter = false, Vec2d pos = {0,0}, const stf::Vec2d& offset = {0,0}) const;
+    inline const stf::Vec2d size() const { return { mSprite.mWidth, mSprite.mHeight }; }
+    inline const STF_Sprite& sprite() const { return mSprite; }
 
-    inline const stf::Vec2d& Size() const { return m_size; }
-    inline const std::vector<stf::Vec2d>& markers() const { return m_markers; }
-
-protected:
+private:
     
-    std::vector<stf::Vec2d> m_markers;
-    stf::Vec2d m_size = { 0, 0 };
-    char *m_rect = nullptr;
-
-    virtual void readParams(std::ifstream &file);
-    virtual void readRect(std::ifstream &file);
+    STF_Sprite mSprite {0,0,nullptr};
 };
 
-class STF_EXPORT SpriteFromBMP : public Sprite
+class STF_EXPORT AnimSpriteFromBMP24
 {
 public:
-    SpriteFromBMP() = default;
-    SpriteFromBMP(const char *path);
+    AnimSpriteFromBMP24(const char *path, const int &clipWidth);
 
-protected:
+    inline void next() { m_curfrm = m_curfrm < m_frames - 1u ? m_curfrm + 1 : 0u; }
+    inline void prev() { m_curfrm = m_curfrm == 0 ? m_frames - 1u : m_curfrm - 1; }
+    inline unsigned int frames() const { return m_frames; }
+    inline unsigned int currentFrame() const { return m_curfrm; }
+    inline unsigned int clipWidth() const { return m_realWidth; }
+    inline const stf::Vec2d size() const { return { mSprite.mWidth, mSprite.mHeight }; }
+    inline const STF_Sprite& sprite() const { return mSprite; }
 
-    void readParams(std::ifstream &file) override;
-    void readRect(std::ifstream &file) override;
-};
+private:
 
-class STF_EXPORT SpriteFromBMP24AsciiGrad : public SpriteFromBMP
-{
-public:
-    SpriteFromBMP24AsciiGrad(const char *path);
-
-protected:
-
-    void readRect(std::ifstream &file);
+    STF_Sprite mSprite {0,0,nullptr};
+    unsigned int m_realWidth = 0u;
+    unsigned int m_frames = 0u;
+    unsigned int m_curfrm = 0u;
 };
 
 }

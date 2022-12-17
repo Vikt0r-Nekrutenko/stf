@@ -1,5 +1,6 @@
 #include "renderer.hpp"
 #include <cstdarg>
+#include <cstring>
 #include "core/stf_utils.h"
 
 stf::Logger stf::Renderer::log = stf::Logger();
@@ -22,6 +23,7 @@ void stf::Renderer::drawPixel(const Vec2d &pos, const char sym, const ColorTable
 stf::Renderer::Renderer()
 {
     STF_RendererCreate();
+    Size = { STF_GetRendererWidth(), STF_GetRendererHeight() };
 }
 
 stf::Renderer::~Renderer()
@@ -138,4 +140,26 @@ void stf::Renderer::drawFrame(const Vec2d &pos, const Vec2d &size)
     drawPixel({pos.x + size.x - 1, pos.y}, '+');
     drawPixel({pos.x, pos.y + size.y - 1}, '+');
     drawPixel({pos.x + size.x - 1, pos.y + size.y - 1}, '+');
+}
+
+void stf::Renderer::drawSprite(const Sprite &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
+{
+    if(isOnCenter && pos == Vec2d{0,0}) {
+        pos += Size / 2 - sprite.size() / 2 + offset;
+    }
+    STF_RendererDrawSprite(&sprite.sprite(), pos.x, pos.y);
+}
+
+void stf::Renderer::drawAnimatedSprite(const AnimSpriteFromBMP24 &sprite, bool isOnCenter, Vec2d pos, const Vec2d &offset)
+{
+    if(isOnCenter && pos == Vec2d{0,0}) {
+        pos += Size / 2 - Vec2d{(int)sprite.clipWidth(), sprite.size().y} / 2 + offset;
+    }
+    int x1 = sprite.currentFrame() * sprite.clipWidth();
+    int y1 = 0;
+
+    int x2 = sprite.currentFrame() * sprite.clipWidth() + sprite.clipWidth();
+    int y2 = sprite.size().y;
+
+    STF_RendererDrawClippedSprite(&sprite.sprite(), pos.x - x1, pos.y, x1,y1, x2,y2);
 }

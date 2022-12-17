@@ -68,7 +68,8 @@ int stf::Window::run(const int FPS)
         case STF_INPUTTYPE_NONE:
             break;
 
-        case STF_INPUTTYPE_KEYBOARD: keyEvents(rec.key);
+        case STF_INPUTTYPE_KEYBOARD: 
+        	keyEvents(rec.key);
             break;
 
         case STF_INPUTTYPE_MOUSE:
@@ -77,8 +78,6 @@ int stf::Window::run(const int FPS)
         }
 
         renderer.clear();
-
-        renderer.draw({0u, 0u}, "FPS: %f", fps);
 
         if(logIsEnable) {
             uint32_t y = 0;
@@ -92,6 +91,7 @@ int stf::Window::run(const int FPS)
             }
         }
         if(!onUpdate(dt)) break;
+        renderer.draw({0u, 0u}, "FPS: %f", fps);
 
         renderer.display();
     }
