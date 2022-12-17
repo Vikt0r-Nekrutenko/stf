@@ -16,4 +16,6 @@ static PyObject* renderer_draw_text(PyObject* self, PyObject* args);
 static PyObject* renderer_draw_int(PyObject* self, PyObject* args);
 static PyObject* renderer_draw_float(PyObject* self, PyObject* args);
 
+static PyObject* renderer_draw_sprite(PyObject* self, PyObject* args);
+
 #endif // STF_PY_RENDERER_H

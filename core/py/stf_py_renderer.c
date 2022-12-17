@@ -1,4 +1,5 @@
 #include "stf_py_renderer.h"
+#include "stf_py_sprites.h"
 #include "../stf_renderer.h"
 #include "../stf_utils.h"
 
@@ -156,6 +157,17 @@ PyObject* renderer_draw_float(PyObject* self, PyObject* args)
     if(!PyArg_ParseTuple(args, "lld", &x, &y, &n))
         return NULL;
     STF_RendererDrawFloat(x, y, (float)n);
+    Py_INCREF(Py_None);
+    return Py_None;
+}
+
+PyObject *renderer_draw_sprite(PyObject *self, PyObject *args)
+{
+    Sprite *sprite;
+    long x, y;
+    if(!PyArg_ParseTuple(args, "Oll", &sprite, &x, &y))
+        return NULL;
+    STF_RendererDrawSprite(&sprite->mSprite, x, y);
     Py_INCREF(Py_None);
     return Py_None;
 }

@@ -1,5 +1,6 @@
 #include "stf_py_renderer.c"
 #include "stf_py_utils.c"
+#include "stf_py_sprites.c"
 
 static PyMethodDef stf_py_def[] =
 {
@@ -13,6 +14,7 @@ static PyMethodDef stf_py_def[] =
     {"renderer_draw_text", 			renderer_draw_text,  		 	METH_VARARGS, "draw a text"},
     {"renderer_draw_int", 			renderer_draw_int,   			METH_VARARGS, "draw a int number"},
     {"renderer_draw_float", 		renderer_draw_float, 			METH_VARARGS, "draw a float number"},
+    {"renderer_draw_sprite", 		renderer_draw_sprite, 			METH_VARARGS, "draw a sprite"},
     {"get_delay", 					get_delay, 			 			METH_VARARGS, "get delay"},
     {"poll_input",					poll_input,						METH_VARARGS,  "poll input"},
     {NULL, NULL, 0, NULL}
@@ -56,9 +58,17 @@ void stf_py_exportDefs(PyObject *module)
 PyMODINIT_FUNC PyInit_stf_py_module()
 {
     PyType_Ready(&InputRecord_type);
+    PyType_Ready(&Sprite_type);
+
     PyObject* m = PyModule_Create(&stf_py_module);
+
     Py_INCREF(&InputRecord_type);
+    Py_INCREF(&Sprite_type);
+
     stf_py_exportDefs(m);
+
     PyModule_AddObject(m, "InputRecord", (PyObject*)&InputRecord_type);
+    PyModule_AddObject(m, "Sprite",      (PyObject*)&Sprite_type);
+
     return m;
 }

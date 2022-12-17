@@ -82,7 +82,7 @@ void  STF_SpriteLoadFromBMP24(STF_Sprite *sprite, const char *fileName)
 //static const uint32_t ShortGradienLength = sizeof AsciiShortGradient;
 static const char AsciiGradient[] = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. ";
 static const int GradientLength = sizeof AsciiGradient;
-static const int PixPerGrad = 256 / GradientLength;
+#define PixPerGrad (256 / GradientLength);
 
 void STF_SpriteLoadFromBMP24WB(STF_Sprite *sprite, const char *fileName)
 {
