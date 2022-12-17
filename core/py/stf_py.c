@@ -1,4 +1,5 @@
 #include "stf_py_renderer.c"
+#include "stf_py_utils.c"
 
 static PyMethodDef stf_py_def[] =
 {
@@ -12,6 +13,7 @@ static PyMethodDef stf_py_def[] =
     {"renderer_draw_text", 			renderer_draw_text,  		 	METH_VARARGS, "draw a text"},
     {"renderer_draw_int", 			renderer_draw_int,   			METH_VARARGS, "draw a int number"},
     {"renderer_draw_float", 		renderer_draw_float, 			METH_VARARGS, "draw a float number"},
+    {"get_delay", 					get_delay, 			 			METH_VARARGS, "get delay"},
     {NULL, NULL, 0, NULL}
 };
 

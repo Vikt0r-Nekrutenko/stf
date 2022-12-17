@@ -9,7 +9,7 @@ rm.renderer_create()
 n = 0
 
 while 1:
-    fps = 0.732#rm.get_delay(20)
+    fps = rm.get_delay(20)
 #    inp = rm.poll_input(inp)
 #    if chr(inp.key) == 'q':
 #        break
