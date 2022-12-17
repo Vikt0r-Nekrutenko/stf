@@ -103,3 +103,15 @@ PyObject* renderer_draw(PyObject* self, PyObject* args)
     return Py_None;
 
 }
+
+PyObject* renderer_draw_pixel(PyObject* self, PyObject* args)
+{
+    long x, y;
+    char sym;
+
+    if(!PyArg_ParseTuple(args, "llc", &x, &y, &sym))
+        return NULL;
+    STF_RendererDrawPixel(x, y, sym);
+    Py_INCREF(Py_None);
+    return Py_None;
+}
