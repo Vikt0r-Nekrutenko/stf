@@ -17,6 +17,5 @@ static PyObject* Sprite_get_width(PyObject *self, PyObject *args);
 static PyObject* Sprite_get_height(PyObject *self, PyObject *args);
 static PyObject* Sprite_load(PyObject* self, PyObject* args);
 static PyObject* Sprite_loadFromBMP24(PyObject* self, PyObject* args);
-static PyObject* Sprite_loadFromBMP24WB(PyObject* self, PyObject* args);
 
 #endif // STF_PY_SPRITES_H

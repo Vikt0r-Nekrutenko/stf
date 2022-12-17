@@ -53,3 +53,13 @@ static PyTypeObject InputRecord_type = {
     .tp_dealloc = (destructor)Sprite_dealloc,
     .tp_methods = InputRecord_methods
 };
+
+PyObject *Sprite_loadFromBMP24(PyObject *self, PyObject *args)
+{
+    Sprite *sprite;
+    char *path;
+    PyArg_ParseTuple(args, "Os", &sprite, &path);
+
+    STF_SpriteLoadFromBMP24WB(&sprite->mSprite, path);
+    return Py_BuildValue("O", sprite);
+}
