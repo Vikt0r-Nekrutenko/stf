@@ -29,8 +29,12 @@ static void InputRecord_dealloc(InputRecord *self)
 // InputRecord init proc
 static int InputRecord_init(InputRecord *self, PyObject *args, PyObject *kwds)
 {
-    static char *kwlist[] = {"type", "key", NULL};
-    PyArg_ParseTupleAndKeywords(args, kwds, "|i|i", kwlist, &self->type, &self->key);
+    static char *kwlist[] = {"type", "key", "mouse_event", "cursor_x", "cursor_y", NULL};
+    PyArg_ParseTupleAndKeywords(args, kwds, "i", kwlist, &self->mRecord.stfInputType);
+    if(self->mRecord.stfInputType == STF_INPUTTYPE_KEYBOARD)
+        PyArg_ParseTupleAndKeywords(args, kwds, "i", kwlist, &self->mRecord.key);
+    else if(self->mRecord.stfInputType == STF_INPUTTYPE_MOUSE)
+        PyArg_ParseTupleAndKeywords(args, kwds, "iii", kwlist, &self->mRecord.stfMouseEvent, &self->mRecord.cursorX, &self->mRecord.cursorY);
     return 0;
 }
 
