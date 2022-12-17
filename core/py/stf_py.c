@@ -41,6 +41,16 @@ void stf_py_exportDefs(PyObject *module)
     PyModule_AddIntConstant(module, "WDown_mouse_event",    STF_MOUSE_EVENT_wheelDown);
     PyModule_AddIntConstant(module, "WUp_mouse_event",      STF_MOUSE_EVENT_wheelUp);
 
+    // renderer colors constants
+    PyModule_AddIntConstant(module, "Black",    STF_Black);
+    PyModule_AddIntConstant(module, "Red",      STF_Red);
+    PyModule_AddIntConstant(module, "Green",    STF_Green);
+    PyModule_AddIntConstant(module, "Yellow",   STF_Yellow);
+    PyModule_AddIntConstant(module, "Blue",     STF_Blue);
+    PyModule_AddIntConstant(module, "Magenta",  STF_Magenta);
+    PyModule_AddIntConstant(module, "Cyan",     STF_Cyan);
+    PyModule_AddIntConstant(module, "White",    STF_White);
+    PyModule_AddIntConstant(module, "Default",  STF_Default);
 }
 
 PyMODINIT_FUNC PyInit_stf_py_module()
