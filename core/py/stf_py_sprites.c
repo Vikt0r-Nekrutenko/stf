@@ -18,6 +18,15 @@ void Sprite_dealloc(Sprite *self)
     Py_TYPE(self)->tp_free((PyObject *) self);
 }
 
+int Sprite_init(Sprite *self, PyObject *args, PyObject *kwds)
+{
+    static char *kwlist[] = {"file_name", NULL};
+    char *path;
+    PyArg_ParseTupleAndKeywords(args, kwds, "s", kwlist, &path);
+    STF_SpriteLoadFromBMP24WB(&self->mSprite, path);
+    return 0;
+}
+
 PyObject* Sprite_get_width(PyObject *self, PyObject *args)
 {
     Sprite *sprite;
@@ -60,7 +69,7 @@ static PyTypeObject Sprite_type = {
     .tp_itemsize  = 0,
     .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
     .tp_new	  = Sprite_new,
-//    .tp_init  = (initproc)InputRecord_init,
+    .tp_init  = (initproc)Sprite_init,
     .tp_dealloc = (destructor)Sprite_dealloc,
     .tp_methods = Sprite_methods
 };

@@ -13,9 +13,9 @@ typedef struct
 
 static PyObject* Sprite_new(PyTypeObject *type, PyObject *args, PyObject *kwds);
 static void Sprite_dealloc(Sprite *self);
+static int Sprite_init(Sprite *self, PyObject *args, PyObject *kwds);
 static PyObject* Sprite_get_width(PyObject *self, PyObject *args);
 static PyObject* Sprite_get_height(PyObject *self, PyObject *args);
-static PyObject* Sprite_load(PyObject* self, PyObject* args);
 static PyObject* Sprite_loadFromBMP24(PyObject* self, PyObject* args);
 
 #endif // STF_PY_SPRITES_H

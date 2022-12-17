@@ -31,8 +31,8 @@ while 1:
     rm.renderer_draw_float(1,5,31.992)
     rm.renderer_draw_int(1,6,120012)
 
-    spr = rm.Sprite()
-    spr.loadFromBMP24(spr, "2.bmp")
+    spr = rm.Sprite("2.bmp")
+#    spr.loadFromBMP24(spr, "2.bmp")
     rm.renderer_draw_sprite(spr, 0, 8)
 
     rm.renderer_display()
