@@ -1,5 +1,6 @@
 #include "stf_py_utils.h"
 #include "../stf_utils.h"
+#include "structmember.h"
 
 PyObject* get_delay(PyObject* self, PyObject* args)
 {
@@ -27,9 +28,17 @@ static void InputRecord_dealloc(InputRecord *self)
 }
 
 // InputRecord init proc
-static int input_record_init(InputRecord *self, PyObject *args, PyObject *kwds)
+static int InputRecord_init(InputRecord *self, PyObject *args, PyObject *kwds)
 {
     static char *kwlist[] = {"type", "key", NULL};
     PyArg_ParseTupleAndKeywords(args, kwds, "|i|i", kwlist, &self->type, &self->key);
     return 0;
 }
+
+static PyMemberDef InputRecord_members[] =
+{
+    {"type", T_INT, offsetof(InputRecord, type), 0, "type"},
+    {"key",  T_INT, offsetof(InputRecord, key),  0, "key" },
+    {NULL}
+};
+
