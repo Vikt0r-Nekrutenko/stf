@@ -10,6 +10,7 @@ module = Extension("stf_py_module",
     [
         "../stf_renderer.c",
         "../stf_utils.c",
+        "../stf_sprites.c",
         "stf_py_renderer.c",
         "stf_py_utils.c",
         "stf_py.c",
