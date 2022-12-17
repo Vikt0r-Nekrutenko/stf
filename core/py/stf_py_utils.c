@@ -10,6 +10,16 @@ PyObject* get_delay(PyObject* self, PyObject* args)
     return PyFloat_FromDouble(fps);
 }
 
+// InputRecord constructor
+static PyObject* input_record_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
+{
+    InputRecord *self;
+    self = (InputRecord*)type->tp_alloc(type, 0);
+    self->type = 0;
+    self->key = 0;
+    return (PyObject*)self;
+}
+
 // InputRecord destructor
 static void InputRecord_dealloc(InputRecord *self)
 {
