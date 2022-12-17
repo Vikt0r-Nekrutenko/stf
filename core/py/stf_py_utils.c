@@ -61,12 +61,6 @@ static PyMethodDef InputRecord_methods[] =
     {NULL}
 };
 
-static PyMemberDef InputRecord_members[] =
-{
-    {"record", T_OBJECT, offsetof(InputRecord, mRecord), 0, "type"},
-    {NULL}
-};
-
 static PyTypeObject InputRecord_type = {
     PyVarObject_HEAD_INIT(NULL, 0)
     .tp_name = "stf_py.InputRecord",
@@ -77,7 +71,6 @@ static PyTypeObject InputRecord_type = {
     .tp_new	  = InputRecord_new,
     .tp_init  = (initproc)InputRecord_init,
     .tp_dealloc = (destructor)InputRecord_dealloc,
-    .tp_members = InputRecord_members,
     .tp_methods = InputRecord_methods
 };
 
