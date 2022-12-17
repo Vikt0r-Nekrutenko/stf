@@ -16,8 +16,7 @@ static PyObject* InputRecord_new(PyTypeObject *type, PyObject *args, PyObject *k
 {
     InputRecord *self;
     self = (InputRecord*)type->tp_alloc(type, 0);
-    self->type = 0;
-    self->key = 0;
+    self->mRecord.stfInputType = STF_INPUTTYPE_NONE;
     return (PyObject*)self;
 }
 

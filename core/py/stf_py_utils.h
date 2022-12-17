@@ -3,11 +3,11 @@
 
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
+#include "../stf_utils.h"
 
 typedef struct {
     PyObject_HEAD
-    int type;
-    int key;
+    STF_InputRecord mRecord;
 } InputRecord;
 
 static PyObject* get_delay(PyObject* self, PyObject* args);
