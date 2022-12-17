@@ -9,3 +9,9 @@ PyObject* get_delay(PyObject* self, PyObject* args)
     double fps = STF_Delay(framesPerSecond);
     return PyFloat_FromDouble(fps);
 }
+
+// InputRecord destructor
+static void InputRecord_dealloc(InputRecord *self)
+{
+    Py_TYPE(self)->tp_free((PyObject *) self);
+}
