@@ -1,5 +1,6 @@
 #include "stf_py_renderer.c"
 #include "stf_py_utils.c"
+#include "stf_py_sprites.c"
 
 static PyMethodDef stf_py_def[] =
 {
@@ -13,6 +14,7 @@ static PyMethodDef stf_py_def[] =
     {"renderer_draw_text", 			renderer_draw_text,  		 	METH_VARARGS, "draw a text"},
     {"renderer_draw_int", 			renderer_draw_int,   			METH_VARARGS, "draw a int number"},
     {"renderer_draw_float", 		renderer_draw_float, 			METH_VARARGS, "draw a float number"},
+    {"renderer_draw_sprite", 		renderer_draw_sprite, 			METH_VARARGS, "draw a sprite"},
     {"get_delay", 					get_delay, 			 			METH_VARARGS, "get delay"},
     {"poll_input",					poll_input,						METH_VARARGS,  "poll input"},
     {NULL, NULL, 0, NULL}
