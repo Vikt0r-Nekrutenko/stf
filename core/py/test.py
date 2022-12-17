@@ -14,11 +14,11 @@ while 1:
     fps = rm.get_delay(20)
     inp = rm.poll_input(inp)
 
-    if inp.get_type(inp) == 1:
+    if inp.get_type(inp) == rm.Keyboard_input_type:
         if chr(inp.get_key(inp)) == 'q':
             break
-    elif inp.get_type(inp) == 2:
-        if inp.get_mouse_event(inp) == 32:
+    elif inp.get_type(inp) == rm.Mouse_input_type:
+        if inp.get_mouse_event(inp) == rm.LPressed_mouse_event:
             points.append([inp.get_x_cursor(inp), inp.get_y_cursor(inp)])
 
     rm.renderer_clear(b'*')
@@ -26,7 +26,7 @@ while 1:
     for point in points:
         rm.renderer_draw_pixel(point[0], point[1], b'$')
 
-    rm.renderer_draw_colored_pixel(1,3,b'Q',rm.COLOR)
+    rm.renderer_draw_colored_pixel(1,3,b'Q',rm.Cyan)
     rm.renderer_draw_text(1,4,"HELLO WORLD")
     rm.renderer_draw_float(1,5,31.992)
     rm.renderer_draw_int(1,6,120012)
