@@ -1,7 +1,7 @@
 #include "stf_py_sprites.h"
 
 // Sprite constructor
-static PyObject* Sprite_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
+PyObject* Sprite_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
 {
     Sprite *self;
     self = (Sprite*)type->tp_alloc(type, 0);
@@ -12,13 +12,13 @@ static PyObject* Sprite_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
 }
 
 // Sprite destructor
-static void Sprite_dealloc(Sprite *self)
+void Sprite_dealloc(Sprite *self)
 {
     STF_SpriteDestroy(&self->mSprite);
     Py_TYPE(self)->tp_free((PyObject *) self);
 }
 
-static PyObject* Sprite_get_width(PyObject *self, PyObject *args)
+PyObject* Sprite_get_width(PyObject *self, PyObject *args)
 {
     Sprite *sprite;
     PyArg_ParseTuple(args, "O", &sprite);
@@ -26,7 +26,7 @@ static PyObject* Sprite_get_width(PyObject *self, PyObject *args)
     return Py_BuildValue("i", sprite->mSprite.mWidth);
 }
 
-static PyObject* Sprite_get_height(PyObject *self, PyObject *args)
+PyObject* Sprite_get_height(PyObject *self, PyObject *args)
 {
     Sprite *sprite;
     PyArg_ParseTuple(args, "O", &sprite);
