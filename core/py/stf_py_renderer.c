@@ -115,3 +115,15 @@ PyObject* renderer_draw_pixel(PyObject* self, PyObject* args)
     Py_INCREF(Py_None);
     return Py_None;
 }
+
+static PyObject* renderer_draw_colored_pixel(PyObject* self, PyObject* args)
+{
+    long x, y;
+    char sym;
+    unsigned char col;
+    if(!PyArg_ParseTuple(args, "llcb", &x, &y, &sym, &col))
+        return NULL;
+    STF_RendererDrawColoredPixel(x, y, sym, col);
+    Py_INCREF(Py_None);
+    return Py_None;
+}
