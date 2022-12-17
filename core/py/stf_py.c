@@ -14,6 +14,7 @@ static PyMethodDef stf_py_def[] =
     {"renderer_draw_int", 			renderer_draw_int,   			METH_VARARGS, "draw a int number"},
     {"renderer_draw_float", 		renderer_draw_float, 			METH_VARARGS, "draw a float number"},
     {"get_delay", 					get_delay, 			 			METH_VARARGS, "get delay"},
+    {"poll_input",					poll_input,						METH_VARARGS,  "poll input"},
     {NULL, NULL, 0, NULL}
 };
 
@@ -28,6 +29,9 @@ static struct PyModuleDef stf_py_module =
 
 PyMODINIT_FUNC PyInit_stf_py_module()
 {
+    PyType_Ready(&InputRecord_type);
     PyObject* m = PyModule_Create(&stf_py_module);
+    Py_INCREF(&InputRecord_type);
+    PyModule_AddObject(m, "InputRecord", (PyObject*)&InputRecord_type);
     return m;
 }
