@@ -25,3 +25,11 @@ static void InputRecord_dealloc(InputRecord *self)
 {
     Py_TYPE(self)->tp_free((PyObject *) self);
 }
+
+// InputRecord init proc
+static int input_record_init(InputRecord *self, PyObject *args, PyObject *kwds)
+{
+    static char *kwlist[] = {"type", "key", NULL};
+    PyArg_ParseTupleAndKeywords(args, kwds, "|i|i", kwlist, &self->type, &self->key);
+    return 0;
+}
