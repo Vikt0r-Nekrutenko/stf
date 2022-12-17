@@ -62,11 +62,7 @@ PyObject* poll_input(PyObject* self, PyObject* args)
     InputRecord *inprec;
     PyArg_ParseTuple(args, "O", &inprec);
 
-    STF_InputRecord inp;
-    STF_PollInput(&inp);
-
-    inprec->type = inp.stfInputType;
-    inprec->key  = inp.key;
+    STF_PollInput(&inprec->mRecord);
 
     return Py_BuildValue("O", inprec);
 }
