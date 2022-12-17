@@ -8,21 +8,31 @@ rm.renderer_create()
 
 inp = rm.InputRecord(0)
 n = 0
+point_x = 12
+point_y = 13
 
 while 1:
     fps = rm.get_delay(20)
     inp = rm.poll_input(inp)
-    if chr(inp.get_key(inp)) == 'q':
-        break
+
+#    if inp.get_type(inp) == 1:
+#        if chr(inp.get_key(inp)) == 'q':
+#            break
+    n = inp.type
+#    if inp.get_type(inp) == 2:
+#    if inp.get_mouse_event(inp) == 32:
+    point_x = inp.cursor_x
+    point_y = inp.cursor_y
 
     rm.renderer_clear(b'*')
     rm.renderer_draw(1,1,"FPS: %f N: %d TEXT[%s] SYM[%c]", fps, n, "hello", '#')
-    rm.renderer_draw_pixel(1,2,b'$')
+
+    rm.renderer_draw(1,2, "X:%d|Y:%d", point_x, point_y)
+
     rm.renderer_draw_colored_pixel(1,3,b'Q',3)
     rm.renderer_draw_text(1,4,"HELLO WORLD")
     rm.renderer_draw_float(1,5,31.992)
     rm.renderer_draw_int(1,6,120012)
     rm.renderer_display()
-    n = n + 1
 
 rm.renderer_destroy()
