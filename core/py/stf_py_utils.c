@@ -40,8 +40,7 @@ static int InputRecord_init(InputRecord *self, PyObject *args, PyObject *kwds)
 
 static PyMemberDef InputRecord_members[] =
 {
-    {"type", T_INT, offsetof(InputRecord, type), 0, "type"},
-    {"key",  T_INT, offsetof(InputRecord, key),  0, "key" },
+    {"record", T_OBJECT, offsetof(InputRecord, mRecord), 0, "type"},
     {NULL}
 };
 
