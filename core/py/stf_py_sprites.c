@@ -41,7 +41,7 @@ PyObject* Sprite_loadFromBMP24(PyObject *self, PyObject *args)
     PyArg_ParseTuple(args, "Os", &sprite, &path);
 
     STF_SpriteLoadFromBMP24WB(&sprite->mSprite, path);
-    return Py_BuildValue("O", sprite);
+    return (PyObject*)sprite;
 }
 
 static PyMethodDef Sprite_methods[] =

@@ -58,9 +58,15 @@ void stf_py_exportDefs(PyObject *module)
 PyMODINIT_FUNC PyInit_stf_py_module()
 {
     PyType_Ready(&InputRecord_type);
+    PyType_Ready(&Sprite_type);
+
     PyObject* m = PyModule_Create(&stf_py_module);
+
     Py_INCREF(&InputRecord_type);
+    Py_INCREF(&Sprite_type);
+
     stf_py_exportDefs(m);
+
     PyModule_AddObject(m, "InputRecord", (PyObject*)&InputRecord_type);
     PyModule_AddObject(m, "Sprite",      (PyObject*)&Sprite_type);
 

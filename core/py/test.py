@@ -1,7 +1,7 @@
 import sys
 
-#sys.path.insert(1, 'build/lib.win-amd64-cpython-311')
-sys.path.insert(1, 'build/lib.linux-x86_64-3.6')
+sys.path.insert(1, 'build/lib.win-amd64-cpython-311')
+#sys.path.insert(1, 'build/lib.linux-x86_64-3.6')
 
 import stf_py_module as rm
 rm.renderer_create()
@@ -30,6 +30,11 @@ while 1:
     rm.renderer_draw_text(1,4,"HELLO WORLD")
     rm.renderer_draw_float(1,5,31.992)
     rm.renderer_draw_int(1,6,120012)
+
+    spr = rm.Sprite()
+    spr.loadFromBMP24(spr, "2.bmp")
+    rm.renderer_draw_sprite(spr, 0, 8)
+
     rm.renderer_display()
     n = n + 1
 
