@@ -18,11 +18,11 @@ while 1:
 #    if inp.get_type(inp) == 1:
 #        if chr(inp.get_key(inp)) == 'q':
 #            break
-    n = inp.type
+    n = inp.get_type(inp)
 #    if inp.get_type(inp) == 2:
 #    if inp.get_mouse_event(inp) == 32:
-    point_x = inp.cursor_x
-    point_y = inp.cursor_y
+    point_x = inp.get_x_cursor(inp)
+    point_y = inp.get_y_cursor(inp)
 
     rm.renderer_clear(b'*')
     rm.renderer_draw(1,1,"FPS: %f N: %d TEXT[%s] SYM[%c]", fps, n, "hello", '#')

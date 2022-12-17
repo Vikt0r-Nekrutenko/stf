@@ -3,14 +3,11 @@
 
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
+#include "../stf_utils.h"
 
 typedef struct {
     PyObject_HEAD
-    int stfInputType;
-    int key;
-    int stfMouseEvent;
-    int cursorX;
-    int cursorY;
+    STF_InputRecord mRecord;
 } InputRecord;
 
 static PyObject* get_delay(PyObject* self, PyObject* args);

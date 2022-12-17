@@ -16,7 +16,7 @@ static PyObject* InputRecord_new(PyTypeObject *type, PyObject *args, PyObject *k
 {
     InputRecord *self;
     self = (InputRecord*)type->tp_alloc(type, 0);
-    self->stfInputType = STF_INPUTTYPE_NONE;
+    self->mRecord.stfInputType = STF_INPUTTYPE_NONE;
     return (PyObject*)self;
 }
 
@@ -30,7 +30,7 @@ static void InputRecord_dealloc(InputRecord *self)
 static int InputRecord_init(InputRecord *self, PyObject *args, PyObject *kwds)
 {
     static char *kwlist[] = {"type", "key", "mouse_event", "cursor_x", "cursor_y", NULL};
-    PyArg_ParseTupleAndKeywords(args, kwds, "|iiiii", kwlist, &self->stfInputType);
+    PyArg_ParseTupleAndKeywords(args, kwds, "|iiiii", kwlist, &self->mRecord.stfInputType);
     return 0;
 }
 
@@ -39,7 +39,7 @@ static PyObject* InputRecord_get_type(PyObject *self, PyObject *args)
     InputRecord *inprec;
     PyArg_ParseTuple(args, "O", &inprec);
 
-    return Py_BuildValue("i", inprec->stfInputType);
+    return Py_BuildValue("i", inprec->mRecord.stfInputType);
 }
 
 static PyObject* InputRecord_get_key(PyObject *self, PyObject *args)
@@ -47,7 +47,7 @@ static PyObject* InputRecord_get_key(PyObject *self, PyObject *args)
     InputRecord *inprec;
     PyArg_ParseTuple(args, "O", &inprec);
 
-    return Py_BuildValue("i", inprec->key);
+    return Py_BuildValue("i", inprec->mRecord.key);
 }
 
 static PyObject* InputRecord_get_mouse_event(PyObject *self, PyObject *args)
@@ -55,14 +55,14 @@ static PyObject* InputRecord_get_mouse_event(PyObject *self, PyObject *args)
     InputRecord *inprec;
     PyArg_ParseTuple(args, "O", &inprec);
 
-    return Py_BuildValue("i", inprec->stfMouseEvent);
+    return Py_BuildValue("i", inprec->mRecord.stfMouseEvent);
 }
 static PyObject* InputRecord_get_x_cursor(PyObject *self, PyObject *args)
 {
     InputRecord *inprec;
     PyArg_ParseTuple(args, "O", &inprec);
 
-    return Py_BuildValue("i", inprec->cursorX);
+    return Py_BuildValue("i", inprec->mRecord.cursorX);
 }
 
 static PyObject* InputRecord_get_y_cursor(PyObject *self, PyObject *args)
@@ -70,17 +70,8 @@ static PyObject* InputRecord_get_y_cursor(PyObject *self, PyObject *args)
     InputRecord *inprec;
     PyArg_ParseTuple(args, "O", &inprec);
 
-    return Py_BuildValue("i", inprec->cursorY);
+    return Py_BuildValue("i", inprec->mRecord.cursorY);
 }
-
-static PyMemberDef InputRecord_members[] = {
-    {"type",        T_INT, offsetof(InputRecord, stfInputType), 0,  "type"},
-    {"key",         T_INT, offsetof(InputRecord, key), 0,           "key"},
-    {"mouseEvent",  T_INT, offsetof(InputRecord, stfMouseEvent), 0, "mouseEvent"},
-    {"cursor_x",    T_INT, offsetof(InputRecord, cursorX), 0,       "cursor_x"},
-    {"cursor_y",    T_INT, offsetof(InputRecord, cursorY), 0,       "cursor_y"},
-    {NULL}
-};
 
 static PyMethodDef InputRecord_methods[] =
 {
@@ -102,7 +93,6 @@ static PyTypeObject InputRecord_type = {
     .tp_new	  = InputRecord_new,
     .tp_init  = (initproc)InputRecord_init,
     .tp_dealloc = (destructor)InputRecord_dealloc,
-    .tp_members = InputRecord_members,
     .tp_methods = InputRecord_methods
 };
 
@@ -111,14 +101,6 @@ PyObject* poll_input(PyObject* self, PyObject* args)
     InputRecord *inprec;
     PyArg_ParseTuple(args, "O", &inprec);
 
-    STF_InputRecord inp;
-    STF_PollInput(&inp);
-
-    inprec->stfInputType    = inp.stfInputType;
-    inprec->key             = inp.key;
-    inprec->stfMouseEvent   = inp.stfMouseEvent;
-    inprec->cursorX = inp.cursorX;
-    inprec->cursorY = inp.cursorY;
-
+    STF_PollInput(&inprec->mRecord);
     return Py_BuildValue("O", inprec);
 }
