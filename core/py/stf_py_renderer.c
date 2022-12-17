@@ -138,3 +138,13 @@ PyObject* renderer_draw_text(PyObject* self, PyObject* args)
     Py_INCREF(Py_None);
     return Py_None;
 }
+
+PyObject* renderer_draw_int(PyObject* self, PyObject* args)
+{
+    long x, y, n;
+    if(!PyArg_ParseTuple(args, "lll", &x, &y, &n))
+        return NULL;
+    STF_RendererDrawInt(x, y, n);
+    Py_INCREF(Py_None);
+    return Py_None;
+}
