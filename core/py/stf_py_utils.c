@@ -2,6 +2,8 @@
 #include "../stf_utils.h"
 #include "structmember.h"
 
+#define COLOR 4
+
 PyObject* get_delay(PyObject* self, PyObject* args)
 {
     long framesPerSecond;

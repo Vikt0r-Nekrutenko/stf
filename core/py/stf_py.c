@@ -27,11 +27,28 @@ static struct PyModuleDef stf_py_module =
     stf_py_def
 };
 
+void stf_py_exportDefs(PyObject *module)
+{
+    // input constants
+    PyModule_AddIntConstant(module, "None_input_type",      STF_INPUTTYPE_NONE);
+    PyModule_AddIntConstant(module, "Keyboard_input_type",  STF_INPUTTYPE_KEYBOARD);
+    PyModule_AddIntConstant(module, "Mouse_input_type",     STF_INPUTTYPE_MOUSE);
+
+    PyModule_AddIntConstant(module, "LPressed_mouse_event", STF_MOUSE_EVENT_leftPressed);
+    PyModule_AddIntConstant(module, "RPressed_mouse_event", STF_MOUSE_EVENT_rightPressed);
+    PyModule_AddIntConstant(module, "WPressed_mouse_event", STF_MOUSE_EVENT_wheelPressed);
+    PyModule_AddIntConstant(module, "Released_mouse_event", STF_MOUSE_EVENT_buttonReleased);
+    PyModule_AddIntConstant(module, "WDown_mouse_event",    STF_MOUSE_EVENT_wheelDown);
+    PyModule_AddIntConstant(module, "WUp_mouse_event",      STF_MOUSE_EVENT_wheelUp);
+
+}
+
 PyMODINIT_FUNC PyInit_stf_py_module()
 {
     PyType_Ready(&InputRecord_type);
     PyObject* m = PyModule_Create(&stf_py_module);
     Py_INCREF(&InputRecord_type);
+    stf_py_exportDefs(m);
     PyModule_AddObject(m, "InputRecord", (PyObject*)&InputRecord_type);
     return m;
 }
