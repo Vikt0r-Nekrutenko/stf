@@ -57,7 +57,7 @@ void  STF_RendererCreate()
     mRenderer.mWidth = ws.ws_col;
     mRenderer.mHeight = ws.ws_row;
 
-    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight * cellRecSize, sizeof(pixel_t));
+    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight * cellRecSize + 1, sizeof(pixel_t));
 
     for(int i = 0; i < mRenderer.mWidth * mRenderer.mHeight * cellRecSize; i += cellRecSize) {
         for(int j = 0; j < cellRecSize; ++j)
@@ -82,7 +82,7 @@ void  STF_RendererDisplay()
     WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), mRenderer.mArray, pos, zero, &rect);
 #else
     printf("\033[H");
-    fwrite(mRenderer.mArray, mRenderer.mWidth * mRenderer.mHeight * cellRecSize, 1, stdout);
+    fwrite(mRenderer.mArray, mRenderer.mWidth * mRenderer.mHeight * cellRecSize + 1, 1, stdout);
 #endif
 }
 

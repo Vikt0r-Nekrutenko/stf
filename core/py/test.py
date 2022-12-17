@@ -1,7 +1,7 @@
 import sys
 
-sys.path.insert(1, 'build/lib.win-amd64-cpython-311')
-#sys.path.insert(1, 'build/lib.linux-x86_64-3.6')
+# sys.path.insert(1, 'build/lib.win-amd64-cpython-311')
+sys.path.insert(1, 'build/lib.linux-x86_64-3.6')
 
 import stf_py_module as rm
 rm.renderer_create()
