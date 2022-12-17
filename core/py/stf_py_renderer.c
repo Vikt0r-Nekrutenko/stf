@@ -148,3 +148,14 @@ PyObject* renderer_draw_int(PyObject* self, PyObject* args)
     Py_INCREF(Py_None);
     return Py_None;
 }
+
+PyObject* renderer_draw_float(PyObject* self, PyObject* args)
+{
+    long x, y;
+    double n;
+    if(!PyArg_ParseTuple(args, "lld", &x, &y, &n))
+        return NULL;
+    STF_RendererDrawFloat(x, y, (float)n);
+    Py_INCREF(Py_None);
+    return Py_None;
+}
