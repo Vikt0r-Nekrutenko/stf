@@ -11,4 +11,9 @@ typedef struct
     STF_Sprite mSprite;
 } Sprite;
 
+static PyObject* sprite_destroy(PyObject* self, PyObject* args);
+static PyObject* sprite_load(PyObject* self, PyObject* args);
+static PyObject* sprite_loadFromBMP24(PyObject* self, PyObject* args);
+static PyObject* sprite_loadFromBMP24WB(PyObject* self, PyObject* args);
+
 #endif // STF_PY_SPRITES_H
