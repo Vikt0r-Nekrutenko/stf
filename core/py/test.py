@@ -12,7 +12,7 @@ n = 0
 while 1:
     fps = rm.get_delay(20)
     inp = rm.poll_input(inp)
-    if chr(inp.record.key) == 'q':
+    if chr(inp.get_key(inp)) == 'q':
         break
 
     rm.renderer_clear(b'*')
