@@ -233,21 +233,18 @@ double now()
     return diff(perfClock.perfTime, t.perfTime).tv_nsec / nsecPerSec;
 #endif
 }
-
+#include <unistd.h>
 float STF_Delay(const int framesPerSecond)
 {
-#ifdef WIN_SYS
-//        Sleep(1);
-#else
-        usleep(1000);
-#endif
-//    while(1)
-//    {
-        dt = now();
-//        if(dt > 1.0 / ((double)framesPerSecond))
-//            break;
-//    }
+    dt = now();
     start();
+
+    if(dt < 1.0 / ((double)framesPerSecond))
+#ifdef WIN_SYS
+//        Sleep((DWORD)((1.0 / ((double)framesPerSecond) - dt) * 1000.0));
+#else
+        usleep((DWORD)((1.0 / ((double)framesPerSecond) - dt) * 1000000.0));
+#endif
     cntdFrms++;
     elpsdTime += dt;
 
