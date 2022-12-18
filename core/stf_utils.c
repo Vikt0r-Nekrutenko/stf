@@ -241,7 +241,7 @@ float STF_Delay(const int framesPerSecond)
 
     if(dt < 1.0 / ((double)framesPerSecond))
 #ifdef WIN_SYS
-//        Sleep((DWORD)((1.0 / ((double)framesPerSecond) - dt) * 1000.0));
+        Sleep((DWORD)((1.0 / ((double)framesPerSecond) - dt) * 1000.0));
 #else
         usleep((DWORD)((1.0 / ((double)framesPerSecond) - dt) * 1000000.0));
 #endif
