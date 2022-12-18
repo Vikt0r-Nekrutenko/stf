@@ -239,7 +239,7 @@ float STF_Delay(const int framesPerSecond)
 #ifdef WIN_SYS
 //        Sleep(1);
 #else
-        usleep(1000);
+        // usleep(100000);
 #endif
 //    while(1)
 //    {
