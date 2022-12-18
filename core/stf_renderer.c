@@ -57,12 +57,7 @@ void  STF_RendererCreate()
     mRenderer.mWidth = ws.ws_col;
     mRenderer.mHeight = ws.ws_row;
 
-    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight /* cellRecSize + 1*/, sizeof(pixel_t));
-
-    // for(int i = 0; i < mRenderer.mWidth * mRenderer.mHeight * cellRecSize; i += cellRecSize) {
-        // for(int j = 0; j < cellRecSize; ++j)
-            // mRenderer.mArray[i + j] = cellRec[j];
-    // }
+    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight, sizeof(pixel_t));
 #endif
     setCursorVisibility(0);
 }
@@ -81,16 +76,14 @@ void  STF_RendererDisplay()
     SMALL_RECT  rect = { 0,0, (SHORT)mRenderer.mWidth, (SHORT)mRenderer.mHeight};
     WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), mRenderer.mArray, pos, zero, &rect);
 #else
-    // printf("\033[H");
-    for(int y = 0; y < mRenderer.mHeight; ++y)
-    {
-    	for(int x = 0; x < mRenderer.mWidth; ++x)
-    	{
-    		if(mRenderer.mArray[mRenderer.mWidth * y + x] != ' ')
-    		printf("\33[%d;%dH\33[39;40m%c", y, x, mRenderer.mArray[mRenderer.mWidth * y + x]);
+    for(int y = 0; y < mRenderer.mHeight; ++y) {
+        for(int x = 0; x < mRenderer.mWidth; ++x) {
+            if(mRenderer.mArray[mRenderer.mWidth * y + x] != ' ') {
+                pixel_t *pix = mRenderer.mArray[mRenderer.mWidth * y + x];
+                printf("\33[%d;%dH\33[3%c;40m%c", y + 1, x + 1, pix->mSymbol, pix->mColor);
+            }
     	}
     }
-    // fwrite(mRenderer.mArray, mRenderer.mWidth * mRenderer.mHeight * cellRecSize + 1, 1, stdout);
 #endif
 }
 

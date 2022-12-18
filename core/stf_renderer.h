@@ -24,7 +24,11 @@ extern "C" {
 
 #else
 
-#define pixel_t unsigned char
+typedef struct
+{
+    unsigned char mSymbol;
+    unsigned char mColor;
+} pixel_t;
 
 #define STF_Black     0
 #define STF_Red	      1
