@@ -80,7 +80,7 @@ void  STF_RendererDisplay()
         for(int x = 0; x < mRenderer.mWidth; ++x) {
             if(mRenderer.mArray[mRenderer.mWidth * y + x].mSymbol != ' ') {
                 pixel_t *pix = &mRenderer.mArray[mRenderer.mWidth * y + x];
-                printf("\33[%d;%dH\33[3%c;40m%c", y + 1, x + 1, pix->mSymbol, pix->mColor);
+                printf("\33[%d;%dH\33[3%c;40m%c", y + 1, x + 1, pix->mColor, pix->mSymbol);
             }
     	}
     }
