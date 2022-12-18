@@ -243,7 +243,7 @@ float STF_Delay(const int framesPerSecond)
 #ifdef WIN_SYS
         Sleep((DWORD)((1.0 / ((double)framesPerSecond) - dt) * 1000.0));
 #else
-        usleep((DWORD)((1.0 / ((double)framesPerSecond) - dt) * 1000000.0));
+        usleep((useconds_t)((1.0 / ((double)framesPerSecond) - dt) * 1000000.0));
 #endif
     cntdFrms++;
     elpsdTime += dt;
