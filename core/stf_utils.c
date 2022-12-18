@@ -233,7 +233,7 @@ double now()
     return diff(perfClock.perfTime, t.perfTime).tv_nsec / nsecPerSec;
 #endif
 }
-#include <unistd.h>
+
 float STF_Delay(const int framesPerSecond)
 {
     dt = now();
