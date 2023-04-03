@@ -69,8 +69,8 @@ int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
                 char buff[STR_BUFF_SIZE];
                 STF_itoa(n, buff);
                 STF_RendererDrawMoney(pos.x + it, pos.y, buff);
-                const int l = strlen(buff);
-                it += l + (l % 3 == 0 ? l / 3 - 1 : l / 3);
+                const int l = n < 0 ? strlen(buff) - 1 : strlen(buff);
+                it += l + ((l % 3 == 0) ? (l / 3 - 1) : (l / 3));
             }
             else if(*ptr == 'd')
             {
