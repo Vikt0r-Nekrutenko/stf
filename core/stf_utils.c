@@ -26,6 +26,7 @@ void STF_itoa(int n, char *b)
     {
         b[0] = '0';
         b[1] = 0;
+        return;
     }
     while(t)
     {
