@@ -68,9 +68,8 @@ int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
                 int n = va_arg(vl, int);
                 char buff[STR_BUFF_SIZE];
                 STF_itoa(n, buff);
-                STF_RendererDrawMoney(pos.x + it, pos.y, buff);
-                const int l = n < 0 ? strlen(buff) - 1 : strlen(buff);
-                it += l + ((l % 3 == 0) ? (l / 3 - 1) : (l / 3));
+                int writtenSymbols = STF_RendererDrawMoney(pos.x + it, pos.y, buff);
+                it += writtenSymbols;
             }
             else if(*ptr == 'd')
             {

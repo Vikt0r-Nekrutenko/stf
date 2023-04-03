@@ -128,7 +128,7 @@ void  STF_RendererDrawColoredPixel(const int x, const int y, const char sym, con
 #endif
 }
 
-void STF_RendererDrawMoney(const int x, const int y, const char *str)
+int STF_RendererDrawMoney(const int x, const int y, const char *str)
 {
     const int strN = strlen(str);
     int n = strN;
@@ -140,6 +140,7 @@ void STF_RendererDrawMoney(const int x, const int y, const char *str)
         STF_RendererDrawPixel(x + p++, y, *ptr++);
         n--;
     }
+    return p;
 }
 
 void  STF_RendererDrawText(const int x, const int y, const char *str)
