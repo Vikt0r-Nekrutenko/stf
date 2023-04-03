@@ -63,6 +63,15 @@ void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
                 drawText({pos.x + it, pos.y}, str);
                 it += strlen(str);
             }
+            else if(*ptr == 'm')
+            {
+                int n = va_arg(vl, int);
+                char buff[STR_BUFF_SIZE];
+                STF_itoa(n, buff);
+                STF_RendererDrawMoney(pos.x + it, pos.y, buff);
+                const int l = strlen(buff);
+                it += l + (l % 3 == 0 ? l / 3 - 1 : l / 3);
+            }
             else if(*ptr == 'd')
             {
                 int n = va_arg(vl, int);
