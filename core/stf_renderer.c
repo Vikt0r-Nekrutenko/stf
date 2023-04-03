@@ -128,6 +128,20 @@ void  STF_RendererDrawColoredPixel(const int x, const int y, const char sym, con
 #endif
 }
 
+void STF_RendererDrawMoney(const int x, const int y, const char *str)
+{
+    const int strN = strlen(str);
+    int n = strN;
+    int p = 0;
+    const char *ptr = str;
+    while(*ptr != 0) {
+        if(n % 3 == 0 && n != strN)
+            STF_RendererDrawPixel(x + p++, y, ' ');
+        STF_RendererDrawPixel(x + p++, y, *ptr++);
+        n--;
+    }
+}
+
 void  STF_RendererDrawText(const int x, const int y, const char *str)
 {
     int n = 0;
@@ -167,6 +181,14 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
                 const char *str = va_arg(vl, const char *);
                 STF_RendererDrawText(x + it, y, str);
                 it += (int)strlen(str);
+            }
+            else if(*ptr == 'm')
+            {
+                int n = va_arg(vl, int);
+                char buff[STR_BUFF_SIZE];
+                STF_itoa(n, buff);
+                STF_RendererDrawMoney(x + it, y, buff);
+                it += (int)strlen(buff) + (strlen(buff) % 3) - 1;
             }
             else if(*ptr == 'd')
             {
