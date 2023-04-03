@@ -46,7 +46,7 @@ void stf::Renderer::drawNumber(const Vec2d& pos, const float n)
     STF_RendererDrawFloat(pos.x, pos.y, n);
 }
 
-void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
+int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
 {
     va_list vl;
     va_start(vl, format);
@@ -101,6 +101,7 @@ void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
         }
     }
     va_end(vl);
+    return pos.x + it;
 }
 
 void stf::Renderer::drawLine(Vec2d p1, Vec2d p2, uint8_t sym)
