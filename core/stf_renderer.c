@@ -16,7 +16,7 @@
 #include <stdio.h>
 
 #ifndef WIN_SYS
-char cellRec[] = "\33[30;40m#";
+char cellRec[] = "\33[39;40m.";
 int cellRecSize = sizeof(cellRec);
 #endif
 
@@ -57,12 +57,7 @@ void  STF_RendererCreate()
     mRenderer.mWidth = ws.ws_col;
     mRenderer.mHeight = ws.ws_row;
 
-    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight * cellRecSize + 1, sizeof(pixel_t));
-
-    for(int i = 0; i < mRenderer.mWidth * mRenderer.mHeight * cellRecSize; i += cellRecSize) {
-        for(int j = 0; j < cellRecSize; ++j)
-            mRenderer.mArray[i + j] = cellRec[j];
-    }
+    mRenderer.mArray = (pixel_t*)calloc(mRenderer.mWidth * mRenderer.mHeight, sizeof(pixel_t));
 #endif
     setCursorVisibility(0);
 }
@@ -81,8 +76,14 @@ void  STF_RendererDisplay()
     SMALL_RECT  rect = { 0,0, (SHORT)mRenderer.mWidth, (SHORT)mRenderer.mHeight};
     WriteConsoleOutput(GetStdHandle(STD_OUTPUT_HANDLE), mRenderer.mArray, pos, zero, &rect);
 #else
-    printf("\033[H");
-    fwrite(mRenderer.mArray, mRenderer.mWidth * mRenderer.mHeight * cellRecSize + 1, 1, stdout);
+    for(int y = 0; y < mRenderer.mHeight; ++y) {
+        for(int x = 0; x < mRenderer.mWidth; ++x) {
+            if(mRenderer.mArray[mRenderer.mWidth * y + x].mSymbol != ' ') {
+                pixel_t *pix = &mRenderer.mArray[mRenderer.mWidth * y + x];
+                printf("\33[%d;%dH\33[3%c;40m%c", y + 1, x + 1, pix->mColor, pix->mSymbol);
+            }
+    	}
+    }
 #endif
 }
 
@@ -97,8 +98,8 @@ void  STF_RendererClear(const char sym)
     }
 #else
     for(int i = 0; i < l; ++i) {
-        mRenderer.mArray[3 + (i * cellRecSize)] = '0' + STF_Default;
-        mRenderer.mArray[8 + (i * cellRecSize)] = sym;
+        mRenderer.mArray[i].mSymbol = sym;
+        mRenderer.mArray[i].mColor  = '0' + STF_Default;
     }
 #endif
 }
@@ -110,7 +111,7 @@ void  STF_RendererDrawPixel(const int x, const int y, const char sym)
 #ifdef WIN_SYS
     mRenderer.mArray[mRenderer.mWidth * y + x].Char.AsciiChar = sym;
 #else
-    mRenderer.mArray[(mRenderer.mWidth * y + x) * cellRecSize + 8] = sym;
+    mRenderer.mArray[mRenderer.mWidth * y + x].mSymbol = sym;
 #endif
 }
 
@@ -122,9 +123,24 @@ void  STF_RendererDrawColoredPixel(const int x, const int y, const char sym, con
     mRenderer.mArray[mRenderer.mWidth * y + x].Char.AsciiChar = sym;
     mRenderer.mArray[mRenderer.mWidth * y + x].Attributes = col;
 #else
-    mRenderer.mArray[(mRenderer.mWidth * y + x) * cellRecSize + 3] = '0' + col;
-    mRenderer.mArray[(mRenderer.mWidth * y + x) * cellRecSize + 8] = sym;
+    mRenderer.mArray[mRenderer.mWidth * y + x].mSymbol  = sym;
+    mRenderer.mArray[mRenderer.mWidth * y + x].mColor   = '0' + col;
 #endif
+}
+
+int STF_RendererDrawMoney(const int x, const int y, const char *str)
+{
+    const int strN = strlen(str);
+    int n = strN;
+    int p = 0;
+    const char *ptr = str;
+    while(*ptr != 0) {
+        if(n % 3 == 0 && n != strN && *(ptr-1) != '-')
+            STF_RendererDrawPixel(x + p++, y, ' ');
+        STF_RendererDrawPixel(x + p++, y, *ptr++);
+        n--;
+    }
+    return p;
 }
 
 void  STF_RendererDrawText(const int x, const int y, const char *str)
@@ -166,6 +182,14 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
                 const char *str = va_arg(vl, const char *);
                 STF_RendererDrawText(x + it, y, str);
                 it += (int)strlen(str);
+            }
+            else if(*ptr == 'm')
+            {
+                int n = va_arg(vl, int);
+                char buff[STR_BUFF_SIZE];
+                STF_itoa(n, buff);
+                STF_RendererDrawMoney(x + it, y, buff);
+                it += (int)strlen(buff) + (strlen(buff) % 3) - 1;
             }
             else if(*ptr == 'd')
             {

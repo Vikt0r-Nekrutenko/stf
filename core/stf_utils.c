@@ -26,6 +26,7 @@ void STF_itoa(int n, char *b)
     {
         b[0] = '0';
         b[1] = 0;
+        return;
     }
     while(t)
     {
@@ -236,18 +237,15 @@ double now()
 
 float STF_Delay(const int framesPerSecond)
 {
-#ifdef WIN_SYS
-        Sleep(1);
-#else
-        usleep(1000);
-#endif
-    while(1)
-    {
-        dt = now();
-        if(dt > 1.0 / ((double)framesPerSecond))
-            break;
-    }
+    dt = now();
     start();
+
+    if(dt < 1.0 / ((double)framesPerSecond))
+#ifdef WIN_SYS
+        Sleep((DWORD)((1.0 / ((double)framesPerSecond) - dt) * 1000.0));
+#else
+        usleep((useconds_t)((1.0 / ((double)framesPerSecond) - dt) * 1000000.0));
+#endif
     cntdFrms++;
     elpsdTime += dt;
 

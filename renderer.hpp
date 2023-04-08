@@ -38,7 +38,7 @@ public:
     void drawText(const Vec2d& pos, const char *txt);
     void drawNumber(const Vec2d& pos, const int n);
     void drawNumber(const Vec2d& pos, const float n);
-    void draw(const Vec2d& pos, const char *format, ...);
+    int draw(const Vec2d& pos, const char *format, ...);
     void drawLine(Vec2d p1, Vec2d p2, uint8_t sym);
     void drawFrame(const Vec2d& pos, const Vec2d& size);
     void drawSprite(const Sprite& sprite, bool isOnCenter = false, Vec2d pos = {0,0}, const stf::Vec2d& offset = {0,0});

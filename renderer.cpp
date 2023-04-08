@@ -46,7 +46,7 @@ void stf::Renderer::drawNumber(const Vec2d& pos, const float n)
     STF_RendererDrawFloat(pos.x, pos.y, n);
 }
 
-void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
+int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
 {
     va_list vl;
     va_start(vl, format);
@@ -62,6 +62,14 @@ void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
                 const char *str = va_arg(vl, const char *);
                 drawText({pos.x + it, pos.y}, str);
                 it += strlen(str);
+            }
+            else if(*ptr == 'm')
+            {
+                int n = va_arg(vl, int);
+                char buff[STR_BUFF_SIZE];
+                STF_itoa(n, buff);
+                int writtenSymbols = STF_RendererDrawMoney(pos.x + it, pos.y, buff);
+                it += writtenSymbols;
             }
             else if(*ptr == 'd')
             {
@@ -92,6 +100,7 @@ void stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
         }
     }
     va_end(vl);
+    return pos.x + it;
 }
 
 void stf::Renderer::drawLine(Vec2d p1, Vec2d p2, uint8_t sym)

@@ -19,16 +19,16 @@ while 1:
             break
 
     rm.renderer_clear(b' ')
-    rm.renderer_draw(0,0,"FPS: %f", fps)
+    rm.renderer_draw_float(1,1,fps)
 
     #spr = rm.Sprite("badapp/Bad.Apple!!.full.2116173-{0}.bmp".format(n))
     #rm.renderer_draw_sprite(spr, 0, 1)
 
     rm.renderer_display()
 
-    if n > 3109:
-        n = 0
-    else:
-        n += 1
+    # if n > 3109:
+        # n = 0
+    # else:
+        # n += 1
 
 rm.renderer_destroy()
