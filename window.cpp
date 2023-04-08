@@ -61,6 +61,7 @@ int stf::Window::run(const int FPS)
         dt = STF_GetDeltaTime();
 
         STF_InputRecord rec;
+	memset(&rec, 0, sizeof(STF_InputRecord));
         STF_PollInput(&rec);
 
         switch (rec.stfInputType)

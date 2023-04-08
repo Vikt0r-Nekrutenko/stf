@@ -126,6 +126,7 @@ void STF_PollInput(STF_InputRecord *input)
     }
 #else
     setMode(1);
+    fflush(stdout);
     struct timeval tv;
     fd_set fs;
     tv.tv_usec = tv.tv_sec = 0;
