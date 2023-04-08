@@ -1,7 +1,8 @@
 import sys
 
 # sys.path.insert(1, 'build/lib.win-amd64-cpython-311')
-sys.path.insert(1, 'build/lib.linux-x86_64-3.6')
+#sys.path.insert(1, 'build/lib.linux-aarch64-3.9')
+# sys.path.insert(1, 'build/lib.linux-x86_64-3.6')
 
 import stf_py_module as rm
 rm.renderer_create()
@@ -20,8 +21,8 @@ while 1:
     rm.renderer_clear(b' ')
     rm.renderer_draw(0,0,"FPS: %f", fps)
 
-    spr = rm.Sprite("badapp/Bad.Apple!!.full.2116173-{0}.bmp".format(n))
-    rm.renderer_draw_sprite(spr, 0, 1)
+    #spr = rm.Sprite("badapp/Bad.Apple!!.full.2116173-{0}.bmp".format(n))
+    #rm.renderer_draw_sprite(spr, 0, 1)
 
     rm.renderer_display()
 
