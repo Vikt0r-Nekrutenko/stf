@@ -170,6 +170,7 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
     va_start(vl, format);
 
     int it = 0;
+    unsigned char color = STF_Default;
     for (const char *ptr = format; *ptr != '\0'; ptr++)
     {
         if (*ptr == '%')
@@ -214,6 +215,22 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
             {
                 char sym = (char)va_arg(vl, int);
                 STF_RendererDrawPixel(x + it++, y, sym);
+            }
+            else if(*ptr == 'C')
+            {
+                char tmpColor = *ptr++;
+                switch (tmpColor) {
+                case '0': color = STF_Black; break;
+                case 'R': color = STF_Red; break;
+                case 'G': color = STF_Green; break;
+                case 'Y': color = STF_Yellow; break;
+                case 'B': color = STF_Blue; break;
+                case 'M': color = STF_Magenta; break;
+                case 'C': color = STF_Cyan; break;
+                case 'W': color = STF_White; break;
+                default:
+                    color = STF_Default; break;
+                }
             }
         }
         else
