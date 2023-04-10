@@ -222,7 +222,7 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
             }
             else if(*ptr == 'C')
             {
-                char tmpColor = *ptr++;
+                char tmpColor = *++ptr;
                 switch (tmpColor) {
                 case '0': color = STF_Black; break;
                 case 'R': color = STF_Red; break;

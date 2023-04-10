@@ -100,7 +100,7 @@ int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
             }
             else if(*ptr == 'C')
             {
-                char tmpColor = *ptr++;
+                char tmpColor = *++ptr;
                 switch (tmpColor) {
                 case '0': color = ColorTable::Black; break;
                 case 'R': color = ColorTable::Red; break;
