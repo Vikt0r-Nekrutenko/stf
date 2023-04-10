@@ -74,7 +74,7 @@ int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
                 int n = va_arg(vl, int);
                 char buff[STR_BUFF_SIZE];
                 STF_itoa(n, buff);
-                int writtenSymbols = STF_RendererDrawMoney(pos.x + it, pos.y, buff, color);
+                int writtenSymbols = STF_RendererDrawMoney(pos.x + it, pos.y, buff, (unsigned char)color);
                 it += writtenSymbols;
             }
             else if(*ptr == 'd')
