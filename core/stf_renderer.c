@@ -135,7 +135,6 @@ int STF_RendererDrawMoney(const int x, const int y, const char *str, const unsig
     while(*ptr != 0) {
         if(n % 3 == 0 && n != strN && *(ptr-1) != '-')
             STF_RendererDrawPixel(x + p++, y, ' ');
-        STF_RendererDrawPixel(x + p++, y, *ptr++);
         STF_RendererDrawColoredPixel(x + p++, y, *ptr++, color);
         n--;
     }
