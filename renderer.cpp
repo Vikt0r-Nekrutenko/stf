@@ -36,6 +36,11 @@ void stf::Renderer::drawText(const Vec2d& pos, const char *txt)
     STF_RendererDrawText(pos.x, pos.y, txt);
 }
 
+void stf::Renderer::drawText(const Vec2d& pos, const char *txt, const ColorTable color)
+{
+    STF_RendererDrawColoredText(pos.x, pos.y, txt, (unsigned char)color);
+}
+
 void stf::Renderer::drawNumber(const Vec2d& pos, const int n)
 {
     STF_RendererDrawInt(pos.x, pos.y, n);
@@ -52,6 +57,7 @@ int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
     va_start(vl, format);
 
     uint16_t it = 0;
+    ColorTable color = ColorTable::Default;
     for (const char *ptr = format; *ptr != '\0'; ptr++)
     {
         if (*ptr == '%')
@@ -60,7 +66,7 @@ int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
             if (*ptr == 's')
             {
                 const char *str = va_arg(vl, const char *);
-                drawText({pos.x + it, pos.y}, str);
+                drawText({pos.x + it, pos.y}, str, color);
                 it += strlen(str);
             }
             else if(*ptr == 'm')
@@ -81,7 +87,7 @@ int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
                 int n = va_arg(vl, int);
                 char buff[STR_BUFF_SIZE];
                 STF_itoa(n, buff);
-                drawText({pos.x + it, pos.y}, buff);
+                drawText({pos.x + it, pos.y}, buff, color);
                 it += strlen(buff);
             }
             else if(*ptr == 'f')
@@ -89,18 +95,33 @@ int stf::Renderer::draw(const Vec2d& pos, const char *format, ...)
                 double n = va_arg(vl, double);
                 char buff[STR_BUFF_SIZE];
                 STF_ftoa(n, buff);
-                drawText({pos.x + it, pos.y}, buff);
+                drawText({pos.x + it, pos.y}, buff, color);
                 it += strlen(buff);
             }
             else if(*ptr == 'c')
             {
                 char sym = (char)va_arg(vl, int);
-                drawPixel({pos.x + it++, pos.y}, sym);
+                drawPixel({pos.x + it++, pos.y}, sym, color);
+            }
+            else if(*ptr == 'C')
+            {
+                char tmpColor = *ptr++;
+                switch (tmpColor) {
+                case '0': color = ColorTable::Black; break;
+                case 'R': color = ColorTable::Red; break;
+                case 'G': color = ColorTable::Green; break;
+                case 'Y': color = ColorTable::Yellow; break;
+                case 'B': color = ColorTable::Blue; break;
+                case 'M': color = ColorTable::Magenta; break;
+                case 'C': color = ColorTable::Cyan; break;
+                case 'W': color = ColorTable::White; break;
+                default:  color = ColorTable::Default; break;
+                }
             }
         }
         else
         {
-            drawPixel({pos.x + it, pos.y}, *ptr);
+            drawPixel({pos.x + it, pos.y}, *ptr, color);
             it++;
         }
     }

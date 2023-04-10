@@ -36,6 +36,7 @@ public:
     virtual void drawPixel(const Vec2d& pos, const char sym, const ColorTable& col = ColorTable::Default);
 
     void drawText(const Vec2d& pos, const char *txt);
+    void drawText(const Vec2d& pos, const char *txt, const ColorTable color);
     void drawNumber(const Vec2d& pos, const int n);
     void drawNumber(const Vec2d& pos, const float n);
     int draw(const Vec2d& pos, const char *format, ...);
