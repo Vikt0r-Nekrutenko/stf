@@ -188,7 +188,7 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
             if (*ptr == 's')
             {
                 const char *str = va_arg(vl, const char *);
-                STF_RendererDrawText(x + it, y, str);
+                STF_RendererDrawColoredText(x + it, y, str, color);
                 it += (int)strlen(str);
             }
             else if(*ptr == 'm')
@@ -209,7 +209,7 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
                 int n = va_arg(vl, int);
                 char buff[STR_BUFF_SIZE];
                 STF_itoa(n, buff);
-                STF_RendererDrawText(x + it, y, buff);
+                STF_RendererDrawColoredText(x + it, y, buff, color);
                 it += (int)strlen(buff);
             }
             else if(*ptr == 'f')
@@ -217,13 +217,13 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
                 double n = va_arg(vl, double);
                 char buff[STR_BUFF_SIZE];
                 STF_ftoa((float)n, buff);
-                STF_RendererDrawText(x + it, y, buff);
+                STF_RendererDrawColoredText(x + it, y, buff, color);
                 it += (int)strlen(buff);
             }
             else if(*ptr == 'c')
             {
                 char sym = (char)va_arg(vl, int);
-                STF_RendererDrawPixel(x + it++, y, sym);
+                STF_RendererDrawColoredPixel(x + it++, y, sym, color);
             }
             else if(*ptr == 'C')
             {
@@ -243,7 +243,7 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
         }
         else
         {
-            STF_RendererDrawPixel(x + it, y, *ptr);
+            STF_RendererDrawColoredPixel(x + it, y, *ptr, color);
             it++;
         }
     }
