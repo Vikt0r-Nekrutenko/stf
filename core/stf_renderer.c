@@ -150,6 +150,15 @@ void  STF_RendererDrawText(const int x, const int y, const char *str)
     }
 }
 
+void STF_RendererDrawColoredText(const int x, const int y, const char *str, const unsigned char color)
+{
+    int n = 0;
+    const char *ptr = str;
+    while(*ptr != 0) {
+        STF_RendererDrawColoredPixel(x + n++, y, *ptr++, color);
+    }
+}
+
 void  STF_RendererDrawInt(const int x, const int y, const int n)
 {
     char buffer[STR_BUFF_SIZE];
@@ -228,8 +237,7 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
                 case 'M': color = STF_Magenta; break;
                 case 'C': color = STF_Cyan; break;
                 case 'W': color = STF_White; break;
-                default:
-                    color = STF_Default; break;
+                default:  color = STF_Default; break;
                 }
             }
         }
