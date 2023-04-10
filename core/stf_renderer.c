@@ -196,11 +196,6 @@ void  STF_RendererDraw(const int x, const int y, const char *format, ...)
                 int n = va_arg(vl, int);
                 char buff[STR_BUFF_SIZE];
                 STF_itoa(n, buff);
-                unsigned char color = STF_Default;
-                if(n > 0)
-                    color = STF_Green;
-                else if(n < 0)
-                    color = STF_Red;
                 STF_RendererDrawMoney(x + it, y, buff, color);
                 it += (int)strlen(buff) + (strlen(buff) % 3) - 1;
             }
